@@ -1,0 +1,12 @@
+{
+  "name": "marti-social-bot",
+  "private": true,
+  "description": "Marti Digital Media social media bot: post images are rendered locally, posting runs on GitHub Actions.",
+  "scripts": {
+    "render": "node tools/render.cjs",
+    "check": "python bot/post.py check"
+  },
+  "dependencies": {
+    "sharp": "0.35.5"
+  }
+}

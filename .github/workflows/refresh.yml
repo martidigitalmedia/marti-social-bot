@@ -1,0 +1,26 @@
+name: Keep tokens alive
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"     # Mondays 9:30 AM IST
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pynacl
+      - name: Renew Instagram, check LinkedIn
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python bot/refresh.py
