@@ -26,7 +26,9 @@ def save_secret(name, value, pat):
 def main():
     ok = True
     ig = os.environ.get("IG_TOKEN")
-    if ig:
+    if ig and not ig.startswith("IG"):
+        print("Instagram: system-user token, never expires, nothing to renew")
+    elif ig:
         try:
             _, _, r = http("GET", "https://graph.instagram.com/refresh_access_token?" +
                            urllib.parse.urlencode({"grant_type": "ig_refresh_token", "access_token": ig}))

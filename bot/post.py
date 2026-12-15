@@ -126,33 +126,44 @@ def cmd_check(posts):
     return bad == 0
 
 
-# ---------------------------------------------------------------- Instagram (Instagram API with Instagram Login)
-def ig_base():
-    return f"https://graph.instagram.com/{IG_VER}"
+# ---------------------------------------------------------------- Instagram
+# Two kinds of token work:
+#  - Instagram Login tokens (start with "IG"): graph.instagram.com, account found via /me
+#  - Meta "Unified login" system-user tokens (start with "EAA", never expire): graph.facebook.com,
+#    account given by IG_USER_ID (the Instagram account's ID shown in the Meta app dashboard)
+IG_USER_ID = os.environ.get("IG_USER_ID", "17841453350675107")  # @marti_digitalmedia
+
+
+def ig_base(token):
+    host = "graph.instagram.com" if token.startswith("IG") else "graph.facebook.com"
+    return f"https://{host}/{IG_VER}"
 
 
 def ig_me(token):
-    _, _, me = http("GET", f"{ig_base()}/me?" + urllib.parse.urlencode({"fields": "user_id,username", "access_token": token}))
-    return me
+    if token.startswith("IG"):
+        _, _, me = http("GET", f"{ig_base(token)}/me?" + urllib.parse.urlencode({"fields": "user_id,username", "access_token": token}))
+        return me
+    _, _, me = http("GET", f"{ig_base(token)}/{IG_USER_ID}?" + urllib.parse.urlencode({"fields": "id,username", "access_token": token}))
+    return {"user_id": me.get("id"), "username": me.get("username")}
 
 
 def ig_publish(p, token):
     me = ig_me(token)
     uid = me.get("user_id") or me.get("id")
-    _, _, c = http("POST", f"{ig_base()}/{uid}/media",
+    _, _, c = http("POST", f"{ig_base(token)}/{uid}/media",
                    data={"image_url": image_url(p["image"]), "caption": ig_caption(p), "access_token": token})
     cid = c["id"]
     for _ in range(20):  # Instagram processes the image before it can be published
-        _, _, s = http("GET", f"{ig_base()}/{cid}?" + urllib.parse.urlencode({"fields": "status_code", "access_token": token}))
+        _, _, s = http("GET", f"{ig_base(token)}/{cid}?" + urllib.parse.urlencode({"fields": "status_code", "access_token": token}))
         if s.get("status_code") == "FINISHED":
             break
         if s.get("status_code") == "ERROR":
             raise RuntimeError(f"Instagram could not process the image: {s}")
         time.sleep(5)
-    _, _, r = http("POST", f"{ig_base()}/{uid}/media_publish", data={"creation_id": cid, "access_token": token})
+    _, _, r = http("POST", f"{ig_base(token)}/{uid}/media_publish", data={"creation_id": cid, "access_token": token})
     mid = r["id"]
     try:
-        _, _, l = http("GET", f"{ig_base()}/{mid}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": token}))
+        _, _, l = http("GET", f"{ig_base(token)}/{mid}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": token}))
         return mid, l.get("permalink", "")
     except ApiError:
         return mid, ""
