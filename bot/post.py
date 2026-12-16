@@ -276,14 +276,22 @@ def ig_insights(token, mid, names):
                 out[d["name"]] = v
         return out
     try:
-        return parse(ig_get(token, f"{mid}/insights", metric=",".join(names)))
-    except ApiError:
-        out = {}
+        raw = ig_get(token, f"{mid}/insights", metric=",".join(names))
+        got = parse(raw)
+        if not got:
+            print(f"  insights for {mid}: answer had no numbers: {json.dumps(raw)[:300]}")
+        return got
+    except ApiError as first:
+        out, errs = {}, []
         for n in names:  # some metrics aren't available for every media type: ask one at a time
             try:
                 out.update(parse(ig_get(token, f"{mid}/insights", metric=n)))
-            except ApiError:
-                pass
+            except ApiError as e:
+                errs.append(f"{n}: {str(e)[:160]}")
+        if not out:  # say why, so a missing permission shows up in the run log
+            print(f"  insights for {mid}: none readable. {str(first)[:300]}")
+            for e in errs[:3]:
+                print("   ", e)
         return out
 
 
@@ -620,7 +628,7 @@ def cmd_report(posts):
     lines.append("| New followers during its weeks | " + " | ".join(f"{gain[s]:+d}" for s in names) + " |")
     today = today_ist()
     week = today - dt.timedelta(days=today.weekday())
-    nxt = style_for(today + dt.timedelta(days=1))
+    nxt = style_for(week + dt.timedelta(days=7))  # the Monday after this week, whatever day the report runs
     body = ("**Instagram style test.** Weeks alternate between **navy + gold** and **topic colours**, "
             f"starting {TEST_START:%d %b %Y}. Decision day: **{TEST_DECIDE:%d %b %Y}**.\n\n" + "\n".join(lines) +
             f"\n\nNext week's style: **{names[nxt]}**.\n\n"
