@@ -56,4 +56,6 @@ Each post is one object. Dates are YYYY-MM-DD. IDs are `<date>-ig` or `<date>-li
 ```
 - **Card types:** `list` (numbered or ✓ tags; ✕ for a 'don't'), `mythfact` (items tagged MYTH/FACT or ALONE/MARTI), `formula` (add `"box": "A = B ÷ C"`), `hero`, `founder` (uses the founder photo). 3–6 items.
 - **Tags:** "1"–"9", "✓", "✕", or a short word ("Tip", "e.g.", "₹14,999").
+- **Instagram formats:** each Instagram `list`/`mythfact`/`formula` post becomes a swipe carousel (cover, one slide per item, a "Found this useful?" slide), a reel the next morning, and stories (teaser the evening before, "new post", myth-or-fact quiz in the evening, answer next morning). Keep item text short: it is shown big, one point per slide.
+- **`story_quiz`** (required on those posts): `{"claim": "...", "answer": "Myth" or "Fact", "why": "..."}`. The claim is a common belief linked to the post's topic, max ~70 characters, in quotes on the story. The why is 1–2 short sentences (max ~170 characters) that explain the answer using only what the post itself teaches. No numbers or platform rules you're not sure of.
 - **LinkedIn posts:** no `card`. Set `"image": null` (text only) or reuse an earlier Instagram image path. 3 hashtags. Max ~1,300 characters.

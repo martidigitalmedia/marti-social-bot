@@ -7,14 +7,16 @@ if something blocks you, stop and explain what happened in your final message.
 1. `git pull --rebase` so you have the bot's latest post statuses.
 2. Read `CONTENT-RULES.md` fully, and the last 30 entries of `posts.json`.
 3. Find the last scheduled date in `posts.json`. If posts already exist for **10 or more days ahead of today**, stop: the queue is full.
-4. Otherwise add the next **7 days** of posts after the last scheduled date, following the weekly mix (Instagram Mon/Wed/Fri, LinkedIn Tue/Thu). Append them to `posts.json`, keeping its format.
-5. `node tools/render.cjs`. It renders images only for new posts. Open every new image and check that no text is cut off or crowded. If a card prints `k=` below 0.85, shorten its text and render that post again with `node tools/render.cjs <id>`.
+4. Otherwise add the next **7 days** of posts after the last scheduled date, following the weekly mix (Instagram Mon/Wed/Fri, LinkedIn Tue/Thu). Append them to `posts.json`, keeping its format. Every Instagram `list`, `mythfact` or `formula` post must also get a `story_quiz` (see CONTENT-RULES.md). Do not set `style` yourself.
+5. `node tools/build.cjs` renders, for every new Instagram post, the swipe carousel, the reel and the stories into `media/<id>/`, choosing the style for that week (style test: navy + gold and topic colours alternate weekly). Each reel takes about a minute. For `hero`/`founder` posts it renders nothing: run `node tools/render.cjs` for those (single image in `images/`). Open slide 1, one middle slide, `story-teaser.jpg` and `story-answer.jpg` of every new post and check nothing is cut off or crowded; if something is, shorten the text and run `node tools/build.cjs <id>` again.
 6. `python bot/post.py check` must report 0 problems.
 7. Commit and push:
    ```
-   git add posts.json images
+   git add posts.json images media
    git -c user.name=martidigitalmedia -c user.email=martidigitalmedia@gmail.com commit -m "Content: week of <first date>"
    git push
    ```
    If the push is rejected, `git pull --rebase` and push again.
-8. Final message: list the new posts (date, platform, theme), one line each.
+8. Style test check: read the newest open GitHub issue labelled `style-test` (public repo, no login needed):
+   `curl -s "https://api.github.com/repos/martidigitalmedia/marti-social-bot/issues?labels=style-test&state=open"` and take its body.
+9. Final message: list the new posts (date, platform, theme, style), one line each. Then a 2–3 line "Style test" summary from that issue in plain words: which style is ahead on (saves + shares) ÷ reach and reach, by how much, and whether the gap is big enough to trust yet (about 1.5x or more, holding for 2+ weeks). From **17 Jan 2027** on, give a clear recommendation: keep navy + gold, keep topic colours, or keep alternating, with the numbers behind it. Never invent numbers: if the issue has no data, say so.

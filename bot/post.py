@@ -6,8 +6,13 @@ GitHub secrets; it never sees a password. Standard library only, so nothing to i
   python bot/post.py check                 validate posts.json and images
   python bot/post.py dry [--date 2026-11-16]   show what would be posted that day (no network)
   python bot/post.py preview               open a GitHub issue showing tomorrow's post(s)
-  python bot/post.py post                  publish everything due today
+  python bot/post.py post                  publish everything due now (9 AM and 7 PM IST slots)
+  python bot/post.py report                collect Instagram insights and post the style-test report
   python bot/post.py whoami                test the tokens (prints account names only)
+
+Instagram posts that have "media" (built by tools/build.cjs) are published as:
+  evening before 7 PM: teaser story · day 9 AM: carousel + "new post" story · day 7 PM: myth-or-fact story
+  next day 9 AM: reel + quiz answer story
 
 Environment (GitHub secrets): IG_TOKEN, LINKEDIN_TOKEN, GITHUB_TOKEN (automatic in Actions).
 Optional: IG_API_VERSION, LINKEDIN_VERSION, GITHUB_REPOSITORY, BOT_BRANCH.
@@ -24,6 +29,13 @@ BRANCH = os.environ.get("BOT_BRANCH", "main")
 IG_VER = os.environ.get("IG_API_VERSION", "v22.0")
 LI_VER = os.environ.get("LINKEDIN_VERSION", "202608")
 CATCH_UP_DAYS = 2           # a post missed by a late run is still published up to 2 days later
+AM_HOUR, PM_HOUR = 9, 19    # IST slots. GitHub sometimes starts scheduled runs hours early, so the bot
+                            # never publishes before the slot; later runs the same day pick it up.
+STORY_WINDOW_H = 14         # a story missed by more than this many hours is dropped (it would be stale)
+SHA = os.environ.get("GITHUB_SHA") or BRANCH
+STATS = ROOT / "stats.json"
+TEST_START = dt.date(2026, 12, 14)   # style test: weeks alternate classic (navy+gold) / topic colours
+TEST_DECIDE = dt.date(2027, 1, 17)
 STOP_LABEL = "stop"         # add this label to a preview issue to cancel that post
 
 
@@ -72,6 +84,28 @@ def image_url(path):
     return f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{path}"
 
 
+def media_url(path):
+    """Public URL Instagram downloads from. jsDelivr serves repo files with the right type (video/mp4),
+    and pinning the commit means a re-rendered file is never served stale."""
+    return f"https://cdn.jsdelivr.net/gh/{REPO}@{SHA}/{path}"
+
+
+def now_ist():
+    return dt.datetime.now(IST)
+
+
+def style_for(day):
+    return "classic" if ((day - TEST_START).days // 7) % 2 == 0 else "topic"
+
+
+def load_stats():
+    return json.loads(STATS.read_text("utf-8")) if STATS.exists() else {"followers": {}}
+
+
+def save_stats(st):
+    STATS.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n", "utf-8")
+
+
 def ig_caption(p):
     return p["caption"] + ("\n\n" + p["hashtags"] if p.get("hashtags") else "")
 
@@ -96,6 +130,16 @@ def problems(p):
             out.append(f"image file not found: {img}")
         if not img.lower().endswith((".jpg", ".jpeg")):
             out.append("image must be a .jpg (Instagram only accepts JPEG)")
+    m = p.get("media")
+    if m:
+        files = list(m.get("slides", [])) + list(m.get("stories", {}).values()) + ([m["reel"]] if m.get("reel") else [])
+        for f in files:
+            if not (ROOT / f).exists():
+                out.append(f"media file not found: {f}")
+        if not 2 <= len(m.get("slides", [])) <= 10:
+            out.append("a carousel needs 2 to 10 slides")
+        if m.get("reel") and not m["reel"].endswith(".mp4"):
+            out.append("reel must be an .mp4")
     if p.get("platform") == "instagram":
         if not img:
             out.append("Instagram posts need an image")
@@ -147,26 +191,132 @@ def ig_me(token):
     return {"user_id": me.get("id"), "username": me.get("username")}
 
 
-def ig_publish(p, token):
-    me = ig_me(token)
-    uid = me.get("user_id") or me.get("id")
-    _, _, c = http("POST", f"{ig_base(token)}/{uid}/media",
-                   data={"image_url": image_url(p["image"]), "caption": ig_caption(p), "access_token": token})
-    cid = c["id"]
-    for _ in range(20):  # Instagram processes the image before it can be published
-        _, _, s = http("GET", f"{ig_base(token)}/{cid}?" + urllib.parse.urlencode({"fields": "status_code", "access_token": token}))
+_UID = {}
+
+
+def ig_uid(token):
+    if token not in _UID:
+        me = ig_me(token)
+        _UID[token] = me.get("user_id") or me.get("id")
+    return _UID[token]
+
+
+def ig_get(token, path, **params):
+    _, _, r = http("GET", f"{ig_base(token)}/{path}?" + urllib.parse.urlencode({**params, "access_token": token}))
+    return r
+
+
+def ig_create(token, params):
+    _, _, c = http("POST", f"{ig_base(token)}/{ig_uid(token)}/media", data={**params, "access_token": token})
+    return c["id"]
+
+
+def ig_wait(token, cid, tries=20, every=5):
+    """Instagram downloads and processes media before it can be published (videos take longest)."""
+    for _ in range(tries):
+        s = ig_get(token, cid, fields="status_code,status")
         if s.get("status_code") == "FINISHED":
-            break
-        if s.get("status_code") == "ERROR":
-            raise RuntimeError(f"Instagram could not process the image: {s}")
-        time.sleep(5)
-    _, _, r = http("POST", f"{ig_base(token)}/{uid}/media_publish", data={"creation_id": cid, "access_token": token})
+            return
+        if s.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram could not process the media: {s}")
+        time.sleep(every)
+    raise RuntimeError("Instagram is still processing the media; will retry on the next run")
+
+
+def ig_finish(token, cid, tries=20):
+    ig_wait(token, cid, tries)
+    _, _, r = http("POST", f"{ig_base(token)}/{ig_uid(token)}/media_publish", data={"creation_id": cid, "access_token": token})
     mid = r["id"]
     try:
-        _, _, l = http("GET", f"{ig_base(token)}/{mid}?" + urllib.parse.urlencode({"fields": "permalink", "access_token": token}))
-        return mid, l.get("permalink", "")
+        return mid, ig_get(token, mid, fields="permalink").get("permalink", "")
     except ApiError:
         return mid, ""
+
+
+def reel_caption(p):
+    first = p["caption"].split("\n\n")[0]
+    return (first + "\n\nThe full post is on our profile. Save this reel for later."
+            + ("\n\n" + p["hashtags"] if p.get("hashtags") else ""))
+
+
+def ig_publish(p, token, key="feed"):
+    m = p.get("media") or {}
+    if key == "feed":
+        if m.get("slides"):
+            kids = [ig_create(token, {"image_url": media_url(s), "is_carousel_item": "true"}) for s in m["slides"]]
+            for k in kids:
+                ig_wait(token, k)
+            cid = ig_create(token, {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": ig_caption(p)})
+        else:
+            cid = ig_create(token, {"image_url": media_url(p["image"]), "caption": ig_caption(p)})
+        return ig_finish(token, cid)
+    if key == "reel":
+        cid = ig_create(token, {"media_type": "REELS", "video_url": media_url(m["reel"]), "caption": reel_caption(p), "share_to_feed": "true"})
+        return ig_finish(token, cid, tries=60)  # up to 5 minutes
+    if key.startswith("story_"):
+        cid = ig_create(token, {"media_type": "STORIES", "image_url": media_url(m["stories"][key[6:]])})
+        return ig_finish(token, cid)
+    raise ValueError(key)
+
+
+# ---------------------------------------------------------------- Instagram insights (style test)
+METRICS = {
+    "feed": ["reach", "saved", "shares", "likes", "comments", "total_interactions", "views"],
+    "reel": ["reach", "saved", "shares", "likes", "comments", "total_interactions", "views", "ig_reels_avg_watch_time"],
+    "story": ["reach", "replies", "shares", "total_interactions", "views"],
+}
+
+
+def ig_insights(token, mid, names):
+    def parse(r):
+        out = {}
+        for d in r.get("data", []):
+            v = (d.get("values") or [{}])[0].get("value") if d.get("values") else (d.get("total_value") or {}).get("value")
+            if isinstance(v, (int, float)):
+                out[d["name"]] = v
+        return out
+    try:
+        return parse(ig_get(token, f"{mid}/insights", metric=",".join(names)))
+    except ApiError:
+        out = {}
+        for n in names:  # some metrics aren't available for every media type: ask one at a time
+            try:
+                out.update(parse(ig_get(token, f"{mid}/insights", metric=n)))
+            except ApiError:
+                pass
+        return out
+
+
+def collect_metrics(posts, token):
+    """Saves insights on each published item into posts.json, and today's follower count into stats.json.
+    Story insights only exist for 24 hours, so they're read on every run while the story is live."""
+    now = now_ist()
+    got = 0
+    for p in posts:
+        if p.get("platform") != "instagram":
+            continue
+        for key, item in published_items(p):
+            at = dt.datetime.fromisoformat(item["at"])
+            age_h = (now - at).total_seconds() / 3600
+            kind = "story" if key.startswith("story_") else ("reel" if key == "reel" else "feed")
+            prev = (p.get("metrics") or {}).get(key, {})
+            if kind == "story" and age_h > 24:
+                continue
+            if kind != "story" and (age_h > 24 * 35 or age_h < 1):
+                continue
+            if kind != "story" and prev.get("at") and (now - dt.datetime.fromisoformat(prev["at"])).total_seconds() < 20 * 3600:
+                continue
+            vals = ig_insights(token, item["id"], METRICS[kind])
+            if vals:
+                p.setdefault("metrics", {})[key] = {**vals, "at": now.isoformat(timespec="minutes")}
+                got += 1
+    st = load_stats()
+    try:
+        st.setdefault("followers", {})[now.date().isoformat()] = ig_get(token, ig_uid(token), fields="followers_count")["followers_count"]
+        save_stats(st)
+    except (ApiError, KeyError) as e:
+        print("  followers: not available:", str(e)[:200])
+    print(f"  insights updated for {got} item(s)")
 
 
 # ---------------------------------------------------------------- LinkedIn (Posts API, member profile)
@@ -250,7 +400,11 @@ def cmd_preview(posts):
             continue
         img = f"![post image]({image_url(p['image'])})\n\n" if p.get("image") else ""
         cap = ig_caption(p) if p["platform"] == "instagram" else p["caption"] + "\n\n" + (p.get("hashtags") or "")
-        body = (f"**Goes live on {p['platform'].title()} tomorrow ({p['date']}) at about 9 AM IST.**\n\n"
+        m = p.get("media") or {}
+        extra = (f"Format: **carousel of {len(m['slides'])} slides** ({p.get('style', '')} style)"
+                 + (", plus a **reel** the next morning" if m.get("reel") else "")
+                 + (f" and {len(m.get('stories', {}))} stories" if m.get("stories") else "") + ".\n\n") if m else ""
+        body = (f"**Goes live on {p['platform'].title()} tomorrow ({p['date']}) at about 9 AM IST.**\n\n{extra}"
                 f"Nothing to do if it looks right. To cancel it, add the label **`{STOP_LABEL}`** to this issue.\n\n"
                 f"---\n\n{img}{cap}")
         gh("POST", "/issues", {"title": f"Tomorrow on {p['platform'].title()}: {p.get('theme', '')} [{p['id']}]",
@@ -266,50 +420,220 @@ def cmd_preview(posts):
 
 
 # ---------------------------------------------------------------- publish
+def jobs(p):
+    """What gets published for a post, when: (key, date, slot)."""
+    d = dt.date.fromisoformat(p["date"])
+    m = p.get("media")
+    if p.get("platform") != "instagram" or not m:
+        return [("feed", d, "am")]
+    st, one = m.get("stories", {}), dt.timedelta(days=1)
+    out = [("feed", d, "am")]
+    if st.get("teaser"):
+        out.append(("story_teaser", d - one, "pm"))
+    if st.get("newpost"):
+        out.append(("story_newpost", d, "am"))
+    if st.get("quiz"):
+        out.append(("story_quiz", d, "pm"))
+    if m.get("reel"):
+        out.append(("reel", d + one, "am"))
+    if st.get("answer"):
+        out.append(("story_answer", d + one, "am"))
+    return out
+
+
+def state(p, key):
+    return p.get("posted") if key == "feed" else (p.get("done") or {}).get(key)
+
+
+def set_state(p, key, value):
+    if key == "feed":
+        p["posted"] = value
+    else:
+        p.setdefault("done", {})[key] = value
+
+
+def published_items(p):
+    return [(k, state(p, k)) for k, _, _ in jobs(p) if isinstance(state(p, k), dict) and state(p, k).get("id")]
+
+
+def slot_time(day, slot):
+    return dt.datetime.combine(day, dt.time(AM_HOUR if slot == "am" else PM_HOUR), IST)
+
+
+def due_jobs(posts, now):
+    """Jobs whose slot has started and that aren't done, oldest first."""
+    out = []
+    for p in posts:
+        if p.get("skipped"):
+            continue
+        for key, day, slot in jobs(p):
+            if state(p, key):
+                continue
+            start = slot_time(day, slot)
+            if now < start:
+                continue
+            late_h = (now - start).total_seconds() / 3600
+            if key.startswith("story_"):
+                if late_h > STORY_WINDOW_H:
+                    set_state(p, key, {"expired": now.isoformat(timespec="minutes")})
+                    continue
+                if key == "story_newpost" and not isinstance(p.get("posted"), dict):
+                    continue  # wait for the carousel itself
+                if key == "story_answer" and not (isinstance(state(p, "story_quiz"), dict) and state(p, "story_quiz").get("id")):
+                    if state(p, "story_quiz"):
+                        set_state(p, key, {"expired": now.isoformat(timespec="minutes")})
+                    continue  # no quiz went out, so no answer
+            elif (now.date() - day).days > CATCH_UP_DAYS:
+                continue
+            out.append((start, p, key))
+    out.sort(key=lambda x: (x[0], x[2] != "feed"))
+    return [(p, key) for _, p, key in out]
+
+
 def due_posts(posts, day):
-    lo = (day - dt.timedelta(days=CATCH_UP_DAYS)).isoformat()
-    return [p for p in posts if lo <= p["date"] <= day.isoformat() and not p.get("posted") and not p.get("skipped")]
+    """Posts with something due on `day` (used by dry runs)."""
+    now = dt.datetime.combine(day, dt.time(21, 0), IST)
+    seen = []
+    for p, _ in due_jobs([json.loads(json.dumps(x)) for x in posts], now):
+        if p["id"] not in [s["id"] for s in seen]:
+            seen.append(p)
+    return seen
 
 
-def cmd_post(posts, day):
+def cmd_post(posts, now):
     tokens = {"instagram": os.environ.get("IG_TOKEN"), "linkedin": os.environ.get("LINKEDIN_TOKEN")}
     failed = 0
-    for p in due_posts(posts, day):
-        errs = problems(p)
-        if errs:
-            p["error"] = "; ".join(errs); failed += 1
-            alert(f"Post {p['id']} was not published", f"Problems: {p['error']}. Fix posts.json and it will go out on the next run.")
+    checked, tried = {}, set()
+    def next_jobs():  # re-checked after each pass, so the "new post" story follows its carousel in the same run
+        return [(p, k) for p, k in due_jobs(posts, now) if (p["id"], k) not in tried]
+    if not next_jobs():
+        print(f"  nothing due at {now:%Y-%m-%d %H:%M} IST")
+    for p, key in (j for _ in range(3) for j in next_jobs()):
+        if (p["id"], key) in tried:
             continue
-        issue = preview_issue(p)
-        if issue and any(l["name"] == STOP_LABEL for l in issue.get("labels", [])):
-            p["skipped"] = dt.datetime.now(IST).isoformat(timespec="minutes")
-            gh("PATCH", f"/issues/{issue['number']}", {"state": "closed"})
-            print(f"  {p['id']}: skipped (stop label)")
+        tried.add((p["id"], key))
+        if p["id"] not in checked:
+            errs = problems(p)
+            issue = preview_issue(p) if key == "feed" else None
+            checked[p["id"]] = errs
+            if errs:
+                p["error"] = "; ".join(errs); failed += 1
+                alert(f"Post {p['id']} was not published", f"Problems: {p['error']}. Fix posts.json and it will go out on the next run.")
+            elif issue and any(l["name"] == STOP_LABEL for l in issue.get("labels", [])):
+                p["skipped"] = now.isoformat(timespec="minutes")
+                gh("PATCH", f"/issues/{issue['number']}", {"state": "closed"})
+                print(f"  {p['id']}: skipped (stop label)")
+        if checked[p["id"]] or p.get("skipped"):
             continue
         token = tokens[p["platform"]]
         if not token:
             print(f"  {p['id']}: no {p['platform']} token yet, waiting")
             continue
         try:
-            pid, link = (ig_publish if p["platform"] == "instagram" else li_publish)(p, token)
-            p["posted"] = {"at": dt.datetime.now(IST).isoformat(timespec="minutes"), "id": pid, "link": link}
+            if p["platform"] == "instagram":
+                pid, link = ig_publish(p, token, key)
+            else:
+                pid, link = li_publish(p, token)
+            set_state(p, key, {"at": now_ist().isoformat(timespec="minutes"), "id": pid, "link": link})
             p.pop("error", None)
-            print(f"  {p['id']}: published {link or pid}")
-            if issue:
-                gh("POST", f"/issues/{issue['number']}/comments", {"body": f"Published ✅ {link}"})
-                gh("PATCH", f"/issues/{issue['number']}", {"state": "closed"})
-        except Exception as e:  # keep going with the other platform
+            print(f"  {p['id']} {key}: published {link or pid}")
+            if key == "feed":
+                issue = preview_issue(p)
+                if issue:
+                    gh("POST", f"/issues/{issue['number']}/comments", {"body": f"Published ✅ {link}"})
+                    gh("PATCH", f"/issues/{issue['number']}", {"state": "closed"})
+        except Exception as e:  # keep going with the other jobs
             failed += 1
-            p["error"] = str(e)[:500]
-            print(f"  {p['id']}: FAILED {e}")
+            p["error"] = f"{key}: {str(e)[:500]}"
+            print(f"  {p['id']} {key}: FAILED {e}")
             if isinstance(e, ApiError) and e.status in (401, 403):
                 alert(f"Reconnect {p['platform'].title()}",
                       f"{p['platform'].title()} rejected the access token (it may have expired). "
                       "Follow 'Reconnect a platform' in SETUP.md. The post will go out on the next run after that.")
             else:
-                alert(f"Post {p['id']} failed", f"```\n{str(e)[:1500]}\n```\nThe bot will retry on the next run.")
+                alert(f"Post {p['id']} ({key}) failed", f"```\n{str(e)[:1500]}\n```\nThe bot will retry on the next run.")
         save(posts)
+    if tokens["instagram"]:
+        try:
+            collect_metrics(posts, tokens["instagram"])
+            save(posts)
+        except Exception as e:  # insights must never stop posting
+            print("  insights: skipped,", str(e)[:300])
     return failed == 0
+
+
+# ---------------------------------------------------------------- style test report
+def _avg(rows, k):
+    v = [r[k] for r in rows if isinstance(r.get(k), (int, float))]
+    return (sum(v) / len(v)) if v else None
+
+
+def _fmt(x, pct=False):
+    if x is None:
+        return "–"
+    return f"{x * 100:.1f}%" if pct else (f"{x:,.0f}" if x >= 10 else f"{x:.1f}")
+
+
+def cmd_report(posts):
+    token = os.environ.get("IG_TOKEN")
+    if token:
+        try:
+            collect_metrics(posts, token)
+            save(posts)
+        except Exception as e:
+            print("  insights: skipped,", str(e)[:300])
+    rows = {"classic": {"feed": [], "reel": [], "story": []}, "topic": {"feed": [], "reel": [], "story": []}}
+    for p in posts:
+        stl = p.get("style")
+        if stl not in rows:
+            continue
+        for key, m in (p.get("metrics") or {}).items():
+            kind = "story" if key.startswith("story_") else ("reel" if key == "reel" else "feed")
+            r = dict(m)
+            if r.get("reach"):
+                r["eng"] = ((r.get("saved") or 0) + (r.get("shares") or 0)) / r["reach"]
+            rows[stl][kind].append(r)
+    fol = load_stats().get("followers", {})
+    gain = {"classic": 0, "topic": 0}
+    days = sorted(fol)
+    for a, b in zip(days, days[1:]):
+        d = dt.date.fromisoformat(b)
+        if d >= TEST_START:
+            gain[style_for(d)] += fol[b] - fol[a]
+    names = {"classic": "Navy + gold", "topic": "Topic colours"}
+    lines = ["| | " + " | ".join(names.values()) + " |", "|---|---|---|"]
+    def row(label, kind, key, pct=False, count=False):
+        vals = [str(len(rows[s][kind])) if count else _fmt(_avg(rows[s][kind], key), pct) for s in names]
+        lines.append(f"| {label} | " + " | ".join(vals) + " |")
+    row("Carousels measured", "feed", None, count=True)
+    row("Carousel avg reach", "feed", "reach")
+    row("Carousel avg saves", "feed", "saved")
+    row("Carousel avg shares", "feed", "shares")
+    row("Carousel (saves+shares) ÷ reach", "feed", "eng", pct=True)
+    row("Reels measured", "reel", None, count=True)
+    row("Reel avg views", "reel", "views")
+    row("Reel avg reach", "reel", "reach")
+    row("Reel (saves+shares) ÷ reach", "reel", "eng", pct=True)
+    row("Stories measured", "story", None, count=True)
+    row("Story avg reach", "story", "reach")
+    row("Story avg replies", "story", "replies")
+    lines.append("| New followers during its weeks | " + " | ".join(f"{gain[s]:+d}" for s in names) + " |")
+    today = today_ist()
+    week = today - dt.timedelta(days=today.weekday())
+    nxt = style_for(today + dt.timedelta(days=1))
+    body = ("**Instagram style test.** Weeks alternate between **navy + gold** and **topic colours**, "
+            f"starting {TEST_START:%d %b %Y}. Decision day: **{TEST_DECIDE:%d %b %Y}**.\n\n" + "\n".join(lines) +
+            f"\n\nNext week's style: **{names[nxt]}**.\n\n"
+            "How to read it: the best single number is **(saves + shares) ÷ reach**, because it shows how useful people "
+            "found the post regardless of how many saw it. With few followers the numbers jump around: only trust a "
+            "difference that is large (about 1.5x or more) and holds for 2+ weeks.")
+    if not any(rows[s][k] for s in rows for k in rows[s]):
+        body += "\n\n_No insights yet. If this stays empty after a few posts, the Instagram token may lack the insights permission._"
+    print(body)
+    for i in gh("GET", "/issues?state=open&labels=style-test&per_page=20") or []:
+        gh("PATCH", f"/issues/{i['number']}", {"state": "closed"})
+    gh("POST", "/issues", {"title": f"Style test report: week of {week:%d %b %Y}", "body": body, "labels": ["style-test"]})
+    return True
 
 
 def cmd_whoami():
@@ -332,8 +656,9 @@ def cmd_whoami():
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["check", "dry", "preview", "post", "whoami"])
+    ap.add_argument("mode", choices=["check", "dry", "preview", "post", "report", "whoami"])
     ap.add_argument("--date", help="pretend today is YYYY-MM-DD (dry runs)")
+    ap.add_argument("--now", help="pretend the time is YYYY-MM-DDTHH:MM IST (testing)")
     a = ap.parse_args()
     posts = load()
     day = dt.date.fromisoformat(a.date) if a.date else today_ist()
@@ -342,6 +667,9 @@ def main():
     if a.mode == "dry":
         due = due_posts(posts, day)
         print(f"Due on {day}: {len(due)}")
+        now = dt.datetime.combine(day, dt.time(21, 0), IST)
+        for p, key in due_jobs([json.loads(json.dumps(x)) for x in posts], now):
+            print(f"  {p['id']} → {key}")
         for p in due:
             print(f"\n=== {p['id']} → {p['platform']} | image: {p.get('image') or 'none'}")
             print("problems: " + ("; ".join(problems(p)) or "none"))
@@ -352,7 +680,10 @@ def main():
     if a.mode == "preview":
         return cmd_preview(posts)
     if a.mode == "post":
-        sys.exit(0 if cmd_post(posts, day) else 1)
+        now = dt.datetime.fromisoformat(a.now).replace(tzinfo=IST) if a.now else now_ist()
+        sys.exit(0 if cmd_post(posts, now) else 1)
+    if a.mode == "report":
+        cmd_report(posts)
 
 
 if __name__ == "__main__":

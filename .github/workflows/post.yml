@@ -1,13 +1,17 @@
 name: Post to Instagram and LinkedIn
 
 on:
+  # GitHub sometimes starts scheduled runs hours early, so there are several runs per slot.
+  # The bot never publishes before 9 AM / 7 PM IST, and a later run picks up anything not yet done.
   schedule:
-    - cron: "30 3 * * *"    # 9:00 AM IST: publish today's posts
-    - cron: "30 12 * * *"   # 6:00 PM IST: open a preview issue for tomorrow
+    - cron: "30 3,5,7 * * *"     # 9 AM, 11 AM, 1 PM IST: morning posts, reels and stories
+    - cron: "30 12 * * *"        # 6 PM IST: open a preview issue for tomorrow
+    - cron: "30 13,15,17 * * *"  # 7 PM, 9 PM, 11 PM IST: evening stories
+    - cron: "45 14 * * 0"        # Sundays 8:15 PM IST: style-test report
   workflow_dispatch:
     inputs:
       mode:
-        description: "post, preview, whoami or check"
+        description: "post, preview, report, whoami or check"
         default: "whoami"
 
 permissions:
@@ -29,15 +33,15 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODE: ${{ github.event.inputs.mode || (github.event.schedule == '30 12 * * *' && 'preview' || 'post') }}
+          MODE: ${{ github.event.inputs.mode || (github.event.schedule == '30 12 * * *' && 'preview') || (github.event.schedule == '45 14 * * 0' && 'report') || 'post' }}
         run: python bot/post.py "$MODE"
       - name: Save what was posted
         if: always()
         run: |
-          if ! git diff --quiet posts.json; then
+          git add posts.json stats.json 2>/dev/null || git add posts.json
+          if ! git diff --cached --quiet; then
             git config user.name "marti-social-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add posts.json
             git commit -m "Bot: update post status"
-            git push
+            git pull --rebase && git push
           fi

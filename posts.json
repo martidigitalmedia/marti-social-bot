@@ -517,7 +517,7 @@
   "date": "2026-12-18",
   "platform": "instagram",
   "theme": "Bullet points that sell",
-  "image": "images/2026-12-18-ig.jpg",
+  "image": "media/2026-12-18-ig/slide-1.jpg",
   "type": "list",
   "card": {
    "kicker": "LISTING TIP",
@@ -547,14 +547,39 @@
    "cta": "Save this post"
   },
   "caption": "After the title and images, the bullet points (Amazon calls them \"About this item\") are where shoppers decide.\n\n5 rules we follow:\n\n1. Start each point with the benefit, then the detail. \"Stays crisp for weeks: resealable zip pouch\" beats \"Zip pouch packaging\".\n2. Answer the questions buyers keep asking. Your Q&A section and 1–3 star reviews tell you what they are.\n3. Be exact: sizes, quantities, materials, what's in the box.\n4. One idea per bullet, short enough to skim on a phone.\n5. No keyword stuffing and no claims you can't back up.\n\nOpen your top listing now and read the bullets as a buyer would. Would they convince you?",
-  "hashtags": "#amazonseller #listingoptimization #ecommercetips #d2cbrands #sellersofindia #martidigitalmedia"
+  "hashtags": "#amazonseller #listingoptimization #ecommercetips #d2cbrands #sellersofindia #martidigitalmedia",
+  "story_quiz": {
+   "claim": "More keywords in your bullet points means more sales.",
+   "answer": "Myth",
+   "why": "Buyers skim bullet points. Stuffed keywords make them harder to read, and marketplaces discourage keyword stuffing. Write for the buyer first."
+  },
+  "style": "classic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2026-12-18-ig/slide-1.jpg",
+    "media/2026-12-18-ig/slide-2.jpg",
+    "media/2026-12-18-ig/slide-3.jpg",
+    "media/2026-12-18-ig/slide-4.jpg",
+    "media/2026-12-18-ig/slide-5.jpg",
+    "media/2026-12-18-ig/slide-6.jpg",
+    "media/2026-12-18-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2026-12-18-ig/story-teaser.jpg",
+    "newpost": "media/2026-12-18-ig/story-newpost.jpg",
+    "quiz": "media/2026-12-18-ig/story-quiz.jpg",
+    "answer": "media/2026-12-18-ig/story-answer.jpg"
+   },
+   "reel": "media/2026-12-18-ig/reel.mp4"
+  }
  },
  {
   "id": "2026-12-21-ig",
   "date": "2026-12-21",
   "platform": "instagram",
   "theme": "Discounting checklist",
-  "image": "images/2026-12-21-ig.jpg",
+  "image": "media/2026-12-21-ig/slide-1.jpg",
   "type": "list",
   "card": {
    "kicker": "PRICING TIP",
@@ -584,7 +609,32 @@
    "cta": "Save this post"
   },
   "caption": "A discount can grow your sales, or quietly turn every order into a loss.\n\nBefore you cut a price, check:\n\n✓ What you keep per order after marketplace fees, ads and returns. A discount comes straight out of that.\n✓ Could a coupon do the job? It's easier to switch off than a permanent price cut.\n✓ Would a value pack, like a pack of 2, work better than a lower single price?\n✓ Is there an end date? Open-ended discounts become the price buyers expect.\n✓ Do you have the stock for the extra orders?\n\nIf you're not sure what each product really earns, our free marketplace audit includes that check. Link in bio.",
-  "hashtags": "#pricingstrategy #amazonseller #flipkartseller #ecommercetips #d2cbrands #martidigitalmedia"
+  "hashtags": "#pricingstrategy #amazonseller #flipkartseller #ecommercetips #d2cbrands #martidigitalmedia",
+  "story_quiz": {
+   "claim": "A bigger discount always means more profit.",
+   "answer": "Myth",
+   "why": "More orders at a lower price can leave you with less money after fees, ads and returns. Check what you keep before you cut the price."
+  },
+  "style": "topic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2026-12-21-ig/slide-1.jpg",
+    "media/2026-12-21-ig/slide-2.jpg",
+    "media/2026-12-21-ig/slide-3.jpg",
+    "media/2026-12-21-ig/slide-4.jpg",
+    "media/2026-12-21-ig/slide-5.jpg",
+    "media/2026-12-21-ig/slide-6.jpg",
+    "media/2026-12-21-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2026-12-21-ig/story-teaser.jpg",
+    "newpost": "media/2026-12-21-ig/story-newpost.jpg",
+    "quiz": "media/2026-12-21-ig/story-quiz.jpg",
+    "answer": "media/2026-12-21-ig/story-answer.jpg"
+   },
+   "reel": "media/2026-12-21-ig/reel.mp4"
+  }
  },
  {
   "id": "2026-12-22-li",
