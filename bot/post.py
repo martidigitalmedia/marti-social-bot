@@ -653,6 +653,16 @@ def cmd_whoami():
             print("Instagram:", "@" + ig_me(os.environ["IG_TOKEN"]).get("username", "?"))
         except ApiError as e:
             print("Instagram: token problem:", e)
+        tok = os.environ["IG_TOKEN"]
+        if tok.startswith("EAA"):  # list what the token is allowed to do (never prints the token)
+            try:
+                d = ig_get(tok, "debug_token", input_token=tok).get("data", {})
+                print("  token type:", d.get("type"), "| app:", d.get("application"), "| expires:", d.get("expires_at"))
+                print("  permissions:", ", ".join(sorted(d.get("scopes", []))) or "none listed")
+                for g in d.get("granular_scopes", []):
+                    print("   ", g.get("scope"), "->", ",".join(g.get("target_ids", [])) or "all")
+            except ApiError as e:
+                print("  could not read token permissions:", str(e)[:200])
     else:
         print("Instagram: no IG_TOKEN set")
     if os.environ.get("LINKEDIN_TOKEN"):
