@@ -236,6 +236,7 @@ def ig_finish(token, cid, tries=20):
 def reel_caption(p):
     first = p["caption"].split("\n\n")[0]
     return (first + "\n\nThe full post is on our profile. Save this reel for later."
+            + "\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link."
             + ("\n\n" + p["hashtags"] if p.get("hashtags") else ""))
 
 
@@ -446,6 +447,8 @@ def jobs(p):
         out.append(("reel", d + one, "am"))
     if st.get("answer"):
         out.append(("story_answer", d + one, "am"))
+    if st.get("cta"):  # the free-audit lead story, the evening after the post
+        out.append(("story_cta", d + one, "pm"))
     return out
 
 

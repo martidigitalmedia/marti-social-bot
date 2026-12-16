@@ -5,6 +5,7 @@
 //   story-newpost.jpg           post day, 9 AM (after the carousel)
 //   story-quiz.jpg              post day, 7 PM   (only if the post has "story_quiz")
 //   story-answer.jpg            next day, 9 AM   (only if the post has "story_quiz")
+//   story-cta.jpg               next day, 7 PM   (free-audit lead story: "DM us AUDIT")
 // Style test: weeks alternate between "classic" (navy + gold) and "topic" (colour by topic),
 // counted from Monday 2026-12-14. The style is saved on the post as "style".
 // Usage: node tools/build.cjs                 only posts that have no media yet
@@ -41,6 +42,7 @@ async function build(p, { reel = true } = {}) {
     await studio.jpg(st.quiz, path.join(dir, "story-quiz.jpg")); media.stories.quiz = `${rel}/story-quiz.jpg`;
     await studio.jpg(st.answer, path.join(dir, "story-answer.jpg")); media.stories.answer = `${rel}/story-answer.jpg`;
   }
+  await studio.jpg(st.cta, path.join(dir, "story-cta.jpg")); media.stories.cta = `${rel}/story-cta.jpg`;
   if (reel) { await studio.reel(q, path.join(dir, "reel.mp4")); media.reel = `${rel}/reel.mp4`; }
   p.style = style;
   p.format = "carousel";

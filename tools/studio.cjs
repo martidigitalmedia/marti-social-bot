@@ -130,6 +130,17 @@ function content(p) {
 }
 
 // ---------- carousel ----------
+// lead call-to-action used on the last carousel slide, the reel's end card and the daily CTA story.
+// `verb` is "Comment" on feed posts and reels, "DM us" on stories (stories have no comments).
+const ctaCard = (x, y, w, t, verb = "Comment", h = 290) => {
+  const fill = t.acc === "#FFFFFF" ? t.bg : t.acc;
+  return `<rect x="${x + 14}" y="${y + 14}" width="${w}" height="${h}" rx="44" fill="#000" fill-opacity="0.35"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="44" fill="${fill}" stroke="${t.ink}" stroke-width="6"/>
+    <text x="${x + w / 2}" y="${y + 70}" text-anchor="middle" font-size="34" font-weight="900" letter-spacing="5" fill="${t.ink}" fill-opacity="0.75">WANT MORE SALES?</text>
+    <text x="${x + w / 2}" y="${y + 165}" text-anchor="middle" font-size="84" font-weight="900" font-family="${BLACK}" fill="${t.ink}">${verb} “AUDIT”</text>
+    <text x="${x + w / 2}" y="${y + 232}" text-anchor="middle" font-size="34" font-weight="800" fill="${t.ink}">Free check of your Amazon, Flipkart &amp; Blinkit listings</text>`;
+};
+
 async function carouselSlides(p) {
   const t = themeFor(p), W = 1080, H = 1350, X = 90, k = content(p), N = k.items.length + 2, out = [];
   const counter = (i) => `<rect x="${W - X - 120}" y="70" width="120" height="58" rx="29" fill="${t.ink}"/><text x="${W - X - 60}" y="110" text-anchor="middle" font-size="28" font-weight="900" fill="${t.acc}">${i}/${N}</text>`;
@@ -178,13 +189,12 @@ async function carouselSlides(p) {
   out.push(doc(W, H, t, `${B(t, W, H, t.ink, t.bg, 540, 1500, 520)}
     ${handle(X, 110, t, "#fff")}<rect x="${W - X - 120}" y="70" width="120" height="58" rx="29" fill="${t.acc}"/><text x="${W - X - 60}" y="110" text-anchor="middle" font-size="28" font-weight="900" fill="${t.ink}">${N}/${N}</text>
     ${cb.svg}
-    ${icon(X, 560, "SAVE", "M10 0 H70 V90 L40 66 L10 90 Z")}
-    ${icon(X + 315, 560, "SHARE", "M0 45 L80 5 L55 85 L40 52 Z M40 52 L80 5")}
-    ${icon(X + 630, 560, "FOLLOW", "M40 40 m-20 0 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0 M5 90 C5 62 75 62 75 90 M80 20 V50 M65 35 H95")}
-    <rect x="${X + 8}" y="${930 + 8}" width="${W - 2 * X - 16}" height="120" rx="60" fill="${t.bg}"/>
-    <rect x="${X}" y="930" width="${W - 2 * X - 16}" height="120" rx="60" fill="${t.acc}" stroke="${t.paper}" stroke-width="5"/>
-    <text x="${W / 2 - 8}" y="1008" text-anchor="middle" font-size="46" font-weight="900" font-family="${BLACK}" fill="${t.ink}">A new tip every Mon · Wed · Fri</text>
-    <text x="${W / 2}" y="1160" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" fill-opacity="0.85">martidigitalmedia.com</text>`));
+    ${icon(X, 500, "SAVE", "M10 0 H70 V90 L40 66 L10 90 Z")}
+    ${icon(X + 315, 500, "SHARE", "M0 45 L80 5 L55 85 L40 52 Z M40 52 L80 5")}
+    ${icon(X + 630, 500, "FOLLOW", "M40 40 m-20 0 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0 M5 90 C5 62 75 62 75 90 M80 20 V50 M65 35 H95")}
+    ${ctaCard(X, 830, W - 2 * X - 16, t)}
+    <text x="${W / 2}" y="1200" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" fill-opacity="0.85">A new tip every Mon · Wed · Fri</text>
+    <text x="${W / 2}" y="1252" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" fill-opacity="0.6">martidigitalmedia.com</text>`));
   return out;
 }
 
@@ -246,6 +256,25 @@ async function stories(p) {
     <text x="${W / 2 - 10}" y="${vy - 40}" text-anchor="middle" font-size="140" font-weight="900" font-family="${BLACK}" fill="${myth ? "#fff" : t.ink}">${myth ? "✕ MYTH" : "✓ FACT"}</text></g>
     ${q.why ? card(X, vy + 60, W - 2 * X - 14, whyH, t, t.cardStroke || t.ink, t.paper) + wb.svg : ""}
     ${handle(X, 1690, t, t.text)}`);
+
+  // lead story: the free audit offer (stories can't take comments, so it asks for a DM)
+  const AL = await layout("Want us to check your listings?", 112, W - 2 * X, 4);
+  const ab = drawBlock(AL, X, 400, { fill: t.classic ? "#fff" : t.text, hi: new Set(["check", "your", "listings?"]), marker: t.acc === "#FFFFFF" ? t.paper : t.acc, markerInk: t.ink });
+  const ly = ab.y + 40;
+  const checks = ["Titles, images & A+ content", "Ads & keywords", "Quick-commerce readiness"];
+  let list = card(X, ly, W - 2 * X - 14, checks.length * 100 + 50, t);
+  checks.forEach((c, i) => {
+    const ry = ly + 88 + i * 100;
+    list += `<circle cx="${X + 70}" cy="${ry - 13}" r="32" fill="${t.ink}"/><text x="${X + 70}" y="${ry + 1}" text-anchor="middle" font-size="38" font-weight="900" fill="${t.acc === "#FFFFFF" ? "#fff" : t.acc}">✓</text>
+      <text x="${X + 130}" y="${ry}" font-size="44" font-weight="800" fill="${t.cardText || t.ink}">${esc(c)}</text>`;
+  });
+  const cy2 = ly + checks.length * 100 + 50 + 50;
+  out.cta = doc(W, H, t, `${B(t, W, H, t.bg, t.bg2, 980, 300, 420)}
+    ${sticker(X, 260, "FREE · NO CATCH", 38, t.ink, t.acc, -4, t)}
+    ${ab.svg}${list}
+    ${ctaCard(X, cy2, W - 2 * X - 16, t, "DM us")}
+    <text x="${W / 2}" y="${cy2 + 360}" text-anchor="middle" font-size="40" font-weight="800" fill="${t.classic ? "#fff" : t.text}">or tap the link in our bio</text>
+    ${handle(X, 1690, t, t.classic ? "#fff" : t.text)}`);
   return { t, ...out };
 }
 
@@ -275,7 +304,7 @@ async function reel(p, file) {
   const segs = [{ type: "hook", dur: 3.5, L: hookL }];
   for (const it of k.items) segs.push({ type: "item", dur: 2.5, it, L: await layout(it.text, 100, W - 2 * X - 120, 6, SANS, 800) });
   const endL = await layout("Save it. Share it. Sell faster.", 116, W - 2 * X, 4);
-  segs.push({ type: "end", dur: 3.5, L: endL });
+  segs.push({ type: "end", dur: 4.5, L: endL }); // long enough to read the AUDIT call-to-action
   let acc0 = 0; for (const s of segs) { s.start = acc0; acc0 += s.dur; }
   const total = acc0;
 
@@ -318,9 +347,8 @@ async function reel(p, file) {
         body += `<g transform="translate(${W / 2} 640) scale(${easeBack(tl / 0.4) * pulse})">${logoBadge(0, 0, 130, t)}</g>`;
         body += drawBlock(seg.L, X, 820, { fill: "#fff", align: "center", boxW: W - 2 * X, hi: new Set(["sell", "faster"]), marker: t.acc === "#FFFFFF" ? t.bg : t.acc, markerInk: t.ink, markerP: easeOut((tl - 1.3) / 0.3), anim: (i) => pop(0.3 + i * 0.13) }).svg;
         const by = 820 + seg.L.lines.length * seg.L.lh + 110;
-        body += `<g opacity="${clamp((tl - 1.6) / 0.2)}" transform="translate(${W / 2} ${by + 60}) scale(${tl > 1.8 ? pulse : 1}) translate(${-W / 2} ${-(by + 60)})">
-          ${card(X + 40, by, W - 2 * X - 94, 120, t, t.ink, t.acc === "#FFFFFF" ? t.bg : t.acc, 60, 10)}
-          <text x="${W / 2 - 7}" y="${by + 78}" text-anchor="middle" font-size="48" font-weight="900" font-family="${BLACK}" fill="${t.ink}">Follow @marti_digitalmedia</text></g>`;
+        body += `<g opacity="${clamp((tl - 1.4) / 0.2)}" transform="translate(${W / 2} ${by + 145}) scale(${tl > 1.6 ? pulse : 0.6 + 0.4 * easeBack((tl - 1.4) / 0.3)}) translate(${-W / 2} ${-(by + 145)})">
+          ${ctaCard(X, by, W - 2 * X - 16, t)}</g>`;
       }
       const svg = doc(W, H, t, `${t.classic ? classicBg(W, H, 860 + 40 * Math.sin(tt / 2), 300 + (si % 2) * 1100) : bg(W, H, fill, blob, 920 + 30 * Math.sin(tt), 1650, 520)}
         <g transform="translate(${W / 2} ${H / 2}) scale(${zoom}) translate(${-W / 2} ${-H / 2})">${body}</g>

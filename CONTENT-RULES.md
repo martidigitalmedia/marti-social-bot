@@ -34,7 +34,17 @@ The bot posts in public with no human check, so these rules are strict. When uns
 | Thu | LinkedIn | Practical how-to or a question to the audience |
 | Fri | Instagram | Offer or trust post: free audit, pricing, how we work, meet the founder. At most every other week; otherwise another tip |
 
-Rotate topics so no theme repeats within 4 weeks (check the last 30 entries in posts.json). Mention the audit link in at most 2 of the 5 posts.
+Rotate topics so no theme repeats within 4 weeks (check the last 30 entries in posts.json).
+
+## Every post asks for the lead
+Every post must earn attention first (a real, useful tip) and then end with **one** short call to action. This is how posts turn into clients. Rules:
+- **Instagram captions:** the last line before the hashtags is always
+  `Want us to check your listings? Comment AUDIT and we'll send you the free audit link.`
+  Fri offer posts can use `DM us AUDIT` instead.
+- **LinkedIn posts:** end with `Want a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit`
+- One CTA per post, never in the middle, never more salesy than that. No fake urgency ("only 2 slots left") unless it's true.
+- The studio adds the same AUDIT call to action to the last carousel slide, the reel's end card and a daily "DM us AUDIT" story, so the caption and the visuals match.
+- Someone must answer every AUDIT comment or DM within a few hours with the audit link (martidigitalmedia.com/audit). A lead that waits goes cold.
 
 ## Format in posts.json
 Each post is one object. Dates are YYYY-MM-DD. IDs are `<date>-ig` or `<date>-li`.
