@@ -656,11 +656,8 @@ def cmd_whoami():
         tok = os.environ["IG_TOKEN"]
         if tok.startswith("EAA"):  # list what the token is allowed to do (never prints the token)
             try:
-                d = ig_get(tok, "debug_token", input_token=tok).get("data", {})
-                print("  token type:", d.get("type"), "| app:", d.get("application"), "| expires:", d.get("expires_at"))
-                print("  permissions:", ", ".join(sorted(d.get("scopes", []))) or "none listed")
-                for g in d.get("granular_scopes", []):
-                    print("   ", g.get("scope"), "->", ",".join(g.get("target_ids", [])) or "all")
+                d = ig_get(tok, "me/permissions").get("data", [])
+                print("  permissions:", ", ".join(sorted(f"{p.get('permission')}({p.get('status')})" for p in d)) or "none listed")
             except ApiError as e:
                 print("  could not read token permissions:", str(e)[:200])
     else:
