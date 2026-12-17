@@ -529,7 +529,12 @@
   "theme": "Sale-season prep how-to",
   "image": null,
   "caption": "Big marketplace sales reward the brands that prepared weeks earlier, not the ones that panic the night before.\n\nIf a sale event is coming up for your category, here's the simple checklist I'd run about three weeks out:\n\n1. Stock first. Estimate how much you sell in a normal week, plan for a lot more during the sale, and get it into the warehouse early. Running out mid-sale wastes every rupee of ads you spent.\n\n2. Fix the listing before you promote it. Clear images, a title that matches what buyers search, and an honest description. A sale brings more visitors; a weak listing just loses more of them.\n\n3. Decide the deal with your margin in front of you. Work out what you keep after fees, ads and returns before you pick a discount.\n\n4. Set the ad budget per day and per product, not one big number. Watch it daily during the sale.\n\n5. Plan the day after. Prices, coupons and bids should go back to normal on time.\n\nEach marketplace has its own deal rules and deadlines, so check them early in Seller Central or the seller hub.\n\nWhat's the one thing that went wrong in your last sale?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
-  "hashtags": "#ecommerce #d2c #amazonseller"
+  "hashtags": "#ecommerce #d2c #amazonseller",
+  "posted": {
+   "at": "2026-12-17T19:26+05:30",
+   "id": "urn:li:share:7539327585982427137",
+   "link": "https://www.linkedin.com/feed/update/urn:li:share:7539327585982427137/"
+  }
  },
  {
   "id": "2026-12-18-ig",
@@ -593,7 +598,8 @@
    },
    "reel": "media/2026-12-18-ig/reel.mp4"
   },
-  "theme_color": "gold"
+  "theme_color": "gold",
+  "error": "story_teaser: HTTP 400 from https://graph.facebook.com/v22.0/17841453350675107/media: {\"error\":{\"message\":\"Only photo or video can be accepted as media type.\",\"code\":9004,\"type\":\"OAuthException\",\"error_subcode\":2207052,\"is_transient\":false,\"error_user_msg\":\"The media could not be fetched from this URI: https://cdn.jsdelivr.net/gh/martidigitalmedia/marti-social-bot@bd2c9923f44a720b48e4eccd4f6d17116b1121da/media/2026-12-18-ig/story-teaser.jpg.Please check the limitations section in o"
  },
  {
   "id": "2026-12-18-li",
