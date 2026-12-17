@@ -54,17 +54,22 @@ Repo → **Actions → Post to Instagram, Facebook and LinkedIn → Run workflow
 
 ---
 
-## Step 7: Copy every Instagram post to the Facebook Page (5 min, once)
-The bot posts each carousel and reel to the **Marti Digital Media** Facebook Page as well, at the same time as Instagram. It needs one Page token. Made this way, the token **never expires**.
+## Step 7: One never-expiring token for Instagram and Facebook (done 17 Dec 2026)
+The bot uses a **system user** called *Marti Bot* in the **marti_digitalmedia** business portfolio
+(the portfolio that owns the Facebook Page and @marti_digitalmedia). Its token never expires.
 
-1. Open **developers.facebook.com/tools/explorer**. Top right: **Meta App** = *Marti Social Bot*.
-2. **User or Page** → *Get User Access Token*. Under **Permissions** add `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`. Click **Generate Access Token**, and in the Facebook window choose **Marti Digital Media** and allow.
-3. Click the **ⓘ** next to the token → **Open in Access Token Tool** → **Extend Access Token** (bottom). Copy the new long-lived token.
-4. Back in the Explorer, paste that token into the **Access Token** box, type `me/accounts` in the query bar and click **Submit**. In the answer, find *Marti Digital Media* and copy its `access_token` (the long text after it, without the quotes).
-5. GitHub repo → **Settings → Secrets and variables → Actions → New repository secret**: name `FB_PAGE_TOKEN`, value = that token.
-6. **Actions → Post to Instagram, Facebook and LinkedIn → Run workflow** with mode `whoami`. It should print `Facebook Page: Marti Digital Media`.
+Marti Bot has only what it needs: Page and Instagram *Content, Community activity, Messages, Insights*,
+and the *Test app* role on Marti Social Bot. **No ads or money access.**
 
-Never paste a token into chat, an issue or a file. Only into the GitHub secret.
+To make a new token (only if it was revoked):
+1. business.facebook.com → **Settings** (portfolio *marti_digitalmedia*) → **Users → System users → Marti Bot → Generate token**.
+2. App: *Marti Social Bot*. Expiry: **Never**. Permissions: `instagram_basic`, `instagram_content_publish`,
+   `instagram_manage_comments`, `instagram_manage_insights`, `instagram_manage_messages`, `pages_show_list`,
+   `pages_read_engagement`, `pages_manage_posts`, `pages_manage_engagement`, `business_management`.
+3. Copy the token and paste the **same value** into two GitHub secrets: `IG_TOKEN` and `FB_PAGE_TOKEN`.
+4. **Actions → Run workflow** with mode `whoami`: it should print the Instagram account and `Facebook Page: Marti Digital Media`.
+
+Never paste a token into chat, an issue or a file. Only into the GitHub secrets.
 
 ## Day to day (optional)
 - **Previews:** GitHub emails you each evening. Install the GitHub mobile app to see them faster.
@@ -74,7 +79,7 @@ Never paste a token into chat, an issue or a file. Only into the GitHub secret.
 
 ## Reconnect a platform
 - **LinkedIn (every ~60 days):** repeat Step 3.5, then update the `LINKEDIN_TOKEN` secret (Settings → Secrets → pencil icon). The bot opens a "Reconnect LinkedIn" issue when it's needed.
-- **Facebook:** only if you change your Facebook password or remove the app. Repeat Step 7.
+- **Facebook / Instagram:** the Marti Bot token never expires. Only if it is revoked, repeat Step 7.
 - **Instagram:** only if you skipped Step 5, or changed your password. Repeat Step 2.5 and update `IG_TOKEN`.
 
 ## What the bot can't do (platform limits)

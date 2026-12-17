@@ -181,18 +181,31 @@ def cmd_check(posts):
 FB_VER = os.environ.get("FB_API_VERSION", IG_VER)
 FB = f"https://graph.facebook.com/{FB_VER}"
 FB_ON = bool(os.environ.get("FB_PAGE_TOKEN"))
+FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "1584804184706365")  # Marti Digital Media
 _PAGE = {}
 
 
 def fb_page(token):
+    """Works with a Page token (/me is the Page) or a system-user token (the Page comes from /me/accounts,
+    with its own never-expiring Page token), so one system-user token can serve Instagram and Facebook."""
     if token not in _PAGE:
-        _, _, me = http("GET", f"{FB}/me?" + urllib.parse.urlencode({"fields": "id,name", "access_token": token}))
-        _PAGE[token] = me
+        try:
+            _, _, acc = http("GET", f"{FB}/me/accounts?" + urllib.parse.urlencode({"fields": "id,name,access_token", "access_token": token}))
+        except ApiError:
+            acc = {}  # a Page token has no /accounts edge
+        pages = [p for p in (acc.get("data") or []) if p.get("access_token")] if isinstance(acc, dict) else []
+        if pages:
+            pick = next((p for p in pages if p["id"] == FB_PAGE_ID), pages[0])
+            _PAGE[token] = {"id": pick["id"], "name": pick.get("name"), "token": pick["access_token"]}
+        else:
+            _, _, me = http("GET", f"{FB}/me?" + urllib.parse.urlencode({"fields": "id,name", "access_token": token}))
+            _PAGE[token] = {"id": me["id"], "name": me.get("name"), "token": token}
     return _PAGE[token]
 
 
 def fb_post(token, path, params):
-    _, _, r = http("POST", f"{FB}/{fb_page(token)['id']}/{path}", data={**params, "access_token": token})
+    pg = fb_page(token)
+    _, _, r = http("POST", f"{FB}/{pg['id']}/{path}", data={**params, "access_token": pg["token"]})
     return r
 
 
