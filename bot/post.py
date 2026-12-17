@@ -773,20 +773,22 @@ def ig_audit_comments(token):
 
 
 def fb_audit_comments(token):
+    """Comments on the Facebook posts the bot published (ids saved in posts.json). Reading the Page feed
+    needs an extra Meta review, reading a post's own comments doesn't."""
     pg = fb_page(token)
-    _, _, feed = http("GET", f"{FB}/{pg['id']}/feed?" + urllib.parse.urlencode({
-        "fields": "id,permalink_url,created_time,comments.limit(50){id,message,from,created_time,comments{from}}",
-        "limit": 25, "access_token": pg["token"]}))
     out = []
-    for post in feed.get("data", []):
-        if not _recent(post.get("created_time")):
-            continue
-        for c in (post.get("comments") or {}).get("data", []):
-            if (c.get("from") or {}).get("id") == pg["id"] or not AUDIT_RE.search(c.get("message") or ""):
+    for p in load():
+        for key, v in (p.get("done") or {}).items():
+            if not key.startswith("fb_") or not isinstance(v, dict) or not v.get("id") or not _recent(v.get("at", "").replace("+05:30", "")):
                 continue
-            if any((r.get("from") or {}).get("id") == pg["id"] for r in (c.get("comments") or {}).get("data", [])):
-                continue
-            out.append((c, post.get("permalink_url")))
+            _, _, r = http("GET", f"{FB}/{v['id']}/comments?" + urllib.parse.urlencode({
+                "fields": "id,message,from,created_time,comments{from}", "limit": 50, "access_token": pg["token"]}))
+            for c in r.get("data", []):
+                if (c.get("from") or {}).get("id") == pg["id"] or not AUDIT_RE.search(c.get("message") or ""):
+                    continue
+                if any((x.get("from") or {}).get("id") == pg["id"] for x in (c.get("comments") or {}).get("data", [])):
+                    continue
+                out.append((c, v.get("link")))
     return out
 
 
