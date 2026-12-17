@@ -599,7 +599,13 @@
    "reel": "media/2026-12-18-ig/reel.mp4"
   },
   "theme_color": "gold",
-  "error": "story_teaser: HTTP 400 from https://graph.facebook.com/v22.0/17841453350675107/media: {\"error\":{\"message\":\"Only photo or video can be accepted as media type.\",\"code\":9004,\"type\":\"OAuthException\",\"error_subcode\":2207052,\"is_transient\":false,\"error_user_msg\":\"The media could not be fetched from this URI: https://cdn.jsdelivr.net/gh/martidigitalmedia/marti-social-bot@bd2c9923f44a720b48e4eccd4f6d17116b1121da/media/2026-12-18-ig/story-teaser.jpg.Please check the limitations section in o"
+  "done": {
+   "story_teaser": {
+    "at": "2026-12-17T19:28+05:30",
+    "id": "18060512930811641",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4054179741640399820"
+   }
+  }
  },
  {
   "id": "2026-12-18-li",
