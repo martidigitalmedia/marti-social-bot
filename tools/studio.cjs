@@ -251,10 +251,10 @@ async function stories(p) {
       : `<rect x="${X + 130}" y="${ry - 34}" width="${480 + ((i * 137) % 220)}" height="40" rx="20" fill="${t.cardText || t.ink}" fill-opacity="0.16"/>`;
   });
   y += listH + 60;
-  const QL = await layout(k.counted ? `Can you guess #${k.n}?` : "Find out tomorrow at 9 AM.", 72, W - 2 * X, 2);
+  const QL = await layout(k.counted ? `Can you guess #${k.n}?` : "Find out tomorrow at 7 AM.", 72, W - 2 * X, 2);
   const qb = drawBlock(QL, X, y, { fill: t.text, hi: new Set([`${k.n}`, "guess", "tomorrow"]), marker: t.acc, markerInk: t.ink });
   out.teaser = doc(W, H, t, `${B(t, W, H, t.bg, t.bg2, 980, 360, 420)}
-    ${sticker(X, 290, "TOMORROW · 9 AM", 38, t.ink, t.acc, -4, t)}
+    ${sticker(X, 290, "TOMORROW · 7 AM", 38, t.ink, t.acc, -4, t)}
     ${tb.svg}${rows}${qb.svg}
     ${handle(X, 1690, t, t.text)}`);
 

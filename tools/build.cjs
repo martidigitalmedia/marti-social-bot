@@ -1,11 +1,11 @@
 // Renders everything an Instagram post needs, into media/<post id>/:
-//   slide-1.jpg … slide-N.jpg   swipe carousel (posted on the post's date, 9 AM)
-//   reel.mp4                    reel (posted the next day, 9 AM)
-//   story-teaser.jpg            evening before, 7 PM
-//   story-newpost.jpg           post day, 9 AM (after the carousel)
-//   story-quiz.jpg              post day, 7 PM   (only if the post has "story_quiz")
-//   story-answer.jpg            next day, 9 AM   (only if the post has "story_quiz")
-//   story-cta.jpg               next day, 7 PM   (free-audit lead story: "DM us AUDIT")
+//   slide-1.jpg … slide-N.jpg   swipe carousel (posted on the post's date, 7 AM)
+//   reel.mp4                    reel (posted the next day, 6:45 PM)
+//   story-teaser.jpg            evening before, 6:45 PM
+//   story-newpost.jpg           post day, 7 AM (after the carousel)
+//   story-quiz.jpg              post day, 6:45 PM (only if the post has "story_quiz")
+//   story-answer.jpg            next day, 7 AM (only if the post has "story_quiz")
+//   story-cta.jpg               next day, 6:45 PM (free-audit lead story: "DM us AUDIT")
 // Style test: weeks alternate between "classic" (navy + gold) and "topic" (colour by topic),
 // counted from Monday 2026-12-14. The style is saved on the post as "style".
 // Usage: node tools/build.cjs                 only posts that have no media yet

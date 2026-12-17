@@ -6,14 +6,16 @@ GitHub secrets; it never sees a password. Standard library only, so nothing to i
   python bot/post.py check                 validate posts.json and images
   python bot/post.py dry [--date 2026-11-16]   show what would be posted that day (no network)
   python bot/post.py preview               open a GitHub issue showing tomorrow's post(s)
-  python bot/post.py post                  publish everything due now (9 AM and 7 PM IST slots)
+  python bot/post.py post                  publish everything due now (7 AM and 6:45 PM IST slots; LinkedIn 9 AM)
   python bot/post.py report                collect Instagram insights and post the style-test report
   python bot/post.py whoami                test the tokens (prints account names only)
 
 Instagram posts that have "media" (built by tools/build.cjs) are published as:
-  evening before 7 PM: teaser story · day 9 AM: carousel + "new post" story · day 7 PM: myth-or-fact story
-  next day 9 AM: quiz answer story · next day 7 PM: reel + free-audit story
-So once posts run daily there are two feed posts a day: a new carousel at 9 AM and a reel at 7 PM.
+  evening before 6:45 PM: teaser story · day 7 AM: carousel + "new post" story · day 6:45 PM: myth-or-fact story
+  next day 7 AM: quiz answer story · next day 6:45 PM: reel + free-audit story
+So once posts run daily there are two feed posts a day: a new carousel early morning (7 AM, founder's pick:
+people check their phone first thing) and a reel in the evening (6:45 PM, after work).
+LinkedIn posts go out at 9 AM on weekdays, when professionals read LinkedIn.
 With FB_PAGE_TOKEN set, every Instagram carousel/image and reel also goes to the Facebook Page
 at the same slot (stories are Instagram-only).
 
@@ -32,8 +34,8 @@ BRANCH = os.environ.get("BOT_BRANCH", "main")
 IG_VER = os.environ.get("IG_API_VERSION", "v22.0")
 LI_VER = os.environ.get("LINKEDIN_VERSION", "202608")
 CATCH_UP_DAYS = 2           # a post missed by a late run is still published up to 2 days later
-AM_HOUR, PM_HOUR = 9, 19    # IST slots. GitHub sometimes starts scheduled runs hours early, so the bot
-                            # never publishes before the slot; later runs the same day pick it up.
+SLOTS = {"am": (7, 0), "pm": (18, 45), "li": (9, 0)}  # IST. GitHub sometimes starts scheduled runs early, so
+                            # the bot never publishes before the slot; later runs the same day pick it up.
 STORY_WINDOW_H = 14         # a story missed by more than this many hours is dropped (it would be stale)
 SHA = os.environ.get("GITHUB_SHA") or BRANCH
 STATS = ROOT / "stats.json"
@@ -457,9 +459,9 @@ def cmd_preview(posts):
         cap = ig_caption(p) if p["platform"] == "instagram" else p["caption"] + "\n\n" + (p.get("hashtags") or "")
         m = p.get("media") or {}
         extra = (f"Format: **carousel of {len(m['slides'])} slides** ({p.get('style', '')} style)"
-                 + (", plus a **reel** the next evening (7 PM)" if m.get("reel") else "")
+                 + (", plus a **reel** the next evening (6:45 PM)" if m.get("reel") else "")
                  + (f" and {len(m.get('stories', {}))} stories" if m.get("stories") else "") + ".\n\n") if m else ""
-        body = (f"**Goes live on {p['platform'].title() + (' and Facebook' if FB_ON and p['platform'] == 'instagram' else '')} tomorrow ({p['date']}) at about 9 AM IST.**\n\n{extra}"
+        body = (f"**Goes live on {p['platform'].title() + (' and Facebook' if FB_ON and p['platform'] == 'instagram' else '')} tomorrow ({p['date']}) at about {'9 AM' if p['platform'] == 'linkedin' else '7 AM'} IST.**\n\n{extra}"
                 f"Nothing to do if it looks right. To cancel it, add the label **`{STOP_LABEL}`** to this issue.\n\n"
                 f"---\n\n{img}{cap}")
         gh("POST", "/issues", {"title": f"Tomorrow on {p['platform'].title()}: {p.get('theme', '')} [{p['id']}]",
@@ -481,7 +483,7 @@ def jobs(p):
     m = p.get("media")
     one = dt.timedelta(days=1)
     if p.get("platform") != "instagram":
-        return [("feed", d, "am")]
+        return [("feed", d, "li")]
     fb = [("fb_feed", d, "am")] if FB_ON else []
     if not m:
         return [("feed", d, "am")] + fb
@@ -520,7 +522,7 @@ def published_items(p):
 
 
 def slot_time(day, slot):
-    return dt.datetime.combine(day, dt.time(AM_HOUR if slot == "am" else PM_HOUR), IST)
+    return dt.datetime.combine(day, dt.time(*SLOTS[slot]), IST)
 
 
 def due_jobs(posts, now):

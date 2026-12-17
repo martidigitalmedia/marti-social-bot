@@ -2,11 +2,12 @@ name: Post to Instagram, Facebook and LinkedIn
 
 on:
   # GitHub sometimes starts scheduled runs hours early, so there are several runs per slot.
-  # The bot never publishes before 9 AM / 7 PM IST, and a later run picks up anything not yet done.
+  # The bot never publishes before its slot (7 AM / 6:45 PM IST, LinkedIn 9 AM); a later run picks up anything missed.
   schedule:
-    - cron: "30 3,5,7 * * *"     # 9 AM, 11 AM, 1 PM IST: morning posts, reels and stories
+    - cron: "30 1,2,4 * * *"     # 7, 8, 10 AM IST: carousel + "new post" and answer stories
+    - cron: "30 3,5 * * *"       # 9 AM, 11 AM IST: LinkedIn
     - cron: "30 12 * * *"        # 6 PM IST: open a preview issue for tomorrow
-    - cron: "30 13,15,17 * * *"  # 7 PM, 9 PM, 11 PM IST: evening stories
+    - cron: "15 13,14,16 * * *"  # 6:45, 7:45, 9:45 PM IST: reel, quiz, teaser and free-audit stories
     - cron: "45 14 * * 0"        # Sundays 8:15 PM IST: style-test report
   workflow_dispatch:
     inputs:
