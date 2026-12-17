@@ -501,6 +501,25 @@
    "at": "2026-12-16T05:11+05:30",
    "id": "18120124010467786",
    "link": "https://www.instagram.com/p/Dg_O5Maj6WK/"
+  },
+  "done": {
+   "fb_feed": {
+    "at": "2026-12-17T17:19+05:30",
+    "id": "1584804184706365_122107098441577480",
+    "link": "https://www.facebook.com/1584804184706365_122107098441577480"
+   }
+  },
+  "metrics": {
+   "feed": {
+    "reach": 10,
+    "saved": 0,
+    "shares": 0,
+    "likes": 3,
+    "comments": 0,
+    "total_interactions": 3,
+    "views": 20,
+    "at": "2026-12-17T17:19+05:30"
+   }
   }
  },
  {
