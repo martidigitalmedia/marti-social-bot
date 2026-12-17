@@ -20,6 +20,7 @@ With FB_PAGE_TOKEN set, every Instagram carousel/image and reel also goes to the
 at the same slot (stories are Instagram-only).
 
 Environment (GitHub secrets): IG_TOKEN, LINKEDIN_TOKEN, FB_PAGE_TOKEN (optional), GITHUB_TOKEN (automatic in Actions).
+Modes: check, dry, preview, post, report, whoami, leads (AUDIT comments; AUDIT_REPLIES=live to auto-answer).
 Optional: IG_API_VERSION, LINKEDIN_VERSION, GITHUB_REPOSITORY, BOT_BRANCH.
 """
 import argparse, datetime as dt, json, os, re, sys, time
@@ -718,6 +719,140 @@ def cmd_report(posts):
     return True
 
 
+# ---------------------------------------------------------------- AUDIT leads (comments that ask for the free audit)
+# Every 30 minutes: read comments on our recent Instagram and Facebook posts. A comment with the word AUDIT
+# is a lead. Each lead opens a GitHub issue (GitHub emails the founder), so nobody waits more than ~30 min.
+# AUDIT_REPLIES=live also answers it: a private DM with the audit link plus a short public reply.
+# Anything else (the default, "draft") only alerts, with the suggested reply, and the founder answers by hand.
+LEADS = ROOT / "leads.json"
+AUDIT_RE = re.compile(r"\baudit\b", re.I)
+AUDIT_URL = "https://martidigitalmedia.com/audit"
+LEAD_DAYS = 30              # look at comments on posts from the last 30 days
+DM_TEXT = ("Hi{name}! Thanks for asking for the free audit. 🙌\n\n"
+           "Here it is: " + AUDIT_URL + "\n"
+           "10 quick questions, 2 minutes. You get your marketplace score across reach, listings, ads and "
+           "operations, plus the exact fixes to make first.\n\n"
+           "Any questions, just reply here.\nMaruthi, Marti Digital Media")
+PUBLIC_DM = "Thank you{name}! 🙏 We've sent you a DM with the free audit link."
+PUBLIC_LINK = "Thank you{name}! 🙏 Here's your free audit (2 minutes): martidigitalmedia.com/audit"
+
+
+def load_leads():
+    return json.loads(LEADS.read_text("utf-8")) if LEADS.exists() else {"seen": {}}
+
+
+def save_leads(d):
+    LEADS.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", "utf-8")
+
+
+def _recent(ts):
+    try:
+        t = dt.datetime.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=dt.timezone.utc)
+    except (TypeError, ValueError):
+        return True
+    return (dt.datetime.now(dt.timezone.utc) - t).days <= LEAD_DAYS
+
+
+def ig_audit_comments(token):
+    """(comment, post link) for AUDIT comments on our recent Instagram posts that we haven't answered."""
+    me = ig_me(token).get("username", "").lower()
+    out = []
+    media = ig_get(token, f"{IG_USER_ID if not token.startswith('IG') else 'me'}/media",
+                   fields="id,permalink,timestamp,comments_count", limit=30).get("data", [])
+    for m in media:
+        if not m.get("comments_count") or not _recent(m.get("timestamp")):
+            continue
+        cs = ig_get(token, f"{m['id']}/comments", fields="id,text,username,timestamp,replies{username}", limit=50).get("data", [])
+        for c in cs:
+            if (c.get("username") or "").lower() == me or not AUDIT_RE.search(c.get("text") or ""):
+                continue
+            if any((r.get("username") or "").lower() == me for r in (c.get("replies") or {}).get("data", [])):
+                continue  # already answered (by hand or by us)
+            out.append((c, m.get("permalink")))
+    return out
+
+
+def fb_audit_comments(token):
+    pg = fb_page(token)
+    _, _, feed = http("GET", f"{FB}/{pg['id']}/feed?" + urllib.parse.urlencode({
+        "fields": "id,permalink_url,created_time,comments.limit(50){id,message,from,created_time,comments{from}}",
+        "limit": 25, "access_token": pg["token"]}))
+    out = []
+    for post in feed.get("data", []):
+        if not _recent(post.get("created_time")):
+            continue
+        for c in (post.get("comments") or {}).get("data", []):
+            if (c.get("from") or {}).get("id") == pg["id"] or not AUDIT_RE.search(c.get("message") or ""):
+                continue
+            if any((r.get("from") or {}).get("id") == pg["id"] for r in (c.get("comments") or {}).get("data", [])):
+                continue
+            out.append((c, post.get("permalink_url")))
+    return out
+
+
+def private_reply(token, comment_id, text):
+    """Instagram and Facebook 'private reply': one DM to the person who commented. Needs the app's
+    messaging permission to be live for the public; until then it fails and we fall back to a public reply."""
+    pg = fb_page(token)
+    http("POST", f"{FB}/{pg['id']}/messages", data={
+        "recipient": json.dumps({"comment_id": comment_id}),
+        "message": json.dumps({"text": text}), "access_token": pg["token"]})
+
+
+def cmd_leads():
+    live = os.environ.get("AUDIT_REPLIES", "draft").lower() == "live"
+    book = load_leads()
+    found = []
+    ig_tok = os.environ.get("IG_TOKEN")
+    fb_tok = os.environ.get("FB_PAGE_TOKEN") or (ig_tok if ig_tok and ig_tok.startswith("EAA") else None)
+    if ig_tok:
+        try:
+            found += [("instagram", c["id"], c.get("username") or "", c.get("text") or "", link, c) for c, link in ig_audit_comments(ig_tok)]
+        except ApiError as e:
+            print("Instagram comments: could not read:", e)
+    if fb_tok:
+        try:
+            found += [("facebook", c["id"], (c.get("from") or {}).get("name") or "", c.get("message") or "", link, c) for c, link in fb_audit_comments(fb_tok)]
+        except ApiError as e:
+            print("Facebook comments: could not read:", e)
+    new = [f for f in found if f[1] not in book["seen"]]
+    print(f"AUDIT comments waiting: {len(found)}, new: {len(new)} ({'live replies' if live else 'draft: alert only'})")
+    for net, cid, who, text, link, c in new:
+        first = who.split()[0] if who and net == "facebook" else ""
+        name = f" {first}" if first else (f" @{who}" if who else "")
+        entry = {"network": net, "who": who, "text": text, "post": link,
+                 "at": now_ist().strftime("%Y-%m-%dT%H:%M+05:30"), "dm": None, "public": None}
+        if live:
+            tok = ig_tok if net == "instagram" else fb_tok
+            try:
+                private_reply(tok, cid, DM_TEXT.format(name=f" {first}" if first else ""))
+                entry["dm"] = "sent"
+            except ApiError as e:
+                entry["dm"] = f"failed: {str(e)[:150]}"
+            public = (PUBLIC_DM if entry["dm"] == "sent" else PUBLIC_LINK).format(name=name)
+            try:
+                if net == "instagram":
+                    http("POST", f"{ig_base(tok)}/{cid}/replies", data={"message": public, "access_token": tok})
+                else:
+                    pg = fb_page(tok)
+                    http("POST", f"{FB}/{cid}/comments", data={"message": public, "access_token": pg["token"]})
+                entry["public"] = public
+            except ApiError as e:
+                entry["public"] = f"failed: {str(e)[:150]}"
+        book["seen"][cid] = entry
+        status = (f"Answered automatically.\n- DM: {entry['dm']}\n- Public reply: {entry['public']}" if live else
+                  "**Not answered yet.** Reply within a few hours, a lead that waits goes cold. Suggested public reply:\n\n> "
+                  + PUBLIC_LINK.format(name=name) + "\n\nSuggested DM:\n\n> " + DM_TEXT.format(name=f' {first}' if first else '').replace("\n", "\n> "))
+        gh("POST", "/issues", {
+            "title": f"New AUDIT lead on {net.title()}: {who or 'someone'}",
+            "body": f"**{who or 'Someone'}** commented on {link}:\n\n> {text}\n\n{status}",
+            "labels": ["lead"]})
+        print(f"  lead: {net} {who!r}: {text[:60]!r} → dm={entry['dm']} public={'yes' if entry['public'] and not str(entry['public']).startswith('failed') else entry['public']}")
+    if new:
+        save_leads(book)
+    return True
+
+
 def cmd_whoami():
     if os.environ.get("IG_TOKEN"):
         try:
@@ -752,7 +887,7 @@ def cmd_whoami():
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["check", "dry", "preview", "post", "report", "whoami"])
+    ap.add_argument("mode", choices=["check", "dry", "preview", "post", "report", "whoami", "leads"])
     ap.add_argument("--date", help="pretend today is YYYY-MM-DD (dry runs)")
     ap.add_argument("--now", help="pretend the time is YYYY-MM-DDTHH:MM IST (testing)")
     a = ap.parse_args()
@@ -773,6 +908,8 @@ def main():
         return
     if a.mode == "whoami":
         return cmd_whoami()
+    if a.mode == "leads":
+        return cmd_leads()
     if a.mode == "preview":
         return cmd_preview(posts)
     if a.mode == "post":

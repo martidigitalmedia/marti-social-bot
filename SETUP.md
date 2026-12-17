@@ -28,6 +28,8 @@ Then set up the profile using the **Profile setup** tab in `content-engine/Marti
 6. Copy the token, and go straight to Step 4. Don't save it in a file or chat.
 
 ## Step 3: LinkedIn app (10 min)
+*Done 17 Dec 2026: company page `linkedin.com/company/martidigitalmedia` (id 145616099), app **Marti Social Bot** (id 264660811, client ID `86gw65v7c7xg5r`), Share on LinkedIn added. Token page: `https://www.linkedin.com/developers/tools/oauth/token-generator?clientId=86gw65v7c7xg5r`. Still to do: the page admin approves the app verification (3), and the token (5) goes into the `LINKEDIN_TOKEN` secret.*
+
 1. Create the **Marti Digital Media company page** first (`LINKEDIN-PROFILE.md`, Step 7). LinkedIn requires every app to belong to a page.
 2. Go to **linkedin.com/developers → Create app**. Name: `Marti Social Bot`, LinkedIn Page: Marti Digital Media, logo: `site/brand-kit/marti-profile-photo-1080.png`.
 3. On the page's admin side, approve the app verification request.
@@ -70,6 +72,11 @@ To make a new token (only if it was revoked):
 4. **Actions → Run workflow** with mode `whoami`: it should print the Instagram account and `Facebook Page: Marti Digital Media`.
 
 Never paste a token into chat, an issue or a file. Only into the GitHub secrets.
+
+## AUDIT leads (every 30 minutes)
+The **Catch AUDIT leads** workflow reads comments on the last 30 days of Instagram and Facebook posts. Any comment with the word **AUDIT** that we haven't answered opens a GitHub issue labelled `lead` (GitHub emails you), with a suggested public reply and DM. Each comment alerts once (`leads.json` remembers it).
+- **Now (draft):** you answer each lead by hand from the issue. Close the issue when done.
+- **Auto-answer:** repo → Settings → Secrets and variables → Actions → **Variables** → New variable `AUDIT_REPLIES` = `live`. The bot then sends the DM with the audit link and a short public reply itself, and the issue says what it sent. The DM needs Meta's messaging permission to be approved for the public; until then the bot falls back to a public reply with the link.
 
 ## Day to day (optional)
 - **Previews:** GitHub emails you each evening. Install the GitHub mobile app to see them faster.
