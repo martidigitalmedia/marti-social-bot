@@ -27,7 +27,7 @@ function styleFor(date) {
 
 async function build(p, { reel = true } = {}) {
   const style = p.style || styleFor(p.date);
-  const q = { ...p, theme_color: style === "classic" ? "classic" : undefined };
+  const q = { ...p, theme_color: p.theme_color || (style === "classic" ? "classic" : undefined) };  // a post can pick its look (gold / sunset)
   const rel = `media/${p.id}`, dir = path.join(ROOT, rel);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });

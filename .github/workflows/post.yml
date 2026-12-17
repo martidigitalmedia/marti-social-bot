@@ -1,4 +1,4 @@
-name: Post to Instagram and LinkedIn
+name: Post to Instagram, Facebook and LinkedIn
 
 on:
   # GitHub sometimes starts scheduled runs hours early, so there are several runs per slot.
@@ -32,6 +32,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MODE: ${{ github.event.inputs.mode || (github.event.schedule == '30 12 * * *' && 'preview') || (github.event.schedule == '45 14 * * 0' && 'report') || 'post' }}
         run: python bot/post.py "$MODE"

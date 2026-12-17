@@ -20,16 +20,24 @@ const THEMES = {
   purple: { name: "purple", bg: "#7B5CFF", bg2: "#6142EA", ink: "#140A38", text: "#FFFFFF", acc: "#C8F53C", paper: "#F4F1FF", red: "#FF4D6D" },
   amber:  { name: "amber",  bg: "#FFB627", bg2: "#F29C00", ink: "#1F1300", text: "#1F1300", acc: "#FFFFFF", paper: "#FFF8E8", red: "#D6312B" },
   classic: { name: "classic", classic: true, bg: "#16263D", bg2: "#0A1422", ink: "#05090F", text: "#F5F7FA", acc: "#E8B04B", paper: "#1B2E4A", cardText: "#F5F7FA", cardStroke: "#E8B04B", stickerFill: "#E8B04B", stickerText: "#0E1A2B", red: "#E0675C" },
+  // signature looks (founder's pick, 17 Dec): deep base + two-colour glow + gradient accents
+  gold:   { name: "gold",   classic: true, bg: "#142742", bg2: "#060D18", glow2: "#2F6BFF", ink: "#05090F", text: "#F5F7FA", acc: "#F2B544", acc2: "#FFE3A3", paper: "#16304F", cardText: "#F5F7FA", cardStroke: "url(#accg)", stickerFill: "url(#accg)", stickerText: "#0B1626", red: "#FF6B6B" },
+  sunset: { name: "sunset", classic: true, bg: "#0B3D66", bg2: "#03111F", glow2: "#FF3D7F", ink: "#020C15", text: "#F1F8FF", acc: "#FF9A3C", acc2: "#FFD36B", paper: "#0E4472", cardText: "#F1F8FF", cardStroke: "url(#accg)", stickerFill: "url(#accg)", stickerText: "#03111F", red: "#FF6B6B" },
+  // jewel tones: deep gradient + one bright accent, same glass-card layout as classic
+  emerald: { name: "emerald", classic: true, bg: "#0F4A43", bg2: "#03201C", ink: "#021512", text: "#F2FFFB", acc: "#4FF0C0", paper: "#11524A", cardText: "#F2FFFB", cardStroke: "#4FF0C0", stickerFill: "#4FF0C0", stickerText: "#03201C", red: "#FF6B6B" },
+  royal:   { name: "royal",   classic: true, bg: "#33237A", bg2: "#0E0A2E", ink: "#08061C", text: "#F5F3FF", acc: "#5CE1FF", paper: "#35287F", cardText: "#F5F3FF", cardStroke: "#5CE1FF", stickerFill: "#5CE1FF", stickerText: "#0E0A2E", red: "#FF6B8B" },
+  plum:    { name: "plum",    classic: true, bg: "#5A1550", bg2: "#1C0519", ink: "#120310", text: "#FFF3FB", acc: "#FF8FB1", paper: "#5E1A55", cardText: "#FFF3FB", cardStroke: "#FF8FB1", stickerFill: "#FF8FB1", stickerText: "#1C0519", red: "#FFB4A2" },
+  ocean:   { name: "ocean",   classic: true, bg: "#0C4470", bg2: "#031423", ink: "#020C15", text: "#F1F8FF", acc: "#FFB45C", paper: "#0F4A79", cardText: "#F1F8FF", cardStroke: "#FFB45C", stickerFill: "#FFB45C", stickerText: "#031423", red: "#FF6B6B" },
   navy:   { name: "navy",   bg: "#14243C", bg2: "#0C1729", ink: "#05090F", text: "#F5F7FA", acc: "#E8B04B", paper: "#FFF8E8", red: "#E0675C" },
 };
 function themeFor(p) {
   if (p.theme_color && THEMES[p.theme_color]) return THEMES[p.theme_color];
-  if (p.type === "founder") return THEMES.navy;
+  if (p.type === "founder") return THEMES.classic;
   const s = `${p.theme || ""} ${p.card?.kicker || ""} ${p.card?.title || ""}`.toLowerCase();
-  if (/\b(ads?|acos|roas|tacos|campaign|sponsored|ppc|bid)\b/.test(s)) return THEMES.purple;
-  if (/fee|price|pricing|margin|profit|gst|money|cost|payout|commission/.test(s)) return THEMES.teal;
-  if (/listing|title|image|photo|bullet|a\+|catalog|catalogue|review|keyword|description/.test(s)) return THEMES.coral;
-  return THEMES.amber;
+  if (/\b(ads?|acos|roas|tacos|campaign|sponsored|ppc|bid)\b/.test(s)) return THEMES.royal;
+  if (/fee|price|pricing|margin|profit|gst|money|cost|payout|commission/.test(s)) return THEMES.emerald;
+  if (/listing|title|image|photo|bullet|a\+|catalog|catalogue|review|keyword|description/.test(s)) return THEMES.plum;
+  return THEMES.ocean;
 }
 
 // ---------- exact text measuring (renders the word and trims it), cached ----------
@@ -89,15 +97,18 @@ const defs = (t) => `<defs>
   <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${GOLD.goldL}"/><stop offset="0.55" stop-color="${GOLD.gold}"/><stop offset="1" stop-color="${GOLD.goldD}"/></linearGradient>
   <linearGradient id="comet" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="61" y2="0"><stop offset="0" stop-color="${GOLD.gold}" stop-opacity="0"/><stop offset="0.55" stop-color="${GOLD.gold}" stop-opacity="0.9"/><stop offset="1" stop-color="${GOLD.goldL}"/></linearGradient>
   <mask id="cross" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><path d="${FRONT}" transform="${ROT}" stroke="#000" stroke-width="7.5" fill="none"/></mask>
-  <linearGradient id="navybg" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#16263D"/><stop offset="1" stop-color="#0A1422"/></linearGradient>
-  <radialGradient id="navyglow" cx="0.85" cy="0.1" r="0.65"><stop offset="0" stop-color="#E8B04B" stop-opacity="0.26"/><stop offset="1" stop-color="#E8B04B" stop-opacity="0"/></radialGradient>
+  <linearGradient id="navybg" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="${t && t.classic ? t.bg : "#16263D"}"/><stop offset="1" stop-color="${t && t.classic ? t.bg2 : "#0A1422"}"/></linearGradient>
+  <radialGradient id="navyglow" cx="0.85" cy="0.1" r="0.65"><stop offset="0" stop-color="${t && t.classic ? t.acc : "#E8B04B"}" stop-opacity="0.3"/><stop offset="1" stop-color="${t && t.classic ? t.acc : "#E8B04B"}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="accg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t && t.acc2 ? t.acc2 : "#F6D58E"}"/><stop offset="1" stop-color="${t && t.classic ? t.acc : "#E8B04B"}"/></linearGradient>
+  <radialGradient id="glow2" cx="0.1" cy="0.95" r="0.7"><stop offset="0" stop-color="${t && t.glow2 ? t.glow2 : "#2F6BFF"}" stop-opacity="${t && t.glow2 ? 0.34 : 0}"/><stop offset="1" stop-color="${t && t.glow2 ? t.glow2 : "#2F6BFF"}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="orbit"><stop offset="0" stop-color="${t && t.classic ? t.acc : "#E8B04B"}"/><stop offset="1" stop-color="${t && t.classic ? t.acc : "#E8B04B"}"/></linearGradient>
   <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#fff" fill-opacity="0.16"/></pattern>
 </defs>`;
 const doc = (W, H, t, inner) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${SANS}">${defs(t)}${inner}</svg>`;
 // the first (classic) template: navy gradient, gold glow, gold orbit
-const classicBg = (W, H, ox, oy) => `<rect width="${W}" height="${H}" fill="url(#navybg)"/><rect width="${W}" height="${H}" fill="url(#navyglow)"/>
-  <ellipse cx="${ox}" cy="${oy}" rx="420" ry="115" transform="rotate(-18 ${ox} ${oy})" fill="none" stroke="#E8B04B" stroke-opacity="0.2" stroke-width="3"/>
-  <ellipse cx="${W - ox + 200}" cy="${H - 300}" rx="360" ry="100" transform="rotate(-18 ${W - ox + 200} ${H - 300})" fill="none" stroke="#E8B04B" stroke-opacity="0.1" stroke-width="3"/>`;
+const classicBg = (W, H, ox, oy) => `<rect width="${W}" height="${H}" fill="url(#navybg)"/><rect width="${W}" height="${H}" fill="url(#navyglow)"/><rect width="${W}" height="${H}" fill="url(#glow2)"/>
+  <ellipse cx="${ox}" cy="${oy}" rx="420" ry="115" transform="rotate(-18 ${ox} ${oy})" fill="none" stroke="url(#orbit)" stroke-opacity="0.22" stroke-width="3"/>
+  <ellipse cx="${W - ox + 200}" cy="${H - 300}" rx="360" ry="100" transform="rotate(-18 ${W - ox + 200} ${H - 300})" fill="none" stroke="url(#orbit)" stroke-opacity="0.12" stroke-width="3"/>`;
 const bg = (W, H, fill, blob, bx, by, br) => `<rect width="${W}" height="${H}" fill="${fill}"/><circle cx="${bx}" cy="${by}" r="${br}" fill="${blob}"/><rect width="${W}" height="${H}" fill="url(#dots)"/>`;
 const B = (t, W, H, fill, blob, bx, by, br) => t.classic ? classicBg(W, H, bx > W / 2 ? 860 : 260, by < H / 2 ? 260 : H - 420) : bg(W, H, fill, blob, bx, by, br);
 // neo-brutal card: thick outline + hard offset shadow
@@ -141,6 +152,28 @@ const ctaCard = (x, y, w, t, verb = "Comment", h = 290) => {
     <text x="${x + w / 2}" y="${y + 232}" text-anchor="middle" font-size="34" font-weight="800" fill="${t.ink}">Free check of your Amazon, Flipkart &amp; Blinkit listings</text>`;
 };
 
+// premium covers: a glass panel previewing the first points fills the lower half and invites the swipe
+function coverPreview(k, t, X, W, y0, H) {
+  // y0 = just below the SWIPE button; the panel sits at the bottom, with as many rows as fit (2 or 3)
+  const rh = 78;
+  let rows = k.items.filter((it) => it.badge !== "=").slice(0, 3);  // skip the formula box: it's on slide 2
+  while (rows.length && H - 70 - (rows.length * rh + 56) < y0) rows = rows.slice(0, -1);
+  if (rows.length < 2) return "";
+  const ph = rows.length * rh + 56;
+  y0 = Math.max(y0, H - 70 - ph - 40);
+  const cut = (s) => (s.length > 44 ? s.slice(0, 42).replace(/\s+\S*$/, "") + "…" : s);
+  return `<g transform="translate(${X} ${y0})">
+    <rect width="${W - 2 * X}" height="${ph}" rx="34" fill="${t.paper}" fill-opacity="0.72" stroke="url(#accg)" stroke-width="3"/>
+    ${rows.map((it, i) => {
+      const tag = it.badge || String(i + 1);
+      const cy = 28 + i * rh + rh / 2;
+      return `<circle cx="64" cy="${cy}" r="26" fill="url(#accg)"/>
+        <text x="64" y="${cy + 10}" text-anchor="middle" font-size="28" font-weight="900" fill="${t.stickerText || t.ink}">${esc(tag)}</text>
+        <text x="112" y="${cy + 11}" font-size="32" font-weight="700" fill="${t.cardText || t.text}">${esc(cut(it.text))}</text>`;
+    }).join("")}
+  </g>`;
+}
+
 async function carouselSlides(p) {
   const t = themeFor(p), W = 1080, H = 1350, X = 90, k = content(p), N = k.items.length + 2, out = [];
   const counter = (i) => `<rect x="${W - X - 120}" y="70" width="120" height="58" rx="29" fill="${t.ink}"/><text x="${W - X - 60}" y="110" text-anchor="middle" font-size="28" font-weight="900" fill="${t.acc}">${i}/${N}</text>`;
@@ -151,7 +184,9 @@ async function carouselSlides(p) {
   const blk = drawBlock(L, X, 330, { fill: t.text, hi: k.hi, marker: t.acc, markerInk: t.ink });
   const big = k.counted && k.n ? String(k.n) : "";
   out.push(doc(W, H, t, `${B(t, W, H, t.bg, t.bg2, 960, 1240, 470)}
-    ${big ? `<text x="${W + 40}" y="1330" text-anchor="end" font-size="820" font-weight="900" font-family="${BLACK}" fill="${t.ink}" fill-opacity="0.09">${big}</text>` : ""}
+    ${big ? (t.classic
+      ? `<text x="${W + 30}" y="1330" text-anchor="end" font-size="820" font-weight="900" font-family="${BLACK}" fill="none" stroke="url(#accg)" stroke-width="5" stroke-opacity="0.28">${big}</text>`
+      : `<text x="${W + 40}" y="1330" text-anchor="end" font-size="820" font-weight="900" font-family="${BLACK}" fill="${t.ink}" fill-opacity="0.09">${big}</text>`) : ""}
     ${top(1)}
     ${sticker(X, 215, k.kicker, 30, t.ink, t.acc, -4, t)}
     ${blk.svg}
@@ -159,7 +194,8 @@ async function carouselSlides(p) {
       <rect x="8" y="8" width="300" height="104" rx="52" fill="${t.ink}"/><rect width="300" height="104" rx="52" fill="${t.stickerFill || t.paper}" stroke="${t.ink}" stroke-width="6"/>
       <text x="44" y="68" font-size="40" font-weight="900" font-family="${BLACK}" fill="${t.stickerText || t.ink}">SWIPE</text>
       <circle cx="244" cy="52" r="34" fill="${t.ink}"/><path d="M228 52 H258 M246 38 L260 52 L246 66" stroke="${t.acc}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>`));
+    </g>
+    ${t.classic ? coverPreview(k, t, X, W, Math.min(blk.y + 90, 1110) + 140, H) : ""}`));
 
   // one slide per point
   for (const it of k.items) {
@@ -193,7 +229,7 @@ async function carouselSlides(p) {
     ${icon(X + 315, 500, "SHARE", "M0 45 L80 5 L55 85 L40 52 Z M40 52 L80 5")}
     ${icon(X + 630, 500, "FOLLOW", "M40 40 m-20 0 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0 M5 90 C5 62 75 62 75 90 M80 20 V50 M65 35 H95")}
     ${ctaCard(X, 830, W - 2 * X - 16, t)}
-    <text x="${W / 2}" y="1200" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" fill-opacity="0.85">A new tip every Mon · Wed · Fri</text>
+    <text x="${W / 2}" y="1200" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" fill-opacity="0.85">A new tip every day</text>
     <text x="${W / 2}" y="1252" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" fill-opacity="0.6">martidigitalmedia.com</text>`));
   return out;
 }
@@ -301,8 +337,8 @@ async function reel(p, file) {
   const t = themeFor(p), k = content(p), FPS = 30, W = 1080, H = 1920, X = 90;
   // pre-layout every segment once
   const hookL = await layout(k.title, k.title.split(" ").length <= 4 ? 190 : 140, W - 2 * X, 5);
-  const segs = [{ type: "hook", dur: 3.5, L: hookL }];
-  for (const it of k.items) segs.push({ type: "item", dur: 2.5, it, L: await layout(it.text, 100, W - 2 * X - 120, 6, SANS, 800) });
+  const segs = [{ type: "hook", dur: 2.2, L: hookL }];
+  for (const it of k.items) segs.push({ type: "item", dur: 2.1, it, L: await layout(it.text, 100, W - 2 * X - 120, 6, SANS, 800) });
   const endL = await layout("Save it. Share it. Sell faster.", 116, W - 2 * X, 4);
   segs.push({ type: "end", dur: 4.5, L: endL }); // long enough to read the AUDIT call-to-action
   let acc0 = 0; for (const s of segs) { s.start = acc0; acc0 += s.dur; }

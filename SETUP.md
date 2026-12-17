@@ -50,18 +50,31 @@ Then set up the profile using the **Profile setup** tab in `content-engine/Marti
 3. Copy it into a new repository secret named **`GH_PAT`**. Set a calendar reminder to renew it before it expires.
 
 ## Step 6: Test (2 min)
-Repo → **Actions → Post to Instagram and LinkedIn → Run workflow** → mode **whoami** → **Run**. Open the run: it should print your Instagram username and your LinkedIn name. Done: from now on it runs by itself.
+Repo → **Actions → Post to Instagram, Facebook and LinkedIn → Run workflow** → mode **whoami** → **Run**. Open the run: it should print your Instagram username and your LinkedIn name. Done: from now on it runs by itself.
 
 ---
+
+## Step 7: Copy every Instagram post to the Facebook Page (5 min, once)
+The bot posts each carousel and reel to the **Marti Digital Media** Facebook Page as well, at the same time as Instagram. It needs one Page token. Made this way, the token **never expires**.
+
+1. Open **developers.facebook.com/tools/explorer**. Top right: **Meta App** = *Marti Social Bot*.
+2. **User or Page** → *Get User Access Token*. Under **Permissions** add `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`. Click **Generate Access Token**, and in the Facebook window choose **Marti Digital Media** and allow.
+3. Click the **ⓘ** next to the token → **Open in Access Token Tool** → **Extend Access Token** (bottom). Copy the new long-lived token.
+4. Back in the Explorer, paste that token into the **Access Token** box, type `me/accounts` in the query bar and click **Submit**. In the answer, find *Marti Digital Media* and copy its `access_token` (the long text after it, without the quotes).
+5. GitHub repo → **Settings → Secrets and variables → Actions → New repository secret**: name `FB_PAGE_TOKEN`, value = that token.
+6. **Actions → Post to Instagram, Facebook and LinkedIn → Run workflow** with mode `whoami`. It should print `Facebook Page: Marti Digital Media`.
+
+Never paste a token into chat, an issue or a file. Only into the GitHub secret.
 
 ## Day to day (optional)
 - **Previews:** GitHub emails you each evening. Install the GitHub mobile app to see them faster.
 - **Stop one post:** open its preview issue and add the label **`stop`** before 9 AM.
-- **Pause everything:** repo → **Actions → Post to Instagram and LinkedIn → ⋯ → Disable workflow**.
+- **Pause everything:** repo → **Actions → Post to Instagram, Facebook and LinkedIn → ⋯ → Disable workflow**.
 - **Alerts:** if anything fails, the bot opens an issue (GitHub emails you) saying what to do.
 
 ## Reconnect a platform
 - **LinkedIn (every ~60 days):** repeat Step 3.5, then update the `LINKEDIN_TOKEN` secret (Settings → Secrets → pencil icon). The bot opens a "Reconnect LinkedIn" issue when it's needed.
+- **Facebook:** only if you change your Facebook password or remove the app. Repeat Step 7.
 - **Instagram:** only if you skipped Step 5, or changed your password. Repeat Step 2.5 and update `IG_TOKEN`.
 
 ## What the bot can't do (platform limits)

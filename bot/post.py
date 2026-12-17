@@ -1,4 +1,4 @@
-"""Marti social bot: publishes the day's post from posts.json to Instagram and LinkedIn.
+"""Marti social bot: publishes the day's post from posts.json to Instagram, Facebook and LinkedIn.
 
 Runs on GitHub Actions (free). Uses only the official APIs and access tokens stored as
 GitHub secrets; it never sees a password. Standard library only, so nothing to install.
@@ -12,9 +12,12 @@ GitHub secrets; it never sees a password. Standard library only, so nothing to i
 
 Instagram posts that have "media" (built by tools/build.cjs) are published as:
   evening before 7 PM: teaser story · day 9 AM: carousel + "new post" story · day 7 PM: myth-or-fact story
-  next day 9 AM: reel + quiz answer story
+  next day 9 AM: quiz answer story · next day 7 PM: reel + free-audit story
+So once posts run daily there are two feed posts a day: a new carousel at 9 AM and a reel at 7 PM.
+With FB_PAGE_TOKEN set, every Instagram carousel/image and reel also goes to the Facebook Page
+at the same slot (stories are Instagram-only).
 
-Environment (GitHub secrets): IG_TOKEN, LINKEDIN_TOKEN, GITHUB_TOKEN (automatic in Actions).
+Environment (GitHub secrets): IG_TOKEN, LINKEDIN_TOKEN, FB_PAGE_TOKEN (optional), GITHUB_TOKEN (automatic in Actions).
 Optional: IG_API_VERSION, LINKEDIN_VERSION, GITHUB_REPOSITORY, BOT_BRANCH.
 """
 import argparse, datetime as dt, json, os, re, sys, time
@@ -170,6 +173,47 @@ def cmd_check(posts):
     return bad == 0
 
 
+# ---------------------------------------------------------------- Facebook Page
+# A Page access token (FB_PAGE_TOKEN) with pages_manage_posts. A Page token made from a long-lived
+# user token never expires. The Page is found from the token itself (/me), so no Page ID is needed.
+FB_VER = os.environ.get("FB_API_VERSION", IG_VER)
+FB = f"https://graph.facebook.com/{FB_VER}"
+FB_ON = bool(os.environ.get("FB_PAGE_TOKEN"))
+_PAGE = {}
+
+
+def fb_page(token):
+    if token not in _PAGE:
+        _, _, me = http("GET", f"{FB}/me?" + urllib.parse.urlencode({"fields": "id,name", "access_token": token}))
+        _PAGE[token] = me
+    return _PAGE[token]
+
+
+def fb_post(token, path, params):
+    _, _, r = http("POST", f"{FB}/{fb_page(token)['id']}/{path}", data={**params, "access_token": token})
+    return r
+
+
+def fb_publish(p, token, key):
+    """Same content as Instagram: the carousel slides as one multi-photo post, the reel as a video."""
+    m = p.get("media") or {}
+    if key == "fb_feed":
+        if m.get("slides"):
+            ids = [fb_post(token, "photos", {"url": media_url(s), "published": "false"})["id"] for s in m["slides"]]
+            data = {"message": ig_caption(p)}
+            for i, x in enumerate(ids):
+                data[f"attached_media[{i}]"] = json.dumps({"media_fbid": x})
+            pid = fb_post(token, "feed", data)["id"]
+        else:
+            r = fb_post(token, "photos", {"url": media_url(p["image"]), "caption": ig_caption(p)})
+            pid = r.get("post_id") or r["id"]
+        return pid, f"https://www.facebook.com/{pid}"
+    if key == "fb_reel":
+        vid = fb_post(token, "videos", {"file_url": media_url(m["reel"]), "description": reel_caption(p)})["id"]
+        return vid, f"https://www.facebook.com/{vid}"
+    raise ValueError(key)
+
+
 # ---------------------------------------------------------------- Instagram
 # Two kinds of token work:
 #  - Instagram Login tokens (start with "IG"): graph.instagram.com, account found via /me
@@ -305,6 +349,8 @@ def collect_metrics(posts, token):
         if p.get("platform") != "instagram":
             continue
         for key, item in published_items(p):
+            if key.startswith("fb_"):
+                continue
             at = dt.datetime.fromisoformat(item["at"])
             age_h = (now - at).total_seconds() / 3600
             kind = "story" if key.startswith("story_") else ("reel" if key == "reel" else "feed")
@@ -411,9 +457,9 @@ def cmd_preview(posts):
         cap = ig_caption(p) if p["platform"] == "instagram" else p["caption"] + "\n\n" + (p.get("hashtags") or "")
         m = p.get("media") or {}
         extra = (f"Format: **carousel of {len(m['slides'])} slides** ({p.get('style', '')} style)"
-                 + (", plus a **reel** the next morning" if m.get("reel") else "")
+                 + (", plus a **reel** the next evening (7 PM)" if m.get("reel") else "")
                  + (f" and {len(m.get('stories', {}))} stories" if m.get("stories") else "") + ".\n\n") if m else ""
-        body = (f"**Goes live on {p['platform'].title()} tomorrow ({p['date']}) at about 9 AM IST.**\n\n{extra}"
+        body = (f"**Goes live on {p['platform'].title() + (' and Facebook' if FB_ON and p['platform'] == 'instagram' else '')} tomorrow ({p['date']}) at about 9 AM IST.**\n\n{extra}"
                 f"Nothing to do if it looks right. To cancel it, add the label **`{STOP_LABEL}`** to this issue.\n\n"
                 f"---\n\n{img}{cap}")
         gh("POST", "/issues", {"title": f"Tomorrow on {p['platform'].title()}: {p.get('theme', '')} [{p['id']}]",
@@ -433,18 +479,24 @@ def jobs(p):
     """What gets published for a post, when: (key, date, slot)."""
     d = dt.date.fromisoformat(p["date"])
     m = p.get("media")
-    if p.get("platform") != "instagram" or not m:
+    one = dt.timedelta(days=1)
+    if p.get("platform") != "instagram":
         return [("feed", d, "am")]
-    st, one = m.get("stories", {}), dt.timedelta(days=1)
-    out = [("feed", d, "am")]
+    fb = [("fb_feed", d, "am")] if FB_ON else []
+    if not m:
+        return [("feed", d, "am")] + fb
+    st = m.get("stories", {})
+    out = [("feed", d, "am")] + fb
     if st.get("teaser"):
         out.append(("story_teaser", d - one, "pm"))
     if st.get("newpost"):
         out.append(("story_newpost", d, "am"))
     if st.get("quiz"):
         out.append(("story_quiz", d, "pm"))
-    if m.get("reel"):
-        out.append(("reel", d + one, "am"))
+    if m.get("reel"):  # the evening feed post of the next day
+        out.append(("reel", d + one, "pm"))
+        if FB_ON:
+            out.append(("fb_reel", d + one, "pm"))
     if st.get("answer"):
         out.append(("story_answer", d + one, "am"))
     if st.get("cta"):  # the free-audit lead story, the evening after the post
@@ -512,7 +564,8 @@ def due_posts(posts, day):
 
 
 def cmd_post(posts, now):
-    tokens = {"instagram": os.environ.get("IG_TOKEN"), "linkedin": os.environ.get("LINKEDIN_TOKEN")}
+    tokens = {"instagram": os.environ.get("IG_TOKEN"), "linkedin": os.environ.get("LINKEDIN_TOKEN"),
+              "facebook": os.environ.get("FB_PAGE_TOKEN")}
     failed = 0
     checked, tried = {}, set()
     def next_jobs():  # re-checked after each pass, so the "new post" story follows its carousel in the same run
@@ -536,12 +589,15 @@ def cmd_post(posts, now):
                 print(f"  {p['id']}: skipped (stop label)")
         if checked[p["id"]] or p.get("skipped"):
             continue
-        token = tokens[p["platform"]]
+        where = "facebook" if key.startswith("fb_") else p["platform"]
+        token = tokens[where]
         if not token:
-            print(f"  {p['id']}: no {p['platform']} token yet, waiting")
+            print(f"  {p['id']}: no {where} token yet, waiting")
             continue
         try:
-            if p["platform"] == "instagram":
+            if where == "facebook":
+                pid, link = fb_publish(p, token, key)
+            elif p["platform"] == "instagram":
                 pid, link = ig_publish(p, token, key)
             else:
                 pid, link = li_publish(p, token)
@@ -558,8 +614,8 @@ def cmd_post(posts, now):
             p["error"] = f"{key}: {str(e)[:500]}"
             print(f"  {p['id']} {key}: FAILED {e}")
             if isinstance(e, ApiError) and e.status in (401, 403):
-                alert(f"Reconnect {p['platform'].title()}",
-                      f"{p['platform'].title()} rejected the access token (it may have expired). "
+                alert(f"Reconnect {where.title()}",
+                      f"{where.title()} rejected the access token (it may have expired). "
                       "Follow 'Reconnect a platform' in SETUP.md. The post will go out on the next run after that.")
             else:
                 alert(f"Post {p['id']} ({key}) failed", f"```\n{str(e)[:1500]}\n```\nThe bot will retry on the next run.")
@@ -662,6 +718,13 @@ def cmd_whoami():
                 print("  could not read token permissions:", str(e)[:200])
     else:
         print("Instagram: no IG_TOKEN set")
+    if os.environ.get("FB_PAGE_TOKEN"):
+        try:
+            print("Facebook Page:", fb_page(os.environ["FB_PAGE_TOKEN"]).get("name", "?"))
+        except ApiError as e:
+            print("Facebook: token problem:", e)
+    else:
+        print("Facebook: no FB_PAGE_TOKEN set (Instagram posts are not copied to the Page yet)")
     if os.environ.get("LINKEDIN_TOKEN"):
         try:
             print("LinkedIn:", li_me(os.environ["LINKEDIN_TOKEN"]).get("name", "?"))

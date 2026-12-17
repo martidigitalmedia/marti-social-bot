@@ -573,7 +573,145 @@
     "cta": "media/2026-12-18-ig/story-cta.jpg"
    },
    "reel": "media/2026-12-18-ig/reel.mp4"
-  }
+  },
+  "theme_color": "gold"
+ },
+ {
+  "id": "2026-12-18-li",
+  "date": "2026-12-18",
+  "platform": "linkedin",
+  "theme": "Reviews as free research",
+  "image": null,
+  "caption": "Your 1–3 star reviews are the best market research you will ever get for free.\n\nWhen I look at a brand's marketplace listings, the first thing I read isn't the title. It's the unhappy reviews. They tell me, in the buyer's own words:\n\n• What the listing promised that the product didn't deliver\n• Which question the listing never answered\n• What went wrong after the order: packing, delivery, missing parts\n\nMost of the time the fix isn't a new product. It's a clearer size chart, a better photo, an honest line in the description, or better packing.\n\nSo here's a 20-minute exercise for this week: open your top product, read the last 20 reviews of 3 stars or less, and write down the top 3 complaints. Then ask: which of these can I fix in the listing itself?\n\nWhat's the most useful thing a bad review ever taught you?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
+  "hashtags": "#ecommerce #d2c #customerexperience"
+ },
+ {
+  "id": "2026-12-19-ig",
+  "date": "2026-12-19",
+  "platform": "instagram",
+  "theme": "Product images that sell",
+  "image": "media/2026-12-19-ig/slide-1.jpg",
+  "type": "list",
+  "card": {
+   "kicker": "IMAGE TIP",
+   "title": "6 images every listing needs",
+   "items": [
+    {
+     "tag": "1",
+     "text": "A clean main image, as the platform's rules ask"
+    },
+    {
+     "tag": "2",
+     "text": "An infographic with the top 3 benefits"
+    },
+    {
+     "tag": "3",
+     "text": "The product in use, in a real setting"
+    },
+    {
+     "tag": "4",
+     "text": "Size shown next to a hand or common object"
+    },
+    {
+     "tag": "5",
+     "text": "The back of the pack: ingredients, details"
+    },
+    {
+     "tag": "6",
+     "text": "What's in the box, laid out clearly"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "Shoppers can't touch your product. Your images do that job.\n\n6 images we put on every listing:\n\n1. A clean main image that follows the marketplace's rules. On Amazon that means a white background.\n2. An infographic with the top 3 benefits, readable on a phone.\n3. The product being used, in a real setting.\n4. Size: show it next to a hand or an everyday object.\n5. The back of the pack, so buyers can read the details.\n6. Everything that comes in the box.\n\nOpen your best-selling listing and count. How many of these 6 do you have?\n\nImage rules differ between platforms and change, so check each one's current guidelines.\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#productphotography #amazonseller #listingoptimization #ecommercetips #d2cbrands #martidigitalmedia",
+  "story_quiz": {
+   "claim": "One good photo is enough for a listing.",
+   "answer": "Myth",
+   "why": "Buyers can't touch the product, so each image answers a different question: size, use, details, what's in the box."
+  },
+  "style": "classic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2026-12-19-ig/slide-1.jpg",
+    "media/2026-12-19-ig/slide-2.jpg",
+    "media/2026-12-19-ig/slide-3.jpg",
+    "media/2026-12-19-ig/slide-4.jpg",
+    "media/2026-12-19-ig/slide-5.jpg",
+    "media/2026-12-19-ig/slide-6.jpg",
+    "media/2026-12-19-ig/slide-7.jpg",
+    "media/2026-12-19-ig/slide-8.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2026-12-19-ig/story-teaser.jpg",
+    "newpost": "media/2026-12-19-ig/story-newpost.jpg",
+    "quiz": "media/2026-12-19-ig/story-quiz.jpg",
+    "answer": "media/2026-12-19-ig/story-answer.jpg",
+    "cta": "media/2026-12-19-ig/story-cta.jpg"
+   },
+   "reel": "media/2026-12-19-ig/reel.mp4"
+  },
+  "theme_color": "sunset"
+ },
+ {
+  "id": "2026-12-20-ig",
+  "date": "2026-12-20",
+  "platform": "instagram",
+  "theme": "New seller myths",
+  "image": "media/2026-12-20-ig/slide-1.jpg",
+  "type": "mythfact",
+  "card": {
+   "kicker": "MYTH VS FACT",
+   "title": "2 myths that cost new sellers",
+   "items": [
+    {
+     "tag": "MYTH",
+     "text": "Once the listing is live, the work is done"
+    },
+    {
+     "tag": "FACT",
+     "text": "Good listings keep improving as you learn"
+    },
+    {
+     "tag": "MYTH",
+     "text": "Returns are just bad luck"
+    },
+    {
+     "tag": "FACT",
+     "text": "Many returns start with an unclear listing"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "Two beliefs we hear from almost every new seller.\n\nMyth: once the listing is live, the work is done.\nFact: the best listings are updated again and again. Questions from buyers, reviews and your own numbers tell you what to fix next.\n\nMyth: returns are just bad luck.\nFact: many returns start with a listing that set the wrong expectation: unclear size, colour that looks different, or missing details. Read your return reasons. They often point straight at the listing.\n\nWhich of these did you believe when you started?\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#ecommercetips #amazonseller #flipkartseller #d2cbrands #sellersofindia #martidigitalmedia",
+  "story_quiz": {
+   "claim": "Most returns have nothing to do with the listing.",
+   "answer": "Myth",
+   "why": "Many returns come from a wrong expectation: unclear size, different-looking colour or missing details. Return reasons often point at the listing."
+  },
+  "style": "classic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2026-12-20-ig/slide-1.jpg",
+    "media/2026-12-20-ig/slide-2.jpg",
+    "media/2026-12-20-ig/slide-3.jpg",
+    "media/2026-12-20-ig/slide-4.jpg",
+    "media/2026-12-20-ig/slide-5.jpg",
+    "media/2026-12-20-ig/slide-6.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2026-12-20-ig/story-teaser.jpg",
+    "newpost": "media/2026-12-20-ig/story-newpost.jpg",
+    "quiz": "media/2026-12-20-ig/story-quiz.jpg",
+    "answer": "media/2026-12-20-ig/story-answer.jpg",
+    "cta": "media/2026-12-20-ig/story-cta.jpg"
+   },
+   "reel": "media/2026-12-20-ig/reel.mp4"
+  },
+  "theme_color": "gold"
  },
  {
   "id": "2026-12-21-ig",
@@ -636,7 +774,69 @@
     "cta": "media/2026-12-21-ig/story-cta.jpg"
    },
    "reel": "media/2026-12-21-ig/reel.mp4"
-  }
+  },
+  "theme_color": "sunset"
+ },
+ {
+  "id": "2026-12-22-ig",
+  "date": "2026-12-22",
+  "platform": "instagram",
+  "theme": "Conversion rate explained",
+  "image": "media/2026-12-22-ig/slide-1.jpg",
+  "type": "formula",
+  "card": {
+   "kicker": "SALES IN PLAIN WORDS",
+   "title": "Why visitors don't turn into orders",
+   "items": [
+    {
+     "tag": "Images",
+     "text": "Do they answer size, use and details?"
+    },
+    {
+     "tag": "Title",
+     "text": "Does it match what the buyer searched?"
+    },
+    {
+     "tag": "Price",
+     "text": "Does it look fair next to similar products?"
+    },
+    {
+     "tag": "Reviews",
+     "text": "Are buyer worries answered anywhere?"
+    }
+   ],
+   "cta": "Save this post",
+   "box": "Conversion = Orders ÷ Visitors"
+  },
+  "caption": "Getting visitors is only half the job. Conversion rate tells you how many of them actually buy.\n\nConversion rate = orders ÷ visitors.\n\nIf 100 people open your listing and 5 buy, that's 5%.\n\nWhen visitors come but orders don't, check four things:\nImages: do they show size, use and the details buyers need?\nTitle: does it match what the buyer searched for?\nPrice: does it look fair next to similar products?\nReviews: are the common worries answered in the listing?\n\nEach marketplace names this number a little differently in its seller reports, so look for sessions or visits and orders.\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#conversionrate #amazonseller #ecommercetips #listingoptimization #d2cbrands #martidigitalmedia",
+  "story_quiz": {
+   "claim": "More visitors will always fix low sales.",
+   "answer": "Myth",
+   "why": "If visitors already come but few buy, more visitors bring more of the same. Fix images, title, price and reviews first."
+  },
+  "style": "topic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2026-12-22-ig/slide-1.jpg",
+    "media/2026-12-22-ig/slide-2.jpg",
+    "media/2026-12-22-ig/slide-3.jpg",
+    "media/2026-12-22-ig/slide-4.jpg",
+    "media/2026-12-22-ig/slide-5.jpg",
+    "media/2026-12-22-ig/slide-6.jpg",
+    "media/2026-12-22-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2026-12-22-ig/story-teaser.jpg",
+    "newpost": "media/2026-12-22-ig/story-newpost.jpg",
+    "quiz": "media/2026-12-22-ig/story-quiz.jpg",
+    "answer": "media/2026-12-22-ig/story-answer.jpg",
+    "cta": "media/2026-12-22-ig/story-cta.jpg"
+   },
+   "reel": "media/2026-12-22-ig/reel.mp4"
+  },
+  "theme_color": "gold"
  },
  {
   "id": "2026-12-22-li",
@@ -646,5 +846,627 @@
   "image": null,
   "caption": "One marketplace done well beats five done badly.\n\nA lot of new D2C brands want to launch everywhere at once: Amazon, Flipkart, Myntra or Nykaa, Blinkit, Zepto, Instamart. It feels like more reach. In practice it usually means:\n\n• Listings copied across platforms without being adapted to each one\n• Stock split thin, so every channel runs out at some point\n• Ad budgets spread so small that nothing gets enough data to learn from\n• Nobody with the time to look at the numbers of any single channel properly\n\nThe way I think about it: pick the one marketplace where your buyers already shop, get the listing, pricing, stock and ads working there, and learn what your customers respond to. Then take those lessons to the next platform.\n\nIt's slower for the first few months and much calmer after that.\n\nIf you sell on several platforms today, which one gets most of your attention, and is it the one that earns the most?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
   "hashtags": "#d2c #ecommerce #marketplace"
+ },
+ {
+  "id": "2026-12-23-ig",
+  "date": "2026-12-23",
+  "platform": "instagram",
+  "theme": "Cutting returns",
+  "image": "media/2026-12-23-ig/slide-1.jpg",
+  "type": "list",
+  "card": {
+   "kicker": "RETURNS TIP",
+   "title": "5 ways to cut your returns",
+   "items": [
+    {
+     "tag": "1",
+     "text": "Show exact size, weight and fit"
+    },
+    {
+     "tag": "2",
+     "text": "Use photos with true-to-life colour"
+    },
+    {
+     "tag": "3",
+     "text": "Read your return reasons every week"
+    },
+    {
+     "tag": "4",
+     "text": "Fix the listing line that misled buyers"
+    },
+    {
+     "tag": "5",
+     "text": "Pack to survive the journey"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "Every return costs you twice: the lost sale and the shipping and handling on the way back.\n\n5 things that help:\n\n1. Give exact size, weight and fit, in numbers.\n2. Use photos where the colour looks like the real product.\n3. Read your return reasons every week, not once a quarter.\n4. When one reason keeps coming up, fix the listing line that caused it.\n5. Pack so the product survives the trip. Damaged in transit is still a return.\n\nPick your product with the most returns and read its last 10 return reasons today.\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#ecommercetips #amazonseller #flipkartseller #returns #d2cbrands #martidigitalmedia",
+  "story_quiz": {
+   "claim": "Returns can't be reduced, they're part of selling online.",
+   "answer": "Myth",
+   "why": "Many returns come from wrong expectations or damage. Clear sizes, true colours and better packing reduce them."
+  },
+  "style": "topic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2026-12-23-ig/slide-1.jpg",
+    "media/2026-12-23-ig/slide-2.jpg",
+    "media/2026-12-23-ig/slide-3.jpg",
+    "media/2026-12-23-ig/slide-4.jpg",
+    "media/2026-12-23-ig/slide-5.jpg",
+    "media/2026-12-23-ig/slide-6.jpg",
+    "media/2026-12-23-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2026-12-23-ig/story-teaser.jpg",
+    "newpost": "media/2026-12-23-ig/story-newpost.jpg",
+    "quiz": "media/2026-12-23-ig/story-quiz.jpg",
+    "answer": "media/2026-12-23-ig/story-answer.jpg",
+    "cta": "media/2026-12-23-ig/story-cta.jpg"
+   },
+   "reel": "media/2026-12-23-ig/reel.mp4"
+  },
+  "theme_color": "sunset"
+ },
+ {
+  "id": "2026-12-23-li",
+  "date": "2026-12-23",
+  "platform": "linkedin",
+  "theme": "The first 90 days",
+  "image": null,
+  "caption": "Founders often ask me what the first few months on a new marketplace look like. Honestly, it's less exciting than people expect, and that's fine.\n\nThe way I explain it, it happens in three stages:\n\n1. Set up properly. Account, listings, images, pricing and stock. Getting this right is boring and it matters more than anything that comes after.\n\n2. Learn. The first weeks of ads and sales are mostly data: which searches bring buyers, which products convert, what people ask and complain about.\n\n3. Improve. Now you change things one at a time based on what you learned: titles, images, bids, prices.\n\nThe brands that struggle are usually the ones that skip stage 1 or panic during stage 2 and change everything at once.\n\nEvery brand and category moves at a different speed, so I never promise a timeline. But I do promise to show the numbers every week.\n\nIf you launched on a marketplace this year, which stage took longest for you?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
+  "hashtags": "#ecommerce #d2c #marketplace"
+ },
+ {
+  "id": "2026-12-24-ig",
+  "date": "2026-12-24",
+  "platform": "instagram",
+  "theme": "Never run out of stock",
+  "image": "media/2026-12-24-ig/slide-1.jpg",
+  "type": "list",
+  "card": {
+   "kicker": "STOCK TIP",
+   "title": "5 rules so you never run out",
+   "items": [
+    {
+     "tag": "1",
+     "text": "Know how many units you sell in a week"
+    },
+    {
+     "tag": "2",
+     "text": "Know how long a restock takes to arrive"
+    },
+    {
+     "tag": "3",
+     "text": "Reorder before stock covers that time"
+    },
+    {
+     "tag": "4",
+     "text": "Plan extra stock before sale events"
+    },
+    {
+     "tag": "✕",
+     "text": "Don't keep ads running on low stock"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "Running out of stock stops your sales, and it wastes every rupee of ads that brought buyers to an empty listing.\n\n5 simple rules:\n\n1. Know how many units you sell in a normal week.\n2. Know how many days a restock takes to reach the warehouse.\n3. Reorder while you still have enough stock to cover that time, plus a little extra.\n4. Before a sale event, plan for much more than a normal week.\n5. If stock is running low, slow down or pause the ads on that product.\n\nDo you know today how many days of stock you have left on your top product?\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#inventorymanagement #amazonseller #quickcommerce #ecommercetips #d2cbrands #martidigitalmedia",
+  "story_quiz": {
+   "claim": "Running out of stock for a few days costs nothing.",
+   "answer": "Myth",
+   "why": "Sales stop, and any ads still running send buyers to a listing they can't buy from."
+  },
+  "style": "topic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2026-12-24-ig/slide-1.jpg",
+    "media/2026-12-24-ig/slide-2.jpg",
+    "media/2026-12-24-ig/slide-3.jpg",
+    "media/2026-12-24-ig/slide-4.jpg",
+    "media/2026-12-24-ig/slide-5.jpg",
+    "media/2026-12-24-ig/slide-6.jpg",
+    "media/2026-12-24-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2026-12-24-ig/story-teaser.jpg",
+    "newpost": "media/2026-12-24-ig/story-newpost.jpg",
+    "quiz": "media/2026-12-24-ig/story-quiz.jpg",
+    "answer": "media/2026-12-24-ig/story-answer.jpg",
+    "cta": "media/2026-12-24-ig/story-cta.jpg"
+   },
+   "reel": "media/2026-12-24-ig/reel.mp4"
+  },
+  "theme_color": "gold"
+ },
+ {
+  "id": "2026-12-24-li",
+  "date": "2026-12-24",
+  "platform": "linkedin",
+  "theme": "Quick-commerce is different",
+  "image": null,
+  "hashtags": "#quickcommerce #d2c #ecommerce",
+  "caption": "Quick-commerce is not just a faster marketplace. It works differently, and brands that treat it like Amazon often struggle.\n\nA few differences I keep pointing out to founders:\n\n• It's city by city. Stock sits in small stores close to the buyer, so being available in one city doesn't mean you're available in the next.\n\n• Buyers decide in seconds. Your product shows up as a small tile on a phone, so the pack, the name and the price need to be clear at that size.\n\n• Smaller packs often matter. People buy for today, not for the month.\n\n• Running out hits faster. Small stores hold little stock, so planning restocks matters even more.\n\nThe basics still apply: clear listings, honest pricing, knowing what you keep per order. But the playbook needs adjusting.\n\nIf you sell on Blinkit, Zepto or Instamart, what surprised you most when you started?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit"
+ },
+ {
+  "id": "2026-12-25-ig",
+  "date": "2026-12-25",
+  "platform": "instagram",
+  "theme": "How the free audit works",
+  "image": "media/2026-12-25-ig/slide-1.jpg",
+  "type": "list",
+  "card": {
+   "kicker": "FREE AUDIT",
+   "title": "How our free audit works",
+   "items": [
+    {
+     "tag": "1",
+     "text": "You share your store or product links"
+    },
+    {
+     "tag": "2",
+     "text": "We check listings, images, pricing and ads"
+    },
+    {
+     "tag": "3",
+     "text": "You get a report within 48 hours"
+    },
+    {
+     "tag": "4",
+     "text": "It shows your top 3 fixes, in plain words"
+    },
+    {
+     "tag": "✓",
+     "text": "Free. No call needed to get it"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "A lot of brands ask what our free marketplace audit actually is. Here it is, step by step:\n\n1. You fill in a short form at martidigitalmedia.com/audit with your store or product links.\n2. We look at your listings, images, pricing and ads.\n3. Within 48 hours you get a report.\n4. It shows the top 3 fixes we'd make first, in plain words.\n\nIt's free. You can use the fixes yourself, or ask us to do them. Either is fine.\n\nDM us AUDIT or take it here: martidigitalmedia.com/audit",
+  "hashtags": "#freeaudit #amazonseller #flipkartseller #d2cbrands #bengaluru #martidigitalmedia",
+  "story_quiz": {
+   "claim": "A listing audit is only useful for big brands.",
+   "answer": "Myth",
+   "why": "Small brands often gain the most: a few clear fixes to images, titles or pricing can matter more when every order counts."
+  },
+  "style": "topic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2026-12-25-ig/slide-1.jpg",
+    "media/2026-12-25-ig/slide-2.jpg",
+    "media/2026-12-25-ig/slide-3.jpg",
+    "media/2026-12-25-ig/slide-4.jpg",
+    "media/2026-12-25-ig/slide-5.jpg",
+    "media/2026-12-25-ig/slide-6.jpg",
+    "media/2026-12-25-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2026-12-25-ig/story-teaser.jpg",
+    "newpost": "media/2026-12-25-ig/story-newpost.jpg",
+    "quiz": "media/2026-12-25-ig/story-quiz.jpg",
+    "answer": "media/2026-12-25-ig/story-answer.jpg",
+    "cta": "media/2026-12-25-ig/story-cta.jpg"
+   },
+   "reel": "media/2026-12-25-ig/reel.mp4"
+  },
+  "theme_color": "sunset"
+ },
+ {
+  "id": "2026-12-25-li",
+  "date": "2026-12-25",
+  "platform": "linkedin",
+  "theme": "Engineering habits for selling online",
+  "image": null,
+  "caption": "I've spent 6+ years as a software engineer. A few habits from that work turned out to be very useful for selling online.\n\n1. Change one thing at a time. If you change the title, price and images on the same day and sales move, you'll never know why.\n\n2. Measure before and after. Write down the numbers before a change, then compare a week or two later.\n\n3. Keep notes. A simple log of what you changed and when saves you from repeating old mistakes.\n\n4. Automate the boring parts. Reports you have to build by hand don't get looked at. Reports that arrive by themselves do.\n\nNone of this is complicated. It just takes discipline, and that's what we bring to every brand we work with at Marti.\n\nMerry Christmas to everyone celebrating today. Which habit from your own field have you brought into your business?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
+  "hashtags": "#ecommerce #d2c #growth"
+ },
+ {
+  "id": "2026-12-26-ig",
+  "date": "2026-12-26",
+  "platform": "instagram",
+  "theme": "Finding search words",
+  "image": "media/2026-12-26-ig/slide-1.jpg",
+  "type": "list",
+  "card": {
+   "kicker": "KEYWORD TIP",
+   "title": "Find the words buyers really type",
+   "items": [
+    {
+     "tag": "1",
+     "text": "Type your product in the search bar: see suggestions"
+    },
+    {
+     "tag": "2",
+     "text": "Read reviews: note the words buyers use"
+    },
+    {
+     "tag": "3",
+     "text": "Check your ads' search term report"
+    },
+    {
+     "tag": "4",
+     "text": "Put the top words in title and bullets"
+    },
+    {
+     "tag": "✕",
+     "text": "No unrelated words or other brands' names"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "Your listing only shows up if it uses the words buyers actually type.\n\nHow we find them:\n\n1. Type your product into the marketplace search bar and note the suggestions that appear.\n2. Read reviews, yours and similar products', and write down the words buyers use.\n3. If you run ads, check the search term report: it shows the exact searches that led to clicks and orders.\n4. Use the most relevant words naturally in your title and bullet points.\n5. Never add unrelated words or other brands' names. It confuses buyers and can break the platform's rules.\n\nTry step 1 for your main product today.\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#keywordresearch #amazonseller #listingoptimization #ecommercetips #d2cbrands #martidigitalmedia",
+  "story_quiz": {
+   "claim": "Adding more keywords always brings more sales.",
+   "answer": "Myth",
+   "why": "Unrelated words confuse buyers and can break platform rules. A few relevant words, used naturally, work better."
+  },
+  "style": "topic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2026-12-26-ig/slide-1.jpg",
+    "media/2026-12-26-ig/slide-2.jpg",
+    "media/2026-12-26-ig/slide-3.jpg",
+    "media/2026-12-26-ig/slide-4.jpg",
+    "media/2026-12-26-ig/slide-5.jpg",
+    "media/2026-12-26-ig/slide-6.jpg",
+    "media/2026-12-26-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2026-12-26-ig/story-teaser.jpg",
+    "newpost": "media/2026-12-26-ig/story-newpost.jpg",
+    "quiz": "media/2026-12-26-ig/story-quiz.jpg",
+    "answer": "media/2026-12-26-ig/story-answer.jpg",
+    "cta": "media/2026-12-26-ig/story-cta.jpg"
+   },
+   "reel": "media/2026-12-26-ig/reel.mp4"
+  },
+  "theme_color": "gold"
+ },
+ {
+  "id": "2026-12-27-ig",
+  "date": "2026-12-27",
+  "platform": "instagram",
+  "theme": "Average order value",
+  "image": "media/2026-12-27-ig/slide-1.jpg",
+  "type": "formula",
+  "card": {
+   "kicker": "SALES IN PLAIN WORDS",
+   "title": "Earn more from every order",
+   "items": [
+    {
+     "tag": "Packs",
+     "text": "Offer a pack of 2 or 3 at a fair price"
+    },
+    {
+     "tag": "Combos",
+     "text": "Bundle products that are used together"
+    },
+    {
+     "tag": "Sizes",
+     "text": "Show the better-value bigger size"
+    },
+    {
+     "tag": "Check",
+     "text": "Make sure each option still earns you money"
+    }
+   ],
+   "cta": "Save this post",
+   "box": "Avg order value = Revenue ÷ Orders"
+  },
+  "caption": "Getting a new buyer costs money. Getting more from each order is often cheaper.\n\nAverage order value = revenue ÷ orders.\n\nThree simple ways to raise it:\nPacks: a pack of 2 or 3 at a fair price.\nCombos: products that are used together, sold together.\nSizes: a bigger size that's clearly better value.\n\nBefore you launch any of these, check what you keep per order after fees, ads and returns. A bigger order is only good if it still earns you money.\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#averageordervalue #ecommercetips #amazonseller #d2cbrands #sellersofindia #martidigitalmedia",
+  "story_quiz": {
+   "claim": "A bigger order is always a more profitable order.",
+   "answer": "Myth",
+   "why": "Only if what you keep after fees, ads and returns goes up too. Check the numbers before you launch a pack or combo."
+  },
+  "style": "topic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2026-12-27-ig/slide-1.jpg",
+    "media/2026-12-27-ig/slide-2.jpg",
+    "media/2026-12-27-ig/slide-3.jpg",
+    "media/2026-12-27-ig/slide-4.jpg",
+    "media/2026-12-27-ig/slide-5.jpg",
+    "media/2026-12-27-ig/slide-6.jpg",
+    "media/2026-12-27-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2026-12-27-ig/story-teaser.jpg",
+    "newpost": "media/2026-12-27-ig/story-newpost.jpg",
+    "quiz": "media/2026-12-27-ig/story-quiz.jpg",
+    "answer": "media/2026-12-27-ig/story-answer.jpg",
+    "cta": "media/2026-12-27-ig/story-cta.jpg"
+   },
+   "reel": "media/2026-12-27-ig/reel.mp4"
+  },
+  "theme_color": "sunset"
+ },
+ {
+  "id": "2026-12-28-ig",
+  "date": "2026-12-28",
+  "platform": "instagram",
+  "theme": "Buyer questions",
+  "image": "media/2026-12-28-ig/slide-1.jpg",
+  "type": "list",
+  "card": {
+   "kicker": "LISTING TIP",
+   "title": "Turn buyer questions into sales",
+   "items": [
+    {
+     "tag": "1",
+     "text": "Collect questions from Q&A, DMs and reviews"
+    },
+    {
+     "tag": "2",
+     "text": "Answer the top 3 in your bullet points"
+    },
+    {
+     "tag": "3",
+     "text": "Add one image that answers the top question"
+    },
+    {
+     "tag": "4",
+     "text": "Check for new questions every month"
+    },
+    {
+     "tag": "✓",
+     "text": "Reply politely to unhappy reviews"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "Every question a buyer asks is a gap in your listing.\n\nHow we use them:\n\n1. Collect questions from the Q&A section, your DMs and your reviews.\n2. Answer the 3 most common ones in your bullet points.\n3. Add one image that answers the top question visually: size, fit, what's inside.\n4. Look for new questions every month. They change with seasons and stock.\n5. Reply politely to unhappy reviews where the platform allows. Future buyers read those replies.\n\nWhat's the question your buyers ask most often?\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#amazonseller #listingoptimization #customerexperience #ecommercetips #d2cbrands #martidigitalmedia",
+  "story_quiz": {
+   "claim": "If buyers ask questions, the listing is doing its job.",
+   "answer": "Myth",
+   "why": "Repeated questions usually mean the listing didn't answer them. Put the answers in your bullets and images."
+  },
+  "style": "classic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2026-12-28-ig/slide-1.jpg",
+    "media/2026-12-28-ig/slide-2.jpg",
+    "media/2026-12-28-ig/slide-3.jpg",
+    "media/2026-12-28-ig/slide-4.jpg",
+    "media/2026-12-28-ig/slide-5.jpg",
+    "media/2026-12-28-ig/slide-6.jpg",
+    "media/2026-12-28-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2026-12-28-ig/story-teaser.jpg",
+    "newpost": "media/2026-12-28-ig/story-newpost.jpg",
+    "quiz": "media/2026-12-28-ig/story-quiz.jpg",
+    "answer": "media/2026-12-28-ig/story-answer.jpg",
+    "cta": "media/2026-12-28-ig/story-cta.jpg"
+   },
+   "reel": "media/2026-12-28-ig/reel.mp4"
+  },
+  "theme_color": "gold"
+ },
+ {
+  "id": "2026-12-29-ig",
+  "date": "2026-12-29",
+  "platform": "instagram",
+  "theme": "What buyers compare",
+  "image": "media/2026-12-29-ig/slide-1.jpg",
+  "type": "mythfact",
+  "card": {
+   "kicker": "MYTH VS FACT",
+   "title": "What online buyers really compare",
+   "items": [
+    {
+     "tag": "MYTH",
+     "text": "Buyers only compare prices"
+    },
+    {
+     "tag": "FACT",
+     "text": "They also compare images, reviews and delivery"
+    },
+    {
+     "tag": "MYTH",
+     "text": "Packaging doesn't matter online"
+    },
+    {
+     "tag": "FACT",
+     "text": "Your pack is a tiny tile: it must read clearly"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "Two things sellers often get wrong about online shoppers.\n\nMyth: buyers only compare prices.\nFact: price matters, but buyers also compare images, ratings and reviews, and how fast it will arrive. A slightly higher price with a clearer listing often wins.\n\nMyth: packaging doesn't matter when you sell online.\nFact: in search results and on quick-commerce apps, your pack shows up as a small tile on a phone. If the name and the product aren't clear at that size, buyers scroll past.\n\nLook at your product in search results on your phone today. Does it stand out?\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#ecommercetips #packagingdesign #quickcommerce #amazonseller #d2cbrands #martidigitalmedia",
+  "story_quiz": {
+   "claim": "The cheapest product in search always gets the order.",
+   "answer": "Myth",
+   "why": "Buyers also weigh images, reviews and delivery speed. A clearer listing at a fair price often wins."
+  },
+  "style": "classic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2026-12-29-ig/slide-1.jpg",
+    "media/2026-12-29-ig/slide-2.jpg",
+    "media/2026-12-29-ig/slide-3.jpg",
+    "media/2026-12-29-ig/slide-4.jpg",
+    "media/2026-12-29-ig/slide-5.jpg",
+    "media/2026-12-29-ig/slide-6.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2026-12-29-ig/story-teaser.jpg",
+    "newpost": "media/2026-12-29-ig/story-newpost.jpg",
+    "quiz": "media/2026-12-29-ig/story-quiz.jpg",
+    "answer": "media/2026-12-29-ig/story-answer.jpg",
+    "cta": "media/2026-12-29-ig/story-cta.jpg"
+   },
+   "reel": "media/2026-12-29-ig/reel.mp4"
+  },
+  "theme_color": "sunset"
+ },
+ {
+  "id": "2026-12-29-li",
+  "date": "2026-12-29",
+  "platform": "linkedin",
+  "theme": "Search term report in 10 minutes",
+  "image": null,
+  "caption": "If you run marketplace ads, the search term report is the most useful 10 minutes of your week.\n\nIt shows the exact words shoppers typed before they clicked your ad. Here's how I read it:\n\n1. Sort by spend. Look at the searches that cost the most.\n\n2. For each one, ask: did it bring orders? If a search keeps costing money and never sells, consider adding it as a negative keyword.\n\n3. Look for searches that sell well. Add them as their own keywords, and check that the words appear naturally in your listing.\n\n4. Watch for surprises. Searches you never expected often show how buyers really think about your product.\n\n5. Repeat every week. Small, regular changes beat one big clean-up every quarter.\n\nEach ad platform names this report a little differently, so look for \"search terms\" in your ads dashboard.\n\nWhen did you last open yours?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
+  "hashtags": "#amazonads #ecommerce #d2c"
+ },
+ {
+  "id": "2026-12-30-ig",
+  "date": "2026-12-30",
+  "platform": "instagram",
+  "theme": "Year-end listing check",
+  "image": "media/2026-12-30-ig/slide-1.jpg",
+  "type": "list",
+  "card": {
+   "kicker": "YEAR-END CHECK",
+   "title": "5 checks before 2027 starts",
+   "items": [
+    {
+     "tag": "1",
+     "text": "Are your images still current?"
+    },
+    {
+     "tag": "2",
+     "text": "Do prices still leave you a margin?"
+    },
+    {
+     "tag": "3",
+     "text": "Is January stock planned and ordered?"
+    },
+    {
+     "tag": "4",
+     "text": "What did 3 months of reviews say?"
+    },
+    {
+     "tag": "5",
+     "text": "Have old offers and coupons ended?"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "A new year is a good excuse to clean up your listings.\n\n5 checks we'd do this week:\n\n1. Images: do they still match the product and pack you sell today?\n2. Prices: after fees, ads and returns, does each product still leave you a margin?\n3. Stock: is January planned and ordered, so you don't start the year out of stock?\n4. Reviews: what did the last 3 months of reviews say, and did you fix it?\n5. Offers: have old coupons and deals ended when they should have?\n\nSave this and give it 30 minutes before the 1st.\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#newyear2027 #amazonseller #flipkartseller #ecommercetips #d2cbrands #martidigitalmedia",
+  "story_quiz": {
+   "claim": "Listings only need checking when sales drop.",
+   "answer": "Myth",
+   "why": "Prices, packs, fees and reviews change all the time. A regular check catches problems before they cost you sales."
+  },
+  "style": "classic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2026-12-30-ig/slide-1.jpg",
+    "media/2026-12-30-ig/slide-2.jpg",
+    "media/2026-12-30-ig/slide-3.jpg",
+    "media/2026-12-30-ig/slide-4.jpg",
+    "media/2026-12-30-ig/slide-5.jpg",
+    "media/2026-12-30-ig/slide-6.jpg",
+    "media/2026-12-30-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2026-12-30-ig/story-teaser.jpg",
+    "newpost": "media/2026-12-30-ig/story-newpost.jpg",
+    "quiz": "media/2026-12-30-ig/story-quiz.jpg",
+    "answer": "media/2026-12-30-ig/story-answer.jpg",
+    "cta": "media/2026-12-30-ig/story-cta.jpg"
+   },
+   "reel": "media/2026-12-30-ig/reel.mp4"
+  },
+  "theme_color": "gold"
+ },
+ {
+  "id": "2026-12-30-li",
+  "date": "2026-12-30",
+  "platform": "linkedin",
+  "theme": "Ask your customers",
+  "image": null,
+  "caption": "Before spending more on ads next year, try something free: talk to 10 recent customers.\n\nHere are the 5 questions I'd ask:\n\n1. What were you looking for when you found us?\n2. What almost stopped you from buying?\n3. What did you compare us with?\n4. What surprised you after it arrived, good or bad?\n5. How would you describe the product to a friend?\n\nThe answers to question 2 usually point to something missing in the listing. Question 5 gives you words for your title and bullets that buyers actually use.\n\nA short WhatsApp message or a 5-minute call is enough. Most happy customers are glad to help.\n\nWhat's one question you'd add to this list?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
+  "hashtags": "#d2c #customerresearch #ecommerce"
+ },
+ {
+  "id": "2026-12-31-ig",
+  "date": "2026-12-31",
+  "platform": "instagram",
+  "theme": "What we do",
+  "image": "media/2026-12-31-ig/slide-1.jpg",
+  "type": "list",
+  "card": {
+   "kicker": "WHAT WE DO",
+   "title": "How we help brands grow in 2027",
+   "items": [
+    {
+     "tag": "1",
+     "text": "Launch and manage marketplace accounts"
+    },
+    {
+     "tag": "2",
+     "text": "Listings, images and titles that sell"
+    },
+    {
+     "tag": "3",
+     "text": "Amazon, Flipkart, Meta and Google ads"
+    },
+    {
+     "tag": "4",
+     "text": "Quick-commerce: Blinkit, Zepto, Instamart"
+    },
+    {
+     "tag": "✓",
+     "text": "Weekly reports on where your money went"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "Marti Digital Media is a marketplace growth agency in Bengaluru. Here's what we do for D2C brands:\n\n1. Launch and manage your marketplace accounts.\n2. Write and fix listings: titles, bullets and images that sell.\n3. Run ads on Amazon, Flipkart, Meta and Google.\n4. Launch you on quick-commerce: Blinkit, Zepto and Swiggy Instamart.\n5. Send a weekly automated report, so you always see what your money is doing.\n\nPlans start at ₹14,999 one-time per marketplace for a launch, or ₹29,999 a month for growth. No lock-in.\n\nSell at the speed of wind. Happy new year from all of us.\n\nDM us AUDIT or take the free audit: martidigitalmedia.com/audit",
+  "hashtags": "#d2cbrands #amazonseller #quickcommerce #bengaluru #ecommerceagency #martidigitalmedia",
+  "story_quiz": {
+   "claim": "You need a big budget to work with a marketplace agency.",
+   "answer": "Myth",
+   "why": "Our Launch plan is ₹14,999 one-time per marketplace, and ad spend is paid directly by you, so you control it."
+  },
+  "style": "classic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2026-12-31-ig/slide-1.jpg",
+    "media/2026-12-31-ig/slide-2.jpg",
+    "media/2026-12-31-ig/slide-3.jpg",
+    "media/2026-12-31-ig/slide-4.jpg",
+    "media/2026-12-31-ig/slide-5.jpg",
+    "media/2026-12-31-ig/slide-6.jpg",
+    "media/2026-12-31-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2026-12-31-ig/story-teaser.jpg",
+    "newpost": "media/2026-12-31-ig/story-newpost.jpg",
+    "quiz": "media/2026-12-31-ig/story-quiz.jpg",
+    "answer": "media/2026-12-31-ig/story-answer.jpg",
+    "cta": "media/2026-12-31-ig/story-cta.jpg"
+   },
+   "reel": "media/2026-12-31-ig/reel.mp4"
+  },
+  "theme_color": "sunset"
+ },
+ {
+  "id": "2026-12-31-li",
+  "date": "2026-12-31",
+  "platform": "linkedin",
+  "theme": "Three numbers for 2027",
+  "image": null,
+  "caption": "As 2026 ends, here are the three numbers I'd want every D2C founder to know about their business going into 2027:\n\n1. What you keep per order. Not revenue: the money left after tax, marketplace fees, ads, product cost and returns.\n\n2. Your conversion rate. Out of everyone who opens your listing, how many buy? It tells you whether to fix traffic or fix the listing.\n\n3. How many customers come back. Repeat buyers are the cheapest sales you'll ever make.\n\nIf you know these three, most decisions get easier: which products to push, where to spend on ads, when a discount makes sense.\n\nIf you don't know them yet, that's a great first job for January.\n\nHappy new year. Which of the three do you track today?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
+  "hashtags": "#d2c #ecommerce #newyear"
  }
 ]
