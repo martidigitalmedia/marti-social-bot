@@ -605,6 +605,17 @@
     "id": "18060512930811641",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4054179741640399820"
    }
+  },
+  "error": "fb_feed: HTTP 400 from https://graph.facebook.com/v22.0/1584804184706365/photos: {\"error\":{\"message\":\"Missing or invalid image file\",\"type\":\"OAuthException\",\"code\":324,\"error_subcode\":2069019,\"is_transient\":true,\"error_user_title\":\"Image required\",\"error_user_msg\":\"Make sure that your Page post includes an image that can be used in an ad.\",\"fbtrace_id\":\"ALjk3Xzi5opy1V39OTgnnXb\"}}",
+  "metrics": {
+   "story_teaser": {
+    "reach": 7,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 2,
+    "views": 16,
+    "at": "2026-12-18T12:25+05:30"
+   }
   }
  },
  {
@@ -614,7 +625,12 @@
   "theme": "Reviews as free research",
   "image": null,
   "caption": "Your 1–3 star reviews are the best market research you will ever get for free.\n\nWhen I look at a brand's marketplace listings, the first thing I read isn't the title. It's the unhappy reviews. They tell me, in the buyer's own words:\n\n• What the listing promised that the product didn't deliver\n• Which question the listing never answered\n• What went wrong after the order: packing, delivery, missing parts\n\nMost of the time the fix isn't a new product. It's a clearer size chart, a better photo, an honest line in the description, or better packing.\n\nSo here's a 20-minute exercise for this week: open your top product, read the last 20 reviews of 3 stars or less, and write down the top 3 complaints. Then ask: which of these can I fix in the listing itself?\n\nWhat's the most useful thing a bad review ever taught you?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
-  "hashtags": "#ecommerce #d2c #customerexperience"
+  "hashtags": "#ecommerce #d2c #customerexperience",
+  "posted": {
+   "at": "2026-12-18T12:25+05:30",
+   "id": "urn:li:share:7539584008549134336",
+   "link": "https://www.linkedin.com/feed/update/urn:li:share:7539584008549134336/"
+  }
  },
  {
   "id": "2026-12-19-ig",
