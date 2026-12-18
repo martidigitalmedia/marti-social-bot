@@ -614,6 +614,11 @@
     "at": "2026-12-18T15:25+05:30",
     "id": "18111785189372347",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4054782114285808443"
+   },
+   "story_quiz": {
+    "at": "2026-12-18T23:36+05:30",
+    "id": "17893508259689812",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4055029153858047720"
    }
   },
   "metrics": {
@@ -624,6 +629,24 @@
     "total_interactions": 2,
     "views": 16,
     "at": "2026-12-18T15:25+05:30"
+   },
+   "feed": {
+    "reach": 9,
+    "saved": 0,
+    "shares": 0,
+    "likes": 5,
+    "comments": 0,
+    "total_interactions": 5,
+    "views": 27,
+    "at": "2026-12-18T23:36+05:30"
+   },
+   "story_newpost": {
+    "reach": 6,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 1,
+    "views": 13,
+    "at": "2026-12-18T23:36+05:30"
    }
   },
   "posted": {
@@ -713,7 +736,8 @@
    },
    "reel": "media/2026-12-19-ig/reel.mp4"
   },
-  "theme_color": "sunset"
+  "theme_color": "sunset",
+  "error": "story_teaser: HTTP 400 from https://graph.facebook.com/v22.0/17841453350675107/media: {\"error\":{\"message\":\"Only photo or video can be accepted as media type.\",\"code\":9004,\"type\":\"OAuthException\",\"error_subcode\":2207052,\"is_transient\":false,\"error_user_msg\":\"The media could not be fetched from this URI: https://cdn.jsdelivr.net/gh/martidigitalmedia/marti-social-bot@794a019a79141f9ef1ffbe3f903746a3bbe52d35/media/2026-12-19-ig/story-teaser.jpg.Please check the limitations section in o"
  },
  {
   "id": "2026-12-20-ig",
