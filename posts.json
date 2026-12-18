@@ -511,14 +511,14 @@
   },
   "metrics": {
    "feed": {
-    "reach": 10,
+    "reach": 11,
     "saved": 0,
     "shares": 0,
-    "likes": 3,
+    "likes": 4,
     "comments": 0,
-    "total_interactions": 3,
-    "views": 20,
-    "at": "2026-12-17T17:19+05:30"
+    "total_interactions": 4,
+    "views": 26,
+    "at": "2026-12-18T15:25+05:30"
    }
   }
  },
@@ -604,9 +604,18 @@
     "at": "2026-12-17T19:28+05:30",
     "id": "18060512930811641",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4054179741640399820"
+   },
+   "fb_feed": {
+    "at": "2026-12-18T15:25+05:30",
+    "id": "1584804184706365_122107883121577480",
+    "link": "https://www.facebook.com/1584804184706365_122107883121577480"
+   },
+   "story_newpost": {
+    "at": "2026-12-18T15:25+05:30",
+    "id": "18111785189372347",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4054782114285808443"
    }
   },
-  "error": "fb_feed: HTTP 400 from https://graph.facebook.com/v22.0/1584804184706365/photos: {\"error\":{\"message\":\"Missing or invalid image file\",\"type\":\"OAuthException\",\"code\":324,\"error_subcode\":2069019,\"is_transient\":true,\"error_user_title\":\"Image required\",\"error_user_msg\":\"Make sure that your Page post includes an image that can be used in an ad.\",\"fbtrace_id\":\"ALjk3Xzi5opy1V39OTgnnXb\"}}",
   "metrics": {
    "story_teaser": {
     "reach": 7,
@@ -614,8 +623,13 @@
     "shares": 0,
     "total_interactions": 2,
     "views": 16,
-    "at": "2026-12-18T12:25+05:30"
+    "at": "2026-12-18T15:25+05:30"
    }
+  },
+  "posted": {
+   "at": "2026-12-18T15:24+05:30",
+   "id": "17971355013228591",
+   "link": "https://www.instagram.com/p/DhFeqLUGwRO/"
   }
  },
  {
