@@ -511,14 +511,14 @@
   },
   "metrics": {
    "feed": {
-    "reach": 11,
+    "reach": 12,
     "saved": 0,
     "shares": 0,
     "likes": 4,
     "comments": 0,
     "total_interactions": 4,
-    "views": 26,
-    "at": "2026-12-18T15:25+05:30"
+    "views": 32,
+    "at": "2026-12-19T12:11+05:30"
    }
   }
  },
@@ -619,6 +619,11 @@
     "at": "2026-12-18T23:36+05:30",
     "id": "17893508259689812",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4055029153858047720"
+   },
+   "story_answer": {
+    "at": "2026-12-19T12:10+05:30",
+    "id": "18039425858671629",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4055409004146236179"
    }
   },
   "metrics": {
@@ -641,12 +646,20 @@
     "at": "2026-12-18T23:36+05:30"
    },
    "story_newpost": {
-    "reach": 6,
+    "reach": 8,
     "replies": 0,
     "shares": 0,
+    "total_interactions": 0,
+    "views": 18,
+    "at": "2026-12-19T12:11+05:30"
+   },
+   "story_quiz": {
+    "reach": 6,
+    "replies": 1,
+    "shares": 0,
     "total_interactions": 1,
-    "views": 13,
-    "at": "2026-12-18T23:36+05:30"
+    "views": 10,
+    "at": "2026-12-19T12:11+05:30"
    }
   },
   "posted": {
@@ -737,7 +750,12 @@
    "reel": "media/2026-12-19-ig/reel.mp4"
   },
   "theme_color": "sunset",
-  "error": "story_teaser: HTTP 400 from https://graph.facebook.com/v22.0/17841453350675107/media: {\"error\":{\"message\":\"Only photo or video can be accepted as media type.\",\"code\":9004,\"type\":\"OAuthException\",\"error_subcode\":2207052,\"is_transient\":false,\"error_user_msg\":\"The media could not be fetched from this URI: https://cdn.jsdelivr.net/gh/martidigitalmedia/marti-social-bot@794a019a79141f9ef1ffbe3f903746a3bbe52d35/media/2026-12-19-ig/story-teaser.jpg.Please check the limitations section in o"
+  "error": "fb_feed: HTTP 400 from https://graph.facebook.com/v22.0/1584804184706365/photos: {\"error\":{\"message\":\"Missing or invalid image file\",\"type\":\"OAuthException\",\"code\":324,\"error_subcode\":2069019,\"is_transient\":true,\"error_user_title\":\"Image required\",\"error_user_msg\":\"Make sure that your Page post includes an image that can be used in an ad.\",\"fbtrace_id\":\"Ao84-FUrhqXFY1dyJaN-tpJ\"}}",
+  "done": {
+   "story_teaser": {
+    "expired": "2026-12-19T12:10+05:30"
+   }
+  }
  },
  {
   "id": "2026-12-20-ig",
