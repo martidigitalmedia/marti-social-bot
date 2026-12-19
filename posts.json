@@ -649,17 +649,25 @@
     "reach": 8,
     "replies": 0,
     "shares": 0,
-    "total_interactions": 0,
-    "views": 18,
-    "at": "2026-12-19T12:11+05:30"
+    "total_interactions": 2,
+    "views": 22,
+    "at": "2026-12-19T15:00+05:30"
    },
    "story_quiz": {
-    "reach": 6,
+    "reach": 7,
     "replies": 1,
     "shares": 0,
     "total_interactions": 1,
-    "views": 10,
-    "at": "2026-12-19T12:11+05:30"
+    "views": 15,
+    "at": "2026-12-19T15:00+05:30"
+   },
+   "story_answer": {
+    "reach": 5,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "views": 11,
+    "at": "2026-12-19T15:00+05:30"
    }
   },
   "posted": {
@@ -750,11 +758,25 @@
    "reel": "media/2026-12-19-ig/reel.mp4"
   },
   "theme_color": "sunset",
-  "error": "fb_feed: HTTP 400 from https://graph.facebook.com/v22.0/1584804184706365/photos: {\"error\":{\"message\":\"Missing or invalid image file\",\"type\":\"OAuthException\",\"code\":324,\"error_subcode\":2069019,\"is_transient\":true,\"error_user_title\":\"Image required\",\"error_user_msg\":\"Make sure that your Page post includes an image that can be used in an ad.\",\"fbtrace_id\":\"Ao84-FUrhqXFY1dyJaN-tpJ\"}}",
   "done": {
    "story_teaser": {
     "expired": "2026-12-19T12:10+05:30"
+   },
+   "fb_feed": {
+    "at": "2026-12-19T15:00+05:30",
+    "id": "1584804184706365_122108299827577480",
+    "link": "https://www.facebook.com/1584804184706365_122108299827577480"
+   },
+   "story_newpost": {
+    "at": "2026-12-19T15:00+05:30",
+    "id": "18111955795955576",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4055494355909819703"
    }
+  },
+  "posted": {
+   "at": "2026-12-19T15:00+05:30",
+   "id": "17885259297553334",
+   "link": "https://www.instagram.com/p/DhIAmL3GeCW/"
   }
  },
  {
