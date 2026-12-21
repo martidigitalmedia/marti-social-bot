@@ -30,10 +30,10 @@ jobs:
       - name: Save leads
         if: always()
         run: |
-          git add leads.json 2>/dev/null || exit 0
+          for f in leads.json health.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           if ! git diff --cached --quiet; then
             git config user.name "marti-social-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Bot: new AUDIT lead"
+            git commit -m "Bot: leads and replier health"
             git pull --rebase && git push
           fi

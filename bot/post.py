@@ -934,6 +934,17 @@ def cmd_report(posts):
 # AUDIT_REPLIES=live also answers it: a private DM with the audit link plus a short public reply.
 # Anything else (the default, "draft") only alerts, with the suggested reply, and the founder answers by hand.
 LEADS = ROOT / "leads.json"
+HEALTH = ROOT / "health.json"
+
+
+def note_health(bot, status):
+    """Record each bot's last known state in health.json, but only rewrite the file when the state
+    actually changes, so a bot that runs every 30 minutes doesn't make 48 commits a day."""
+    d = json.loads(HEALTH.read_text("utf-8")) if HEALTH.exists() else {}
+    if {k: v for k, v in (d.get(bot) or {}).items() if k != "since"} == status:
+        return
+    d[bot] = dict(status, since=now_ist().strftime("%Y-%m-%dT%H:%M+05:30"))
+    HEALTH.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", "utf-8")
 AUDIT_RE = re.compile(r"\baudit\b", re.I)
 AUDIT_URL = "https://martidigitalmedia.com/audit"
 LEAD_DAYS = 30              # look at comments on posts from the last 30 days
@@ -1016,16 +1027,22 @@ def cmd_leads():
     found = []
     ig_tok = os.environ.get("IG_TOKEN")
     fb_tok = os.environ.get("FB_PAGE_TOKEN") or (ig_tok if ig_tok and ig_tok.startswith("EAA") else None)
+    health = {"instagram": "no token", "facebook": "no token", "mode": "live" if live else "draft"}
     if ig_tok:
         try:
+            health["instagram"] = "ok"
             found += [("instagram", c["id"], c.get("username") or "", c.get("text") or "", link, c) for c, link in ig_audit_comments(ig_tok)]
         except ApiError as e:
+            health["instagram"] = f"cannot read comments: {str(e)[:120]}"
             print("Instagram comments: could not read:", e)
     if fb_tok:
         try:
+            health["facebook"] = "ok"
             found += [("facebook", c["id"], (c.get("from") or {}).get("name") or "", c.get("message") or "", link, c) for c, link in fb_audit_comments(fb_tok)]
         except ApiError as e:
+            health["facebook"] = f"cannot read comments: {str(e)[:120]}"
             print("Facebook comments: could not read:", e)
+    note_health("replier", health)
     new = [f for f in found if f[1] not in book["seen"]]
     print(f"AUDIT comments waiting: {len(found)}, new: {len(new)} ({'live replies' if live else 'draft: alert only'})")
     for net, cid, who, text, link, c in new:
