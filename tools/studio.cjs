@@ -423,7 +423,7 @@ function beatTrack(out, dur, hits) {
 
 const jpg = (svg, file) => sharp(Buffer.from(svg)).flatten({ background: "#000" }).jpeg({ quality: 90, mozjpeg: true }).toFile(file);
 
-module.exports = { carouselSlides, stories, newPostStory, reel, themeFor, jpg };
+module.exports = { carouselSlides, stories, newPostStory, reel, themeFor, jpg, beatTrack, logoBadge, defs, THEMES };
 
 if (require.main === module) (async () => {
   const id = process.argv[2], outDir = path.resolve(process.argv[3] && !process.argv[3].startsWith("--") ? process.argv[3] : path.join(ROOT, "samples", id || ""));
