@@ -1,0 +1,9 @@
+{ "theme": "paper", "voice": "af_heart",
+  "scenes": [
+    {"type": "hook", "sticker": "SELLER CHECK · PART 1", "say": "Three signs your listing is losing sales.", "show": "3 signs your listing is LOSING sales."},
+    {"type": "item", "n": 1, "visual": "title", "headline": "The title says NOTHING", "say": "One. Your title doesn't tell shoppers the size, the flavour, or the pack count."},
+    {"type": "item", "n": 2, "visual": "images", "headline": "One photo. Empty SLOTS.", "say": "Two. One photo, and empty image slots. Shoppers can't hold your product, so show them everything."},
+    {"type": "item", "n": 3, "visual": "qa", "headline": "Questions NOT answered", "say": "Three. Buyer questions aren't answered in the listing. So they ask, or they leave."},
+    {"type": "split", "say": "Fix all three, and the same product looks like a brand."},
+    {"type": "cta", "follow": "Follow for Part 2 →", "say": "Want us to check yours? Comment audit. And follow for part two."}
+  ] }

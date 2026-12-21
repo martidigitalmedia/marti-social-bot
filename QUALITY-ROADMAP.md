@@ -11,6 +11,7 @@ templates), facts only from `site/src/lib/site.ts`, examples clearly labelled, A
 |---|---|---|
 | Reel v1 | Text cards with a synthesized beat | `tools/studio.cjs` |
 | Reel v2 | Voice-led explainer: Kokoro voice, word-by-word captions, punch-ins, an example listing being fixed | `tools/reel2.cjs` + `reel-scripts/<post>.json` |
+| Reel v3 (samples, 21 Dec) | Scene kit with two themes (paper, night). Full hook on frame 1, kinetic type with highlighter, hand-drawn notes, whip wipes, sound effects, af_heart voice, "Follow for Part 2" end card | `tools/reel3.cjs` + `reel-scripts/v3/*.json` |
 | Carousels | Flat text on navy or topic colours | `tools/studio.cjs` |
 | Stories | Static JPGs | `tools/studio.cjs` |
 

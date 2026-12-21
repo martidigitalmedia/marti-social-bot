@@ -1,0 +1,8 @@
+{ "theme": "night", "voice": "af_heart",
+  "scenes": [
+    {"type": "hook", "sticker": "MYTH OR FACT?", "say": "Stop. Don't raise your ad budget yet.", "show": "STOP. Don't raise your ad budget YET."},
+    {"type": "myth", "statement": "More ad spend fixes low sales.", "say": "Myth. More ad spend fixes low sales."},
+    {"type": "flow", "say": "Ads only bring shoppers to your listing. If the listing doesn't convince them, you pay for clicks that never buy."},
+    {"type": "fact", "statement": "Fix the listing FIRST. Then scale the ads.", "say": "Fact. Fix the listing first. Then every rupee of ads works harder."},
+    {"type": "cta", "follow": "Follow for more →", "say": "Not sure where yours leaks? Comment audit, and follow for more."}
+  ] }
