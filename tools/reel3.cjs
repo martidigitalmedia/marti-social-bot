@@ -18,6 +18,9 @@ const THEMES = {
            accent: "#FF5A1F", card: "#FFFFFF", cardLine: "#E3D9C6", soft: "#F1ECE3", good: "#0F9D58", bad: "#E5383B", blob: "#FFB36B", wipe: "#15110D" },
   night: { bg: "#090D17", bg2: "#0F1830", ink: "#F6F2EA", sub: "#9AA6BC", grid: "#FFFFFF", gridO: 0.04, mark: "#F2B544", markInk: "#090D17",
            accent: "#F2B544", card: "#131C30", cardLine: "#26324B", soft: "#1A2540", good: "#3EE29B", bad: "#FF5A5F", blob: "#2F6BFF", wipe: "#F2B544" },
+  pop:   { bg: "#FFD23F", bg2: "#FFC21A", ink: "#111111", sub: "#2A2A2A", grid: "#111111", gridO: 0.07, mark: "#111111", markInk: "#FFFFFF",
+           accent: "#111111", card: "#FFFFFF", cardLine: "#111111", soft: "#F2F2F2", good: "#0A8F4A", bad: "#E5383B", blob: "#FFFFFF", wipe: "#111111",
+           hard: true, bgs: ["#FFD23F", "#FF8A3D", "#5BC0FF", "#B8F25C", "#FF7EB6", "#A78BFA", "#4DE1C1"] },
 };
 const BRAND = studio.THEMES.gold;
 
@@ -144,7 +147,9 @@ function productBox(cx, cy, s, warm) {
     <rect x="-170" y="-210" width="340" height="420" rx="34" fill="url(#glass)"/></g>`;
 }
 
-const card = (x, y, w, h, extra = "") => `<rect x="${x + 10}" y="${y + 18}" width="${w}" height="${h}" rx="36" fill="#000" opacity=".12"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="36" fill="${C.card}" stroke="${C.cardLine}" stroke-width="3" ${extra}/>`;
+const card = (x, y, w, h, extra = "") => C.hard
+  ? `<rect x="${x + 14}" y="${y + 14}" width="${w}" height="${h}" rx="30" fill="#111"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="${C.card}" stroke="#111" stroke-width="6" ${extra}/>`
+  : `<rect x="${x + 10}" y="${y + 18}" width="${w}" height="${h}" rx="36" fill="#000" opacity=".12"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="36" fill="${C.card}" stroke="${C.cardLine}" stroke-width="3" ${extra}/>`;
 const bar = (x, y, w, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="18" rx="9" fill="${C.sub}" opacity="${0.25 * o}"/>`;
 const stars = (x, y, n = 4) => `<text x="${x}" y="${y}" font-family="${SANS}" font-size="28" fill="#E5A50A">${"★".repeat(n)}${"☆".repeat(5 - n)}</text>`;
 const note = (x, y, text, k, rot = -4, col = C.accent, size = 46) =>
@@ -164,6 +169,54 @@ function sticker(x, y, text, k, fill = C.accent, ink = "#fff") {
   const w = tw(text, 36) + 70;
   return `<g transform="translate(${x} ${y}) rotate(-3) scale(${back(k)})" opacity="${clamp(k * 3)}"><rect x="${-w / 2 + 6}" y="-36" width="${w}" height="74" rx="37" fill="#000" opacity=".18"/>
     <rect x="${-w / 2}" y="-42" width="${w}" height="74" rx="37" fill="${fill}"/><text y="8" text-anchor="middle" font-family="${BLACK}" font-size="36" fill="${ink}" letter-spacing="2">${esc(text)}</text></g>`;
+}
+
+// a 3D pack on a turntable (front face + side + top), angle a in radians
+function box3d(cx, cy, s, a) {
+  const BW = 340, BD = 210, BH = 420, lift = 70, fw = BW * Math.cos(a), sw = BD * Math.sin(a), fx = -fw / 2 - sw / 2, top = -BH / 2;
+  const side = `<polygon points="${sw > 0 ? `${fx + fw},${top} ${fx + fw + sw},${top - lift} ${fx + fw + sw},${-top - lift} ${fx + fw},${-top}` : `${fx},${top} ${fx + sw},${top - lift} ${fx + sw},${-top - lift} ${fx},${-top}`}" fill="#7E4214"/>`;
+  const lid = `<polygon points="${fx},${top} ${fx + fw},${top} ${fx + fw + sw},${top - lift} ${fx + sw},${top - lift}" fill="#E9A75C"/>`;
+  return `<g transform="translate(${cx} ${cy}) scale(${s})"><ellipse cx="0" cy="${-top + 40}" rx="${260}" ry="40" fill="#000" opacity=".22"/>${side}${lid}
+    <rect x="${fx}" y="${top}" width="${fw}" height="${BH}" fill="url(#boxWarm)"/>
+    <g transform="translate(${fx + fw / 2} 0) scale(${Math.max(0.02, Math.cos(a))} 1)"><rect x="-170" y="${top}" width="340" height="120" fill="#7A3E10"/>
+      <text y="${top + 80}" text-anchor="middle" font-family="${BLACK}" font-size="54" fill="#fff" letter-spacing="4">RAGI</text>
+      <text y="${top + 110}" text-anchor="middle" font-family="${SANS}" font-size="22" font-weight="700" fill="#FFE9C7">COOKIES · 200 g</text>
+      ${[[-70, 10], [60, -10], [-10, 100], [90, 110]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="52" fill="#6B3A12"/><circle cx="${x - 12}" cy="${y - 12}" r="9" fill="#000" opacity=".22"/>`).join("")}</g>
+    <rect x="${fx}" y="${top}" width="${fw}" height="${BH}" fill="url(#glass)"/></g>`;
+}
+
+function icon(name, x, y, sz, col = C.ink) {
+  const k = sz / 100, st = `stroke="${col}" stroke-width="${9 / k}" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+  const g = {
+    cart: `<path d="M-42 -30 h14 l14 52 h48 l12 -36 h-68" ${st}/><circle cx="-6" cy="38" r="8" fill="${col}"/><circle cx="30" cy="38" r="8" fill="${col}"/>`,
+    pen: `<path d="M-30 30 l8 -26 l40 -40 l18 18 l-40 40 z" ${st}/>`,
+    target: `<circle r="40" ${st}/><circle r="22" ${st}/><circle r="6" fill="${col}"/>`,
+    bolt: `<path d="M8 -46 l-34 52 h26 l-8 40 l34 -52 h-26 z" ${st}/>`,
+    chart: `<path d="M-40 40 h80 M-28 40 v-26 M-4 40 v-46 M20 40 v-66" ${st}/>`,
+    rupee: `<circle r="44" ${st}/><text y="22" text-anchor="middle" font-family="${BLACK}" font-size="60" fill="${col}">₹</text>`,
+    form: `<rect x="-34" y="-44" width="68" height="88" rx="10" ${st}/><path d="M-18 -20 h36 M-18 0 h36 M-18 20 h22" ${st}/>`,
+    search: `<circle cx="-8" cy="-8" r="28" ${st}/><path d="M14 14 l26 26" ${st}/>`,
+    report: `<rect x="-34" y="-44" width="68" height="88" rx="10" ${st}/><path d="M-16 24 v-10 M0 24 v-24 M16 24 v-36" ${st}/>`,
+    check: `<circle r="44" ${st}/><path d="M-20 2 l14 14 l26 -30" ${st}/>`,
+    box: `<rect x="-40" y="-36" width="80" height="72" rx="8" ${st}/><path d="M-40 -12 h80 M0 -36 v24" ${st}/>`,
+    star: `<path d="M0 -44 l13 28 l30 3 l-23 20 l7 30 l-27 -16 l-27 16 l7 -30 l-23 -20 l30 -3 z" ${st}/>`,
+    calendar: `<rect x="-40" y="-34" width="80" height="74" rx="10" ${st}/><path d="M-40 -12 h80 M-20 -44 v18 M20 -44 v18" ${st}/>`,
+  };
+  return `<g transform="translate(${x} ${y}) scale(${k})">${g[name] || g.star}</g>`;
+}
+
+const CONF = Array.from({ length: 56 }, (_, i) => ({ x: (i * 211) % W, vx: ((i * 37) % 21 - 10) * 9, vy: 300 + (i * 53) % 400, r: (i * 47) % 360, c: i % 4 }));
+function confetti(t, t0) {
+  const d = t - t0;
+  if (d < 0 || d > 2.6) return "";
+  const cols = [C.bad, "#FFD23F", "#2F6BFF", C.good];
+  return CONF.map((q) => { const x = q.x + q.vx * d, y = -60 + q.vy * d + 260 * d * d; return `<rect x="-9" y="-5" width="18" height="10" fill="${cols[q.c]}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(q.r + d * 400) % 360})" opacity="${clamp(2.6 - d)}"/>`; }).join("");
+}
+
+function rays(cx, cy, t, col, o) {
+  let s = "";
+  for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2 + t * 0.12, b2 = a + Math.PI / 18; s += `<polygon points="${cx},${cy} ${cx + 1800 * Math.cos(a)},${cy + 1800 * Math.sin(a)} ${cx + 1800 * Math.cos(b2)},${cy + 1800 * Math.sin(b2)}"/>`; }
+  return `<g fill="${col}" opacity="${o}">${s}</g>`;
 }
 
 // the example listing as a card; st = { detailed, photos }
@@ -187,19 +240,26 @@ function listingCard(x, y, st) {
 // ------------------------------------------------------------ scenes (each draws itself for its own time window)
 const SCENES = {
   hook(t, b) {
-    const top = 560, r = kinetic(t, b.words, b.marks, 540, top, 920, [190, 170, 150, 134, 120], 4, 0.25, C.ink, true);
-    return (b.sticker ? sticker(540, 380, b.sticker, seg(t, 0, 0.3) || 1) : "") + r.svg;
+    if (b.hero === false) {
+      const r = kinetic(t, b.words, b.marks, 540, 560, 920, [190, 170, 150, 134, 120], 4, 0.25, C.ink, true);
+      return (b.sticker ? sticker(540, 380, b.sticker, 1) : "") + r.svg;
+    }
+    const r = kinetic(t, b.words, b.marks, 540, 300, 950, [150, 134, 120, 106], 3, 0.25, C.ink, true);
+    const heroY = 1240 + 14 * Math.sin(t * 2.2), a = 0.55 * Math.sin(t * 1.3) + 0.25;
+    const floaters = [["star", 230, 1060], ["rupee", 860, 1130], ["cart", 210, 1420], ["chart", 880, 1460]].map(([n, x, y], i) =>
+      `<g opacity="${out(seg(t, 0.1 + i * 0.12, 0.4 + i * 0.12))}">${C.hard ? `<circle cx="${x + 6}" cy="${y + 6 + 10 * Math.sin(t * 2 + i)}" r="62" fill="#111"/>` : ""}<circle cx="${x}" cy="${y + 10 * Math.sin(t * 2 + i)}" r="62" fill="${C.card}" stroke="${C.cardLine}" stroke-width="${C.hard ? 5 : 3}"/>${icon(n, x, y + 10 * Math.sin(t * 2 + i), 62, C.ink)}</g>`).join("");
+    return (b.sticker ? sticker(540, 200, b.sticker, 1) : "") + r.svg + `<circle cx="540" cy="1250" r="380" fill="url(#heroGlow)"/>` + floaters + box3d(540, heroY, 0.95, a);
   },
   item(t, b) {
     const k = seg(t, b.start - 0.1, b.start + 0.35);
-    let s = `<text x="540" y="360" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-weight="700" font-size="230" fill="none" stroke="${C.accent}" stroke-width="5"
+    let s = b.n == null ? "" : `<text x="540" y="360" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-weight="700" font-size="230" fill="none" stroke="${C.accent}" stroke-width="5"
       opacity="${clamp(k * 2)}" transform="translate(0 ${40 * (1 - out(k))})">${String(b.n).padStart(2, "0")}</text>`;
     const hw = (b.headline || "").split(/\s+/).map((w, i) => ({ w, s: b.start + 0.05 + i * 0.07 }));
     s += kinetic(t, hw, b.marks, 540, 380, 940, [88, 78, 68], 2, 0.1).svg;
     return s + VIS[b.visual || "title"](t, b, 600);
   },
-  myth(t, b) { return claim(t, b, "MYTH", C.bad, true); },
-  fact(t, b) { return claim(t, b, "FACT", C.good, false); },
+  myth(t, b) { return claim(t, b, b.label || "MYTH", C.bad, true); },
+  fact(t, b) { return claim(t, b, b.label || "FACT", C.good, false); },
   flow(t, b) {
     const k = seg(t, b.start - 0.1, b.start + 0.4), nodes = [["Ad click", 470], ["Your listing", 830], ["Order", 1190]];
     let s = "", dots = "";
@@ -236,7 +296,7 @@ const SCENES = {
       ${wipe > 0 && wipe < 1 ? `<rect x="${edge - 4}" y="${y - 40}" width="8" height="640" rx="4" fill="${C.accent}"/><circle cx="${edge}" cy="${y + 280}" r="34" fill="${C.accent}"/><text x="${edge}" y="${y + 292}" text-anchor="middle" font-family="${BLACK}" font-size="30" fill="#fff">‹›</text>` : ""}
       ${sticker(310, 520, "BEFORE", 1 - wipe > 0.5 ? 1 : 0.0001, C.bad)}${sticker(770, 520, "AFTER", seg(t, b.start + 1.2, b.start + 1.5), C.good)}
       <text x="540" y="1270" text-anchor="middle" font-family="${SANS}" font-size="26" font-weight="700" fill="${C.sub}">Example listing</text></g>`;
-    return s;
+    return s + confetti(t, b.start + 1.4);
   },
   cta(t, b) {
     const night = S.theme === "night", k = seg(t, b.start - 0.1, b.start + 0.35);
@@ -248,7 +308,7 @@ const SCENES = {
         <text y="88" text-anchor="middle" font-family="${SANS}" font-size="30" font-weight="700" fill="${night ? "#0B1626" : "#C9D4E6"}">martidigitalmedia.com/audit</text></g>`;
     if (b.follow) s += `<g transform="translate(540 1130) scale(${back(seg(t, b.start + 0.9, b.start + 1.25))})" opacity="${seg(t, b.start + 0.9, b.start + 1.05)}">
         <rect x="-330" y="-56" width="660" height="112" rx="56" fill="${C.mark}"/><text y="16" text-anchor="middle" font-family="${BLACK}" font-size="46" fill="${C.markInk}">${esc(b.follow)}</text></g>`;
-    return s + `<text x="540" y="1290" text-anchor="middle" font-family="${SANS}" font-size="30" font-weight="700" fill="${C.sub}" opacity="${seg(t, b.start + 0.5, b.start + 0.9)}">Amazon · Flipkart · Blinkit · Zepto · Instamart</text></g>`;
+    return s + `<text x="540" y="1290" text-anchor="middle" font-family="${SANS}" font-size="30" font-weight="700" fill="${C.sub}" opacity="${seg(t, b.start + 0.5, b.start + 0.9)}">Amazon · Flipkart · Blinkit · Zepto · Instamart</text></g>` + confetti(t, b.start + 0.2);
   },
 };
 
@@ -310,11 +370,99 @@ const VIS = {
   },
 };
 
+Object.assign(VIS, {
+  checklist(t, b, y0) {  // items tick off one by one, in time with the voice
+    const items = b.items || [], n = items.length || 1, step = Math.max(0.35, (b.dur - 0.6) / n), rh = Math.min(150, 760 / n);
+    let s = "";
+    items.forEach((it, i) => {
+      const y = y0 + i * rh, ak = out(seg(t, b.start + 0.1 + i * 0.08, b.start + 0.4 + i * 0.08)), ck = out(seg(t, b.start + 0.35 + i * step, b.start + 0.6 + i * step));
+      s += `<g opacity="${ak}" transform="translate(${80 * (1 - ak)} 0)">${card(110, y, 860, rh - 26)}
+        <rect x="150" y="${y + (rh - 26) / 2 - 34}" width="68" height="68" rx="14" fill="${ck > 0.5 ? C.good : "none"}" stroke="${ck > 0.5 ? C.good : C.ink}" stroke-width="6"/>
+        <path d="M164 ${y + (rh - 26) / 2} l16 16 l26 -30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${70 * ck} 70"/>
+        <text x="250" y="${y + (rh - 26) / 2 + 17}" font-family="${BLACK}" font-size="${tw(it, 50) > 680 ? 40 : 50}" fill="${C.ink}">${esc(it)}</text></g>`;
+    });
+    return s;
+  },
+  steps(t, b, y0) {  // a numbered path that lights up step by step
+    const items = b.items || [], icons = b.icons || ["form", "search", "report", "check"], n = items.length || 1, step = Math.max(0.4, (b.dur - 0.5) / n), gap = Math.min(210, 820 / n);
+    let s = `<path d="M220 ${y0 + 70} V${y0 + 70 + gap * (n - 1)}" stroke="${C.ink}" stroke-opacity=".15" stroke-width="10" stroke-linecap="round"/>
+      <path d="M220 ${y0 + 70} V${y0 + 70 + gap * (n - 1) * clamp((t - b.start - 0.2) / (step * (n - 1) + 0.01))}" stroke="${C.good}" stroke-width="10" stroke-linecap="round"/>`;
+    items.forEach((it, i) => {
+      const y = y0 + 70 + i * gap, k = out(seg(t, b.start + 0.2 + i * step, b.start + 0.5 + i * step)), on = k > 0.5;
+      s += `<g transform="translate(220 ${y}) scale(${lerp(0.8, 1, back(k))})">${C.hard ? `<circle cx="6" cy="6" r="78" fill="#111"/>` : ""}<circle r="78" fill="${on ? C.mark : C.card}" stroke="${C.cardLine}" stroke-width="${C.hard ? 6 : 3}"/>${icon(icons[i % icons.length], 0, 0, 70, on ? C.markInk : C.sub)}</g>
+        <text x="340" y="${y - 6}" font-family="${SANS}" font-size="30" font-weight="800" fill="${C.sub}" opacity="${0.4 + 0.6 * k}">STEP ${i + 1}</text>
+        <text x="340" y="${y + 48}" font-family="${BLACK}" font-size="${tw(it, 50) > 600 ? 40 : 50}" fill="${C.ink}" opacity="${0.35 + 0.65 * k}">${esc(it)}</text>`;
+    });
+    return s;
+  },
+  search(t, b, y0) {  // a marketplace search bar with suggestions dropping in
+    const q = b.query || "ragi cookies", typed = q.slice(0, Math.round(q.length * seg(t, b.start + 0.2, b.start + 1.0))), items = b.items || [];
+    let s = card(110, y0, 860, 130) + icon("search", 190, y0 + 65, 52, C.sub) +
+      `<text x="250" y="${y0 + 82}" font-family="${BLACK}" font-size="50" fill="${C.ink}">${esc(typed)}</text>${Math.floor(t * 3) % 2 ? `<rect x="${254 + tw(typed, 50)}" y="${y0 + 36}" width="5" height="58" fill="${C.ink}"/>` : ""}`;
+    items.forEach((it, i) => {
+      const k = out(seg(t, b.start + 1.0 + i * 0.3, b.start + 1.25 + i * 0.3)), y = y0 + 170 + i * 128;
+      if (k <= 0) return;
+      const hit = it.startsWith(q) ? it.slice(q.length) : it;
+      s += `<g opacity="${k}" transform="translate(0 ${-30 * (1 - k)})">${card(110, y, 860, 104)}${icon("search", 180, y + 52, 40, C.sub)}
+        <text x="230" y="${y + 66}" font-family="${SANS}" font-size="42" fill="${C.sub}">${esc(it.startsWith(q) ? q : "")}<tspan font-family="${BLACK}" fill="${C.ink}">${esc(hit)}</tspan></text></g>`;
+    });
+    return s + (b.note ? note(560, y0 + 230 + items.length * 128, b.note, seg(t, b.end - 1.2, b.end - 0.9), -3) : "");
+  },
+  stock(t, b, y0) {  // stock runs down box by box, then the listing goes out of stock
+    const N = 12, gone = Math.floor(N * seg(t, b.start + 0.3, b.end - 0.9)), days = Math.round(lerp(b.from || 14, 0, seg(t, b.start + 0.3, b.end - 0.9)));
+    let s = card(110, y0, 860, 760);
+    for (let i = 0; i < N; i++) {
+      const cx = 250 + (i % 4) * 194, cy = y0 + 140 + Math.floor(i / 4) * 170, left = i >= gone;
+      s += `<g opacity="${left ? 1 : 0.12}" transform="translate(${cx} ${cy}) scale(${left ? 1 : 0.85})">${icon("box", 0, 0, 120, left ? "#B8701F" : C.sub)}</g>`;
+    }
+    s += `<text x="540" y="${y0 + 640}" text-anchor="middle" font-family="${BLACK}" font-size="96" fill="${days <= 3 ? C.bad : C.ink}">${days} days left</text>
+      <text x="540" y="${y0 + 700}" text-anchor="middle" font-family="${SANS}" font-size="28" font-weight="700" fill="${C.sub}">Example stock</text>`;
+    return s + stamp(540, y0 + 380, b.stampText || "OUT OF STOCK", seg(t, b.end - 0.85, b.end - 0.6), C.bad, -8);
+  },
+  formula(t, b, y0) {  // an equation that assembles itself
+    const parts = b.items || ["AOV", "=", "Revenue", "÷", "Orders"];
+    const ws = parts.map((p) => tw(p, 84) + 60), total = ws.reduce((a, c) => a + c, 0) + 16 * (parts.length - 1), sc = Math.min(1, 900 / total);
+    let x = 540 - (total * sc) / 2, s = "";
+    parts.forEach((p, i) => {
+      const k = seg(t, b.start + 0.2 + i * 0.22, b.start + 0.45 + i * 0.22), w = ws[i] * sc, op = /^[=÷×+\-]$/.test(p);
+      if (k > 0) s += `<g opacity="${clamp(k * 3)}" transform="translate(${x + w / 2} ${y0 + 260}) scale(${back(k) * sc})">${op ? "" : card(-ws[i] / 2, -80, ws[i], 160)}
+        <text y="30" text-anchor="middle" font-family="${BLACK}" font-size="84" fill="${C.ink}">${esc(p)}</text></g>`;
+      x += w + 16 * sc;
+    });
+    const sub = b.sub || [];
+    sub.forEach((it, i) => { const k = out(seg(t, b.start + 1.4 + i * 0.3, b.start + 1.7 + i * 0.3)); s += `<g opacity="${k}" transform="translate(0 ${40 * (1 - k)})">${sticker(540, y0 + 520 + i * 130, it, k > 0 ? 1 : 0.001, C.mark, C.markInk)}</g>`; });
+    return s;
+  },
+  packs(t, b, y0) {  // one pack, then a pack of 2, then a combo
+    const labels = b.items || ["Single", "Pack of 2", "Combo"];
+    let s = "";
+    labels.forEach((lb, i) => {
+      const k = out(seg(t, b.start + 0.2 + i * 0.5, b.start + 0.55 + i * 0.5)), cx = 220 + i * 320, n = i + 1;
+      if (k <= 0) return;
+      s += `<g opacity="${k}" transform="translate(0 ${60 * (1 - k)})">${card(cx - 140, y0 + 60, 280, 560)}`;
+      for (let j = 0; j < n; j++) s += productBox(cx - (n - 1) * 34 + j * 68, y0 + 300 + j * 14, 0.32, true);
+      s += `<text x="${cx}" y="${y0 + 540}" text-anchor="middle" font-family="${BLACK}" font-size="40" fill="${C.ink}">${esc(lb)}</text></g>`;
+    });
+    return s + (b.note ? note(540, y0 + 760, b.note, seg(t, b.end - 1.0, b.end - 0.7), -3) : "");
+  },
+  services(t, b, y0) {  // what we do, as a grid of tiles
+    const items = b.items || [], icons = b.icons || ["cart", "pen", "target", "bolt", "chart", "rupee"];
+    let s = "";
+    items.forEach((it, i) => {
+      const k = seg(t, b.start + 0.15 + i * 0.22, b.start + 0.45 + i * 0.22), col = i % 2, row = Math.floor(i / 2), x = 120 + col * 430, y = y0 + row * 270;
+      if (k <= 0) return;
+      s += `<g opacity="${clamp(k * 3)}" transform="translate(${x + 200} ${y + 115}) scale(${back(k)}) translate(${-x - 200} ${-y - 115})">${card(x, y, 400, 230)}
+        ${icon(icons[i % icons.length], x + 200, y + 80, 70, C.ink)}<text x="${x + 200}" y="${y + 185}" text-anchor="middle" font-family="${BLACK}" font-size="${tw(it, 40) > 360 ? 32 : 40}" fill="${C.ink}">${esc(it)}</text></g>`;
+    });
+    return s;
+  },
+});
+
 // ------------------------------------------------------------ frame
 const GRID = Array.from({ length: 40 }, (_, i) => i);
-function background(t) {
+function background(t, cur) {
   const bx = 300 + 200 * Math.sin(t * 0.35), by = 600 + 160 * Math.cos(t * 0.3), off = (t * 14) % 72;
-  return `<rect width="${W}" height="${H}" fill="url(#base)"/><circle cx="${bx}" cy="${by}" r="760" fill="url(#blob)"/>
+  return `<rect width="${W}" height="${H}" fill="${C.bgs ? C.bgs[cur % C.bgs.length] : "url(#base)"}"/>${rays(540, 1250, t, C.hard ? "#FFFFFF" : C.ink, C.hard ? 0.16 : 0.025)}<circle cx="${bx}" cy="${by}" r="760" fill="url(#blob)"/>
     <g stroke="${C.grid}" stroke-opacity="${C.gridO}" stroke-width="2">${GRID.map((i) => `<path d="M${i * 72 - off} 0V${H}"/>`).join("")}${GRID.map((i) => `<path d="M0 ${i * 72 - off}H${W}"/>`).join("")}</g>`;
 }
 
@@ -336,7 +484,8 @@ function frame(t, B, total) {
     <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <linearGradient id="prodA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4E2"/><stop offset="1" stop-color="#F3D9B1"/></linearGradient>
     <linearGradient id="boxWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D99040"/><stop offset="1" stop-color="#B8701F"/></linearGradient>
-  </defs>${background(t)}
+    <radialGradient id="heroGlow"><stop offset="0" stop-color="#FFFFFF" stop-opacity="${C.hard ? 0.55 : 0.35}"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  </defs>${background(t, cur)}
   <g transform="translate(540 ${H / 2}) scale(${1 + punch + drift}) translate(-540 ${-H / 2})">${scene}</g>${cap}
   <rect x="90" y="96" width="900" height="8" rx="4" fill="${C.ink}" opacity=".12"/><rect x="90" y="96" width="${900 * Math.min(1, t / total)}" height="8" rx="4" fill="${C.accent}"/>
   <text x="540" y="1850" text-anchor="middle" font-family="${SANS}" font-size="26" font-weight="800" fill="${C.ink}" opacity=".45">@marti_digitalmedia</text>${wipe}</svg>`;
@@ -357,6 +506,13 @@ function sfxEvents(B) {
   B.forEach((b, i) => {
     if (i > 0) ev.push(["whoosh", b.start - 0.3]);
     if (b.type === "myth" || b.type === "fact") ev.push(["thump", b.start]);
+    if (b.type === "item") {
+      const n = (b.items || []).length, step = Math.max(0.35, (b.dur - 0.6) / (n || 1)), st2 = Math.max(0.4, (b.dur - 0.5) / (n || 1));
+      const at = { checklist: (i) => b.start + 0.35 + i * step, steps: (i) => b.start + 0.2 + i * st2, search: (i) => b.start + 1.0 + i * 0.3,
+                   formula: (i) => b.start + 0.2 + i * 0.22, packs: (i) => b.start + 0.2 + i * 0.5, services: (i) => b.start + 0.15 + i * 0.22 }[b.visual];
+      if (at) for (let i = 0; i < (n || (b.visual === "formula" ? 5 : b.visual === "packs" ? 3 : 0)); i++) ev.push(["pop", at(i)]);
+      if (b.visual === "stock") ev.push(["thump", b.end - 0.85]);
+    }
     if (b.type === "item") { ev.push(["thump", b.start + 0.02]); if (b.visual === "qa") (b.questions || [0, 0, 0]).forEach((_, k) => ev.push(["pop", b.start + 0.3 + k * 0.45])); }
     if (b.type === "item" && b.visual === "qa") ev.push(["thump", b.start + 0.4 + (b.questions || [0, 0, 0]).length * 0.45]);
     if (b.type === "split") ev.push(["whoosh", b.start + 0.5]);

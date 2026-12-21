@@ -1,0 +1,48 @@
+{
+ "theme": "pop",
+ "scenes": [
+  {
+   "type": "hook",
+   "sticker": "SELLER CHECK · PART 4",
+   "say": "Getting more from each order is often cheaper than finding new buyers.",
+   "show": "Grow each ORDER, not just orders."
+  },
+  {
+   "type": "item",
+   "visual": "formula",
+   "headline": "Average order VALUE",
+   "items": [
+    "AOV",
+    "=",
+    "Revenue",
+    "÷",
+    "Orders"
+   ],
+   "say": "Average order value is your revenue, divided by your orders."
+  },
+  {
+   "type": "item",
+   "visual": "packs",
+   "headline": "3 ways to RAISE it",
+   "items": [
+    "Pack of 2",
+    "Pack of 3",
+    "Combo"
+   ],
+   "note": "or a bigger size",
+   "say": "Raise it with packs of two or three, combos, and bigger sizes that are clearly better value."
+  },
+  {
+   "type": "fact",
+   "label": "FIRST",
+   "statement": "Check what you KEEP per order.",
+   "say": "But first, check what you keep per order, after fees, ads and returns."
+  },
+  {
+   "type": "cta",
+   "follow": "Follow for Part 5 →",
+   "say": "Want us to check yours? Comment audit. And follow for part five."
+  }
+ ],
+ "voice": "af_heart"
+}

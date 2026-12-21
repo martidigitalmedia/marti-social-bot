@@ -1,0 +1,43 @@
+{
+ "theme": "night",
+ "scenes": [
+  {
+   "type": "hook",
+   "sticker": "MARTI DIGITAL MEDIA",
+   "say": "Here's what we do for D2C brands.",
+   "show": "What we DO for D2C brands."
+  },
+  {
+   "type": "item",
+   "visual": "services",
+   "headline": "Marketplace GROWTH",
+   "items": [
+    "Accounts",
+    "Listings",
+    "Ads",
+    "Quick commerce",
+    "Weekly report"
+   ],
+   "icons": [
+    "cart",
+    "pen",
+    "target",
+    "bolt",
+    "chart"
+   ],
+   "say": "We launch and manage your marketplace accounts, fix your listings, run your ads, launch you on quick commerce, and send a weekly report."
+  },
+  {
+   "type": "fact",
+   "label": "PLANS",
+   "statement": "Launch ₹14,999. Growth ₹29,999 a month. Plus GST. No LOCK-IN.",
+   "say": "Launch starts at fourteen thousand, nine hundred and ninety-nine rupees per marketplace. Growth is twenty-nine thousand, nine hundred and ninety-nine a month, plus GST. No lock-in."
+  },
+  {
+   "type": "cta",
+   "follow": "Happy new year →",
+   "say": "Sell at the speed of wind. Happy new year! Comment audit for a free check."
+  }
+ ],
+ "voice": "af_heart"
+}

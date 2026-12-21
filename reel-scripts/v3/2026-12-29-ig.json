@@ -1,0 +1,37 @@
+{
+ "theme": "night",
+ "scenes": [
+  {
+   "type": "hook",
+   "sticker": "MYTH OR FACT?",
+   "say": "Do online buyers only compare prices?",
+   "show": "Buyers only compare PRICES?"
+  },
+  {
+   "type": "myth",
+   "statement": "Buyers only compare prices.",
+   "say": "Myth. Buyers only compare prices."
+  },
+  {
+   "type": "fact",
+   "statement": "They compare IMAGES, ratings and DELIVERY too.",
+   "say": "Fact. They also compare images, ratings, reviews, and how fast it arrives."
+  },
+  {
+   "type": "myth",
+   "statement": "Packaging doesn't matter online.",
+   "say": "Myth. Packaging doesn't matter online."
+  },
+  {
+   "type": "fact",
+   "statement": "Your pack is a TINY tile on a phone.",
+   "say": "Fact. Your pack shows up as a small tile on a phone. If it isn't clear, buyers scroll past."
+  },
+  {
+   "type": "cta",
+   "follow": "Follow for more →",
+   "say": "Comment audit for a free check, and follow for more."
+  }
+ ],
+ "voice": "af_heart"
+}

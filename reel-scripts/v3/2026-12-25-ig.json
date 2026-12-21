@@ -1,0 +1,41 @@
+{
+ "theme": "paper",
+ "scenes": [
+  {
+   "type": "hook",
+   "sticker": "FREE AUDIT",
+   "say": "What is our free marketplace audit? Here's how it works.",
+   "show": "How our FREE audit works."
+  },
+  {
+   "type": "item",
+   "visual": "steps",
+   "headline": "4 simple STEPS",
+   "items": [
+    "Share your store links",
+    "We check your listings",
+    "Report in 48 hours",
+    "Top 3 fixes, in plain words"
+   ],
+   "icons": [
+    "form",
+    "search",
+    "report",
+    "check"
+   ],
+   "say": "You share your store links. We check your listings, images, pricing and ads. Within forty-eight hours, you get a report, with the top three fixes in plain words."
+  },
+  {
+   "type": "fact",
+   "label": "FREE",
+   "statement": "Do the fixes YOURSELF, or ask us.",
+   "say": "It's free. Use the fixes yourself, or ask us to do them."
+  },
+  {
+   "type": "cta",
+   "follow": "Follow for more →",
+   "say": "Comment audit, and we'll send you the link."
+  }
+ ],
+ "voice": "af_heart"
+}

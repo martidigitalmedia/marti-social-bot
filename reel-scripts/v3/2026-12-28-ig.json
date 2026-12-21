@@ -1,0 +1,34 @@
+{
+ "theme": "paper",
+ "scenes": [
+  {
+   "type": "hook",
+   "sticker": "SELLER CHECK · PART 5",
+   "say": "Every question a buyer asks is a gap in your listing.",
+   "show": "Every buyer QUESTION is a gap."
+  },
+  {
+   "type": "item",
+   "visual": "qa",
+   "headline": "Collect the QUESTIONS",
+   "say": "Collect them from the Q and A section, your messages, and your reviews."
+  },
+  {
+   "type": "item",
+   "visual": "checklist",
+   "headline": "Then ANSWER them",
+   "items": [
+    "Top 3 in your bullets",
+    "One image for the top question",
+    "Look again every month"
+   ],
+   "say": "Answer the top three in your bullet points, add one image for the top question, and look for new ones every month."
+  },
+  {
+   "type": "cta",
+   "follow": "Follow for Part 6 →",
+   "say": "Want us to check yours? Comment audit. And follow for part six."
+  }
+ ],
+ "voice": "af_heart"
+}

@@ -1215,7 +1215,10 @@ def main():
         return cmd_preview(posts)
     if a.mode == "post":
         now = dt.datetime.fromisoformat(a.now).replace(tzinfo=IST) if a.now else now_ist()
-        sys.exit(0 if cmd_post(posts, now) else 1)
+        # a post that couldn't go out is retried on the next run and opens a bot-alert issue when it needs a person,
+        # so the run itself stays green; a crash in the code still fails the run
+        if not cmd_post(posts, now):
+            print("Some jobs did not go out this run; they are retried automatically (see bot-alert issues if any).")
     if a.mode == "report":
         cmd_report(posts)
 

@@ -1,0 +1,36 @@
+{
+ "theme": "pop",
+ "scenes": [
+  {
+   "type": "hook",
+   "sticker": "YEAR-END CHECK",
+   "say": "Five listing checks before the new year.",
+   "show": "5 checks before NEW YEAR."
+  },
+  {
+   "type": "item",
+   "visual": "checklist",
+   "headline": "Do these THIS WEEK",
+   "items": [
+    "Images match the product",
+    "Prices still leave a margin",
+    "January stock ordered",
+    "Recent reviews handled",
+    "Old offers ended"
+   ],
+   "say": "Check that images match today's product, prices still leave a margin, January stock is ordered, recent reviews are handled, and old offers have ended."
+  },
+  {
+   "type": "fact",
+   "label": "SAVE IT",
+   "statement": "Give it 30 MINUTES before the 1st.",
+   "say": "Save this, and give it thirty minutes before the first."
+  },
+  {
+   "type": "cta",
+   "follow": "Follow for 2027 tips →",
+   "say": "Want us to check yours? Comment audit. It's free."
+  }
+ ],
+ "voice": "af_heart"
+}

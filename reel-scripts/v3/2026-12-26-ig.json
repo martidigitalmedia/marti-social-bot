@@ -1,0 +1,54 @@
+{
+ "theme": "night",
+ "scenes": [
+  {
+   "type": "hook",
+   "sticker": "SELLER CHECK · PART 3",
+   "say": "Your listing only shows up for the words buyers type.",
+   "show": "Use the words buyers TYPE."
+  },
+  {
+   "type": "item",
+   "n": 1,
+   "visual": "search",
+   "headline": "Check the SEARCH bar",
+   "query": "ragi cookies",
+   "items": [
+    "ragi cookies for kids",
+    "ragi cookies sugar free",
+    "ragi cookies without maida"
+   ],
+   "note": "example suggestions",
+   "say": "One. Type your product into the marketplace search bar, and note the suggestions."
+  },
+  {
+   "type": "item",
+   "n": 2,
+   "visual": "checklist",
+   "headline": "Read the REVIEWS",
+   "items": [
+    "Yours and similar products",
+    "Note the words buyers use"
+   ],
+   "say": "Two. Read reviews, yours and similar products, and write down the words buyers use."
+  },
+  {
+   "type": "item",
+   "n": 3,
+   "visual": "checklist",
+   "headline": "Use them NATURALLY",
+   "items": [
+    "In your title",
+    "In your bullet points",
+    "Never other brands' names"
+   ],
+   "say": "Three. Use the most relevant words naturally, in your title and bullets. Never other brands' names."
+  },
+  {
+   "type": "cta",
+   "follow": "Follow for Part 4 →",
+   "say": "Want us to check yours? Comment audit. And follow for part four."
+  }
+ ],
+ "voice": "af_heart"
+}

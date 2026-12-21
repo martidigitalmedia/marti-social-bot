@@ -1,0 +1,47 @@
+{
+ "theme": "pop",
+ "scenes": [
+  {
+   "type": "hook",
+   "sticker": "SELLER CHECK · PART 2",
+   "say": "Running out of stock costs you twice.",
+   "show": "Out of stock costs you TWICE."
+  },
+  {
+   "type": "item",
+   "n": 1,
+   "visual": "stock",
+   "headline": "Sales STOP. Ads don't.",
+   "say": "One. Your sales stop, and your ads keep sending buyers to an empty listing."
+  },
+  {
+   "type": "item",
+   "n": 2,
+   "visual": "checklist",
+   "headline": "Know your NUMBERS",
+   "items": [
+    "Units you sell a week",
+    "Days a restock takes",
+    "Reorder with extra cover"
+   ],
+   "say": "Two. Know how many units you sell a week, how many days a restock takes, and reorder with a little extra."
+  },
+  {
+   "type": "item",
+   "n": 3,
+   "visual": "checklist",
+   "headline": "Before a SALE",
+   "items": [
+    "Plan for much more stock",
+    "Running low? Slow the ads"
+   ],
+   "say": "Three. Before a sale, plan for much more. And if stock runs low, slow down the ads on that product."
+  },
+  {
+   "type": "cta",
+   "follow": "Follow for Part 3 →",
+   "say": "Want us to check yours? Comment audit. And follow for part three."
+  }
+ ],
+ "voice": "af_heart"
+}
