@@ -17,7 +17,9 @@ So once posts run daily there are two feed posts a day: a new carousel early mor
 people check their phone first thing) and a reel in the evening (6:45 PM, after work).
 LinkedIn posts go out at 9 AM on weekdays, when professionals read LinkedIn.
 With FB_PAGE_TOKEN set, every Instagram carousel/image and reel also goes to the Facebook Page
-at the same slot (stories are Instagram-only).
+at the same slot, with the "new post" (7 AM) and free-audit (6:45 PM) stories as Page stories.
+With LINKEDIN_TOKEN set, each reel also goes to LinkedIn as a video at 6:45 PM (from 21 Dec 2026).
+Page stories and LinkedIn videos are extras: a failure is retried quietly (3 tries) and never turns a run red.
 
 Environment (GitHub secrets): IG_TOKEN, LINKEDIN_TOKEN, FB_PAGE_TOKEN (optional), GITHUB_TOKEN (automatic in Actions).
 Modes: check, dry, preview, post, report, whoami, leads (AUDIT comments; AUDIT_REPLIES=live to auto-answer).
@@ -208,6 +210,10 @@ def cmd_check(posts):
 FB_VER = os.environ.get("FB_API_VERSION", IG_VER)
 FB = f"https://graph.facebook.com/{FB_VER}"
 FB_ON = bool(os.environ.get("FB_PAGE_TOKEN"))
+LI_ON = bool(os.environ.get("LINKEDIN_TOKEN"))
+GROWTH_FROM = dt.date(2026, 12, 21)  # Facebook stories and the LinkedIn evening video start here (no back-filling)
+OPTIONAL = ("fb_story_", "li_video")  # extras: a failure is retried quietly, never alerts or turns the run red
+OPTIONAL_TRIES = 3
 FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "1584804184706365")  # Marti Digital Media
 _PAGE = {}
 
@@ -253,6 +259,10 @@ def fb_publish(p, token, key):
     if key == "fb_reel":
         vid = fb_post(token, "videos", {"file_url": media_url(m["reel"]), "description": reel_caption(p)})["id"]
         return vid, f"https://www.facebook.com/{vid}"
+    if key.startswith("fb_story_"):  # Page story: upload the photo unpublished, then share it as a story
+        photo = fb_post(token, "photos", {"url": media_url(m["stories"][key[9:]]), "published": "false"})["id"]
+        r = fb_post(token, "photo_stories", {"photo_id": photo})
+        return r.get("post_id") or photo, f"https://www.facebook.com/{fb_page(token)['id']}"
     raise ValueError(key)
 
 
@@ -391,7 +401,7 @@ def collect_metrics(posts, token):
         if p.get("platform") != "instagram":
             continue
         for key, item in published_items(p):
-            if key.startswith("fb_"):
+            if key.startswith("fb_") or key == "li_video":
                 continue
             at = dt.datetime.fromisoformat(item["at"])
             age_h = (now - at).total_seconds() / 3600
@@ -455,6 +465,45 @@ def li_publish(p, token):
         http("PUT", v["uploadUrl"], raw=(ROOT / p["image"]).read_bytes(),
              headers={"Authorization": f"Bearer {token}", "Content-Type": "image/jpeg"})
         body["content"] = {"media": {"id": v["image"], "altText": p.get("theme", "Marti Digital Media post")}}
+    _, h, _ = http("POST", "https://api.linkedin.com/rest/posts", headers=li_headers(token), json_body=body)
+    urn = h.get("x-restli-id", "")
+    return urn, f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
+
+
+def li_video_text(p):
+    first = p["caption"].split("\n\n")[0]
+    return li_text({"caption": first + "\n\nWant a free check of your marketplace listings? Take the 2-minute audit: "
+                    "https://martidigitalmedia.com/audit", "hashtags": p.get("hashtags")})
+
+
+def li_video_publish(p, token):
+    """The Instagram reel as LinkedIn's evening post: upload the mp4 in parts, wait for processing, then post."""
+    author = f"urn:li:person:{li_me(token)['sub']}"
+    data = (ROOT / p["media"]["reel"]).read_bytes()
+    base = "https://api.linkedin.com/rest/videos"
+    _, _, init = http("POST", f"{base}?action=initializeUpload", headers=li_headers(token), json_body={
+        "initializeUploadRequest": {"owner": author, "fileSizeBytes": len(data), "uploadCaptions": False, "uploadThumbnail": False}})
+    v = init["value"]
+    parts = []
+    for ins in v["uploadInstructions"]:
+        _, h, _ = http("PUT", ins["uploadUrl"], raw=data[ins["firstByte"]:ins["lastByte"] + 1],
+                       headers={"Content-Type": "application/octet-stream"})
+        parts.append(h.get("ETag") or h.get("etag") or "")
+    http("POST", f"{base}?action=finalizeUpload", headers=li_headers(token), json_body={
+        "finalizeUploadRequest": {"video": v["video"], "uploadToken": v.get("uploadToken", ""), "uploadedPartIds": parts}})
+    for _ in range(30):  # usually under a minute
+        _, _, st = http("GET", f"{base}/{urllib.parse.quote(v['video'], safe='')}", headers=li_headers(token))
+        if st.get("status") == "AVAILABLE":
+            break
+        if st.get("status") == "PROCESSING_FAILED":
+            raise RuntimeError(f"LinkedIn could not process the video: {st}")
+        time.sleep(10)
+    body = {
+        "author": author, "commentary": li_video_text(p), "visibility": "PUBLIC",
+        "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [], "thirdPartyDistributionChannels": []},
+        "content": {"media": {"id": v["video"], "title": p.get("theme", "Marti Digital Media")}},
+        "lifecycleState": "PUBLISHED", "isReshareDisabledByAuthor": False,
+    }
     _, h, _ = http("POST", "https://api.linkedin.com/rest/posts", headers=li_headers(token), json_body=body)
     urn = h.get("x-restli-id", "")
     return urn, f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
@@ -543,6 +592,13 @@ def jobs(p):
         out.append(("story_answer", d + one, "am"))
     if st.get("cta"):  # the free-audit lead story, the evening after the post
         out.append(("story_cta", d + one, "pm"))
+    # growth upgrade: the same stories on the Facebook Page, and the reel as LinkedIn's evening post
+    if FB_ON and st.get("newpost") and d >= GROWTH_FROM:
+        out.append(("fb_story_newpost", d, "am"))
+    if FB_ON and st.get("cta") and d + one >= GROWTH_FROM:
+        out.append(("fb_story_cta", d + one, "pm"))
+    if LI_ON and m.get("reel") and d + one >= GROWTH_FROM:
+        out.append(("li_video", d + one, "pm"))
     return out
 
 
@@ -578,12 +634,14 @@ def due_jobs(posts, now):
             if now < start:
                 continue
             late_h = (now - start).total_seconds() / 3600
-            if key.startswith("story_"):
+            if key.startswith(("story_", "fb_story_")):
                 if late_h > STORY_WINDOW_H:
                     set_state(p, key, {"expired": now.isoformat(timespec="minutes")})
                     continue
                 if key == "story_newpost" and not isinstance(p.get("posted"), dict):
                     continue  # wait for the carousel itself
+                if key == "fb_story_newpost" and not (isinstance(state(p, "fb_feed"), dict) and state(p, "fb_feed").get("id")):
+                    continue  # wait for the Facebook post itself
                 if key == "story_answer" and not (isinstance(state(p, "story_quiz"), dict) and state(p, "story_quiz").get("id")):
                     if state(p, "story_quiz"):
                         set_state(p, key, {"expired": now.isoformat(timespec="minutes")})
@@ -645,7 +703,7 @@ def cmd_post(posts, now):
                 print(f"  {p['id']}: skipped (stop label)")
         if checked[p["id"]] or p.get("skipped"):
             continue
-        where = "facebook" if key.startswith("fb_") else p["platform"]
+        where = "facebook" if key.startswith("fb_") else ("linkedin" if key == "li_video" else p["platform"])
         token = tokens[where]
         if not token:
             print(f"  {p['id']}: no {where} token yet, waiting")
@@ -653,7 +711,9 @@ def cmd_post(posts, now):
         try:
             for attempt in range(3):  # a media-fetch hiccup is retried here, not left for a later run
                 try:
-                    if where == "facebook":
+                    if key == "li_video":
+                        pid, link = li_video_publish(p, token)
+                    elif where == "facebook":
                         pid, link = fb_publish(p, token, key)
                     elif p["platform"] == "instagram":
                         pid, link = ig_publish(p, token, key)
@@ -675,6 +735,14 @@ def cmd_post(posts, now):
                     gh("POST", f"/issues/{issue['number']}/comments", {"body": f"Published ✅ {link}"})
                     gh("PATCH", f"/issues/{issue['number']}", {"state": "closed"})
         except Exception as e:  # keep going with the other jobs
+            if key.startswith(OPTIONAL):  # an extra: retry quietly on later runs, give up after a few tries
+                tries = p.setdefault("tries", {})
+                tries[key] = tries.get(key, 0) + 1
+                print(f"  {p['id']} {key}: skipped this run ({tries[key]}/{OPTIONAL_TRIES}): {str(e)[:300]}")
+                if tries[key] >= OPTIONAL_TRIES:
+                    set_state(p, key, {"gave_up": now.isoformat(timespec="minutes"), "why": str(e)[:300]})
+                save(posts)
+                continue
             failed += 1
             p["error"] = f"{key}: {str(e)[:500]}"
             print(f"  {p['id']} {key}: FAILED {e}")
@@ -828,7 +896,7 @@ def fb_audit_comments(token):
     out = []
     for p in load():
         for key, v in (p.get("done") or {}).items():
-            if not key.startswith("fb_") or not isinstance(v, dict) or not v.get("id") or not _recent(v.get("at", "").replace("+05:30", "")):
+            if key not in ("fb_feed", "fb_reel") or not isinstance(v, dict) or not v.get("id") or not _recent(v.get("at", "").replace("+05:30", "")):
                 continue
             _, _, r = http("GET", f"{FB}/{v['id']}/comments?" + urllib.parse.urlencode({
                 "fields": "id,message,from,created_time,comments{from}", "limit": 50, "access_token": pg["token"]}))

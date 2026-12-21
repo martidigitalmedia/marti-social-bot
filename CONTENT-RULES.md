@@ -25,16 +25,32 @@ The bot posts in public with no human check, so these rules are strict. When uns
 - WhatsApp: +91 90087 81453 · Email: hello@martidigitalmedia.com
 - Founder: Maruthi Prasad T. Clients talk to him directly.
 
-## Weekly mix (5 posts)
-| Day | Platform | What |
-|---|---|---|
-| Mon | Instagram | Practical tip or checklist (listings, images, titles, reviews, pricing) |
-| Tue | LinkedIn | Founder insight: a lesson, a common mistake, a way of thinking about growth |
-| Wed | Instagram | Explainer or myth vs fact (ads, ACoS/ROAS, quick-commerce, marketplace fees) |
-| Thu | LinkedIn | Practical how-to or a question to the audience |
-| Fri | Instagram | Offer or trust post: free audit, pricing, how we work, meet the founder. At most every other week; otherwise another tip |
+## Weekly mix (twice a day on every platform)
+Since 21 Dec 2026 the bot posts every day, morning and evening:
+- **Instagram, every day:** a carousel at 7 AM (with its stories) and the previous day's reel at 6:45 PM.
+- **Facebook Page, every day:** the same carousel and reel, plus the "new post" and "DM us AUDIT" stories.
+- **LinkedIn, weekdays:** a founder post at 9 AM, and every evening the Instagram reel as a video.
+
+So write **one Instagram post for every day** (each with slides, reel and stories via `tools/build.cjs`) and **one LinkedIn post for every weekday**.
+
+| Instagram topics to rotate through the week | LinkedIn topics to rotate |
+|---|---|
+| Practical tip or checklist (listings, images, titles, reviews, pricing) | Founder insight: a lesson, a common mistake, a way of thinking about growth |
+| Explainer or myth vs fact (ads, ACoS/ROAS, quick-commerce, marketplace fees) | Practical how-to or a question to the audience |
+| A seller mistake and its fix | What the coming sale season means for small sellers |
+| Offer or trust post (free audit, pricing, how we work, meet the founder): at most once a week | Behind the scenes of building Marti (true facts only) |
 
 Rotate topics so no theme repeats within 4 weeks (check the last 30 entries in posts.json).
+
+## Growth rules (how posts win new followers)
+Posting alone doesn't bring followers; posts must be worth saving and sharing with someone new. For every post:
+- **Hook first.** Slide 1 and the first caption line name one specific seller problem in under 10 words ("Why your listing gets clicks but no orders"). No greetings, no brand name first. The reel shows the same hook in its first 2 seconds.
+- **One clear takeaway** the reader can act on today. Specific beats general: "Put size and use in image 2" beats "improve images".
+- **Save or share line.** Just above the AUDIT line, add one short line such as "Save this for your next listing." or "Send this to a seller friend who needs it." This is not a second sales CTA; it is allowed.
+- **Ask a question** in the caption body that is easy to answer in a word ("Which marketplace do you sell on?"), so people comment.
+- **Seasonal topics.** Tie posts to what Indian sellers are preparing for: Republic Day sales (January), Valentine's Day, Holi, end-of-season sales, Prime Day, the big festive sales (Great Indian Festival, Big Billion Days), Diwali. Talk about preparing (stock, listings, ads budget) and say "check the platform's announced dates"; never state a sale date unless it has been announced.
+- **Hashtags:** 4 to 6 relevant ones, mixing broad and niche, e.g. #AmazonSeller #FlipkartSeller #EcommerceIndia #D2CIndia #QuickCommerce #SellOnline. No banned or unrelated trending tags.
+- **Learn from the numbers.** Before writing, read the `metrics` of posts from the last 14 days in posts.json. Rank by (saved + shares) ÷ reach, then by reach. Write more posts like the top 2 themes and fewer like the bottom 2, and say which in your final message. Never copy a post; vary the angle.
 
 ## Every post asks for the lead
 Every post must earn attention first (a real, useful tip) and then end with **one** short call to action. This is how posts turn into clients. Rules:
