@@ -93,7 +93,33 @@ def image_url(path):
 def media_url(path):
     """Public URL Instagram downloads from. jsDelivr serves repo files with the right type (video/mp4),
     and pinning the commit means a re-rendered file is never served stale."""
-    return f"https://cdn.jsdelivr.net/gh/{REPO}@{SHA}/{path}"
+    url = f"https://cdn.jsdelivr.net/gh/{REPO}@{SHA}/{path}"
+    warm(url)
+    return url
+
+
+_WARM = set()
+
+
+def warm(url, tries=12, every=5):
+    """jsDelivr fetches a brand-new commit from GitHub on its first request, which can be slower than
+    Instagram is willing to wait ("media could not be fetched"). Ask for the file ourselves first and
+    wait until it is served as an image or video, so Instagram gets it from the cache straight away."""
+    if url in _WARM or os.environ.get("NO_WARM"):
+        return
+    for _ in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "marti-social-bot"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                kind = r.headers.get("Content-Type", "")
+                r.read(1)
+                if r.status == 200 and kind.startswith(("image/", "video/")):
+                    _WARM.add(url)
+                    return
+        except (urllib.error.URLError, TimeoutError, OSError):
+            pass
+        time.sleep(every)
+    print(f"  warning: {url.rsplit('/', 1)[-1]} still not served by the CDN after {tries * every}s; trying anyway")
 
 
 def now_ist():
