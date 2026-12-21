@@ -141,8 +141,19 @@ def save_stats(st):
     STATS.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n", "utf-8")
 
 
+MAX_TAGS = 5  # Instagram has allowed at most 5 hashtags per post since Dec 2025; we use the same everywhere
+
+
+def tags(p):
+    """The post's hashtags, capped at 5. If there are too many, the brand tag goes first (it brings no discovery)."""
+    t = [x for x in (p.get("hashtags") or "").split() if x.startswith("#")]
+    if len(t) > MAX_TAGS:
+        t = [x for x in t if x.lower() != "#martidigitalmedia"] or t
+    return " ".join(t[:MAX_TAGS])
+
+
 def ig_caption(p):
-    return p["caption"] + ("\n\n" + p["hashtags"] if p.get("hashtags") else "")
+    return p["caption"] + ("\n\n" + tags(p) if tags(p) else "")
 
 
 # ---------------------------------------------------------------- checks
@@ -181,8 +192,8 @@ def problems(p):
         cap = ig_caption(p)
         if len(cap) > 2200:
             out.append(f"Instagram caption too long ({len(cap)}/2200)")
-        if cap.count("#") > 30:
-            out.append("more than 30 hashtags")
+        if len(re.findall(r"(?<![&\w])#[A-Za-z]\w*", p["caption"])) + len(tags(p).split()) > MAX_TAGS:
+            out.append(f"more than {MAX_TAGS} hashtags (Instagram's limit since Dec 2025)")
     if p.get("platform") == "linkedin" and len(p.get("caption", "")) > 2900:
         out.append("LinkedIn post too long")
     return out
@@ -335,7 +346,7 @@ def reel_caption(p):
     first = p["caption"].split("\n\n")[0]
     return (first + "\n\nThe full post is on our profile. Save this reel for later."
             + "\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link."
-            + ("\n\n" + p["hashtags"] if p.get("hashtags") else ""))
+            + ("\n\n" + tags(p) if tags(p) else ""))
 
 
 def ig_publish(p, token, key="feed"):
@@ -435,9 +446,9 @@ LI_RESERVED = re.compile(r"([\\|{}@\[\]()<>#*_~])")
 def li_text(p):
     """LinkedIn's 'little text' format: reserved characters must be escaped; hashtags use a template."""
     text = LI_RESERVED.sub(r"\\\1", p["caption"])
-    tags = [t.lstrip("#") for t in (p.get("hashtags") or "").split() if t.startswith("#")]
-    if tags:
-        text += "\n\n" + " ".join("{hashtag|\\#|" + t + "}" for t in tags)
+    names = [t.lstrip("#") for t in tags(p).split()]
+    if names:
+        text += "\n\n" + " ".join("{hashtag|\\#|" + t + "}" for t in names)
     return text
 
 
@@ -472,11 +483,37 @@ def li_publish(p, token):
     return urn, f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
 
 
-def li_social_text(p):
-    """The Instagram caption, with LinkedIn's own call to action (LinkedIn comments are not watched by the AUDIT bot)."""
+LI_CTA = "Want a free check of your marketplace listings? Take the 2-minute audit"
+LI_LINK = "https://martidigitalmedia.com/audit"
+LI_COMMENT = "Free 2-minute marketplace audit, with the exact fixes to make first: " + LI_LINK
+
+
+def li_social_text(p, link=False):
+    """The Instagram caption with LinkedIn's own call to action (LinkedIn comments are not watched by the AUDIT bot).
+    Posts with a link in the text get less reach on LinkedIn, so the link goes in our first comment instead;
+    link=True is the fallback text if that comment can't be made."""
     cap = re.sub(r"(Want us to check your listings\?|Not sure which plan fits\?)?\s*(Comment|DM us) AUDIT[^\n]*", "", p["caption"]).rstrip()
-    cap += "\n\nWant a free check of your marketplace listings? Take the 2-minute audit: https://martidigitalmedia.com/audit"
+    cap += "\n\n" + LI_CTA + (": " + LI_LINK if link else " (link in the first comment).")
     return li_text({"caption": cap, "hashtags": p.get("hashtags")})
+
+
+def li_link_comment(token, author, urn, fallback_text):
+    """Put the audit link in the first comment. If LinkedIn refuses the comment, put the link in the post text
+    instead, so the post never promises a link that isn't there. Never raises: the post itself is already live."""
+    enc = urllib.parse.quote(urn, safe="")
+    try:
+        http("POST", f"https://api.linkedin.com/rest/socialActions/{enc}/comments", headers=li_headers(token),
+             json_body={"actor": author, "object": urn, "message": {"text": LI_COMMENT}})
+        return "comment"
+    except Exception as e:  # noqa: BLE001
+        print("  LinkedIn link comment failed, adding the link to the post text instead:", str(e)[:150])
+    try:
+        http("POST", f"https://api.linkedin.com/rest/posts/{enc}", headers=dict(li_headers(token), **{"X-RestLi-Method": "PARTIAL_UPDATE"}),
+             json_body={"patch": {"$set": {"commentary": fallback_text}}})
+        return "in text"
+    except Exception as e:  # noqa: BLE001
+        print("  LinkedIn post text update also failed:", str(e)[:150])
+        return "missing"
 
 
 def li_upload_image(token, author, path):
@@ -502,13 +539,15 @@ def li_carousel_publish(p, token):
     }
     _, h, _ = http("POST", "https://api.linkedin.com/rest/posts", headers=li_headers(token), json_body=body)
     urn = h.get("x-restli-id", "")
+    if urn:
+        li_link_comment(token, author, urn, li_social_text(p, link=True))
     return urn, f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
 
 
-def li_video_text(p):
+def li_video_text(p, link=False):
     first = p["caption"].split("\n\n")[0]
-    return li_text({"caption": first + "\n\nWant a free check of your marketplace listings? Take the 2-minute audit: "
-                    "https://martidigitalmedia.com/audit", "hashtags": p.get("hashtags")})
+    return li_text({"caption": first + "\n\n" + LI_CTA + (": " + LI_LINK if link else " (link in the first comment)."),
+                    "hashtags": p.get("hashtags")})
 
 
 def li_video_publish(p, token):
@@ -541,6 +580,8 @@ def li_video_publish(p, token):
     }
     _, h, _ = http("POST", "https://api.linkedin.com/rest/posts", headers=li_headers(token), json_body=body)
     urn = h.get("x-restli-id", "")
+    if urn:
+        li_link_comment(token, author, urn, li_video_text(p, link=True))
     return urn, f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
 
 
@@ -580,7 +621,7 @@ def cmd_preview(posts):
         if preview_issue(p):
             continue
         img = f"![post image]({image_url(p['image'])})\n\n" if p.get("image") else ""
-        cap = ig_caption(p) if p["platform"] == "instagram" else p["caption"] + "\n\n" + (p.get("hashtags") or "")
+        cap = ig_caption(p) if p["platform"] == "instagram" else p["caption"] + "\n\n" + tags(p)
         m = p.get("media") or {}
         extra = (f"Format: **carousel of {len(m['slides'])} slides** ({p.get('style', '')} style)"
                  + (", plus a **reel** the next evening (6:45 PM)" if m.get("reel") else "")
