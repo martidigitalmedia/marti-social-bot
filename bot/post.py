@@ -605,6 +605,20 @@ def due_posts(posts, day):
     return seen
 
 
+def transient(e):
+    """Errors that mean 'Meta could not download the image/video yet' or 'try again', not a real problem."""
+    t = str(e)
+    return any(x in t for x in ("could not be fetched", "Only photo or video", "Missing or invalid image",
+                                "2207052", '"is_transient":true', "HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504"))
+
+
+def close_alert(title, note):
+    for i in gh("GET", "/issues?state=open&labels=bot-alert&per_page=50") or []:
+        if i["title"] == title:
+            gh("POST", f"/issues/{i['number']}/comments", {"body": note})
+            gh("PATCH", f"/issues/{i['number']}", {"state": "closed"})
+
+
 def cmd_post(posts, now):
     tokens = {"instagram": os.environ.get("IG_TOKEN"), "linkedin": os.environ.get("LINKEDIN_TOKEN"),
               "facebook": os.environ.get("FB_PAGE_TOKEN")}
@@ -637,15 +651,24 @@ def cmd_post(posts, now):
             print(f"  {p['id']}: no {where} token yet, waiting")
             continue
         try:
-            if where == "facebook":
-                pid, link = fb_publish(p, token, key)
-            elif p["platform"] == "instagram":
-                pid, link = ig_publish(p, token, key)
-            else:
-                pid, link = li_publish(p, token)
+            for attempt in range(3):  # a media-fetch hiccup is retried here, not left for a later run
+                try:
+                    if where == "facebook":
+                        pid, link = fb_publish(p, token, key)
+                    elif p["platform"] == "instagram":
+                        pid, link = ig_publish(p, token, key)
+                    else:
+                        pid, link = li_publish(p, token)
+                    break
+                except ApiError as e:
+                    if attempt == 2 or not transient(e):
+                        raise
+                    print(f"  {p['id']} {key}: media not reachable yet, retrying in 60s")
+                    time.sleep(60)
             set_state(p, key, {"at": now_ist().isoformat(timespec="minutes"), "id": pid, "link": link})
             p.pop("error", None)
             print(f"  {p['id']} {key}: published {link or pid}")
+            close_alert(f"Post {p['id']} ({key}) failed", f"Published on retry ✅ {link or pid}")
             if key == "feed":
                 issue = preview_issue(p)
                 if issue:
