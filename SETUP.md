@@ -73,6 +73,13 @@ To make a new token (only if it was revoked):
 
 Never paste a token into chat, an issue or a file. Only into the GitHub secrets.
 
+## Twice a day everywhere (since 21 Dec 2026)
+- Instagram: carousel 7 AM, reel 6:45 PM, plus stories.
+- Facebook Page: the same carousel and reel, plus the "new post" story (7 AM) and the "DM us AUDIT" story (6:45 PM).
+- LinkedIn: founder post 9 AM on weekdays, and the reel as a video every evening at 6:45 PM.
+- Page stories and LinkedIn videos are extras: if one fails, the bot tries again on the next 2 runs, then drops it. It never opens an alert or turns a run red for them. `tries` and `gave_up` in posts.json show what happened.
+- GitHub often drops or delays scheduled runs by hours, so the workflow also has backup runs at odd minutes. A backup run only publishes what is already due; it never posts early or twice.
+
 ## AUDIT leads (every 30 minutes)
 The **Catch AUDIT leads** workflow reads comments on the last 30 days of Instagram and Facebook posts. Any comment with the word **AUDIT** that we haven't answered opens a GitHub issue labelled `lead` (GitHub emails you), with a suggested public reply and DM. Each comment alerts once (`leads.json` remembers it).
 - **Now (draft):** you answer each lead by hand from the issue. Close the issue when done.
