@@ -1299,7 +1299,10 @@
     "id": "18447821344182604",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4057075286319405901"
    }
-  }
+  },
+  "ai_voice": true,
+  "reel_style": "v2",
+  "reel_script": "reel-scripts/2026-12-22-ig.json"
  },
  {
   "id": "2026-12-22-li",
@@ -1372,7 +1375,10 @@
    },
    "reel": "media/2026-12-23-ig/reel.mp4"
   },
-  "theme_color": "sunset"
+  "theme_color": "sunset",
+  "ai_voice": true,
+  "reel_style": "v2",
+  "reel_script": "reel-scripts/2026-12-23-ig.json"
  },
  {
   "id": "2026-12-23-li",
