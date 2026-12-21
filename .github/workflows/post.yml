@@ -43,6 +43,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_COMPANY_READY: ${{ vars.LINKEDIN_COMPANY_READY }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MODE: ${{ github.event.inputs.mode || (github.event.schedule == '30 12 * * *' && 'preview') || (github.event.schedule == '45 14 * * 0' && 'report') || 'post' }}
