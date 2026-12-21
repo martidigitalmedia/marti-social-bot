@@ -231,9 +231,9 @@ FB_VER = os.environ.get("FB_API_VERSION", IG_VER)
 FB = f"https://graph.facebook.com/{FB_VER}"
 FB_ON = bool(os.environ.get("FB_PAGE_TOKEN"))
 LI_ON = bool(os.environ.get("LINKEDIN_TOKEN"))
-# LinkedIn posts go ONLY to the company Page, never to anyone's personal profile (founder's rule, 21 Dec 2026).
-# Posting as the Page needs LinkedIn's Community Management API (scope w_organization_social). Until the repo
-# variable LINKEDIN_COMPANY_READY is "1", each LinkedIn post becomes a ready-to-paste GitHub issue instead.
+# LinkedIn's home is the company Page. Posting as the Page needs LinkedIn's Community Management API (scope
+# w_organization_social). Until the repo variable LINKEDIN_COMPANY_READY is "1", posts keep going out from the
+# founder's profile so LinkedIn never goes quiet (founder's call, 21 Dec 2026); after that, only the Page.
 LI_ORG_ID = os.environ.get("LINKEDIN_ORG_ID", "145616099")  # linkedin.com/company/martidigitalmedia
 LI_AUTHOR = f"urn:li:organization:{LI_ORG_ID}"
 LI_COMPANY_READY = os.environ.get("LINKEDIN_COMPANY_READY", "").strip() == "1"
@@ -490,7 +490,7 @@ def li_me(token):
 
 
 def li_publish(p, token):
-    author = LI_AUTHOR
+    author = li_author(token)
     body = {
         "author": author,
         "commentary": li_text(p),
@@ -525,28 +525,8 @@ def li_social_text(p, link=False):
     return li_text({"caption": cap, "hashtags": p.get("hashtags")})
 
 
-def li_plain(text):
-    """Undo LinkedIn's API escaping, for text a person pastes into the app."""
-    text = re.sub(r"\{hashtag\|\\#\|([^}]*)\}", r"#\1", text)
-    return re.sub(r"\\(.)", r"\1", text)
-
-
-def li_manual_kit(p, key):
-    """A GitHub issue with everything needed to post this by hand on the company Page."""
-    if key == "li_video":
-        text, files, kind = li_video_text(p), [media_url(p["media"]["reel"])], "video (download the reel, then upload it)"
-    elif key == "li_carousel":
-        text, files, kind = li_social_text(p), [media_url(s) for s in p["media"]["slides"][:20]], "multi-image post (all slides, in order)"
-    else:
-        text, files, kind = li_text(p), [image_url(p["image"])] if p.get("image") else [], "image post" if p.get("image") else "text post"
-    body = (f"**Post this on the Marti Digital Media company Page** (open the Page, then **Create a post**), not on a personal profile.\n\n"
-            f"Format: {kind}\n\n### Text\n\n```\n{li_plain(text)}\n```\n\n"
-            + (f"### First comment (post it right after)\n\n```\n{LI_COMMENT}\n```\n\n" if key != "feed" else "")
-            + ("### Files\n\n" + "\n".join(f"{i + 1}. {u}" for i, u in enumerate(files)) + "\n\n" if files else "")
-            + "Close this issue once it's posted. The bot posts to the Page by itself once LinkedIn approves Page access.")
-    issue = gh("POST", "/issues", {"title": f"LinkedIn Page post: {p.get('theme', p['id'])} ({p['id']}, {key})",
-                                   "body": body, "labels": ["linkedin-page"]})
-    return (issue or {}).get("html_url", "")
+def li_author(token):
+    return LI_AUTHOR if LI_COMPANY_READY else f"urn:li:person:{li_me(token)['sub']}"
 
 
 def li_link_comment(token, author, urn, fallback_text):
@@ -579,7 +559,7 @@ def li_upload_image(token, author, path):
 
 def li_carousel_publish(p, token):
     """The Instagram carousel as a LinkedIn multi-image post (2-20 images), the same day at 12:30 PM."""
-    author = LI_AUTHOR
+    author = li_author(token)
     slides = p["media"]["slides"][:20]
     imgs = [{"id": li_upload_image(token, author, s), "altText": f"{p.get('theme', 'Marti Digital Media')}, slide {i + 1}"}
             for i, s in enumerate(slides)]
@@ -604,7 +584,7 @@ def li_video_text(p, link=False):
 
 def li_video_publish(p, token):
     """The Instagram reel as LinkedIn's evening post: upload the mp4 in parts, wait for processing, then post."""
-    author = LI_AUTHOR
+    author = li_author(token)
     data = (ROOT / p["media"]["reel"]).read_bytes()
     base = "https://api.linkedin.com/rest/videos"
     _, _, init = http("POST", f"{base}?action=initializeUpload", headers=li_headers(token), json_body={
@@ -883,14 +863,6 @@ def cmd_post(posts, now):
             print(f"  {p['id']} {key}: waiting, a LinkedIn post went out less than {LI_GAP_MIN} minutes ago")
             continue
         token = tokens[where]
-        if where == "linkedin" and not LI_COMPANY_READY:  # never post to a personal profile
-            try:
-                url = li_manual_kit(p, key)
-                set_state(p, key, {"manual": url, "at": now_ist().isoformat(timespec="minutes")})
-                print(f"  {p['id']} {key}: company Page access pending, paste-ready issue {url}")
-            except Exception as e:
-                print(f"  {p['id']} {key}: company Page access pending, could not open the issue: {str(e)[:200]}")
-            continue
         if not token:
             print(f"  {p['id']}: no {where} token yet, waiting")
             continue
