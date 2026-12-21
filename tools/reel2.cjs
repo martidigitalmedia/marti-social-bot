@@ -14,7 +14,7 @@ const FONT = "Segoe UI Black, Segoe UI, Arial", SANS = "Segoe UI, Arial, sans-se
 const T = studio.THEMES.gold;
 
 // What is said, and what the captions show (captions write "A+", the voice says "A plus").
-const SCRIPT = [
+let SCRIPT = [
   { say: "Your product isn't the problem.", show: "Your product isn't the problem." },
   { say: "Your listing is.", show: "Your listing is." },
   { say: "Fix one. Put the words buyers search for at the start of your title.", show: "Fix 1: put the words buyers search for at the START of your title." },
@@ -23,6 +23,16 @@ const SCRIPT = [
   { say: "Same product. Better listing.", show: "Same product. Better listing." },
   { say: "Want us to check yours? Comment audit. It's free, and takes two minutes.", show: "Want us to check yours? Comment AUDIT. Free, 2 minutes." },
 ];
+
+// --script=file.json swaps in another script with the same 7-beat shape:
+// { "sticker": "HOOK STICKER", "lines": [ {"say": "...", "show": "..."} x7 ] }  (hook, problem, fix 1 title, fix 2 images, fix 3 A+, result, CTA)
+let HOOK_STICKER = "IT'S NOT THE PRODUCT";
+const scriptArg = process.argv.find((a) => a.startsWith("--script="));
+if (scriptArg) {
+  const j = JSON.parse(fs.readFileSync(scriptArg.slice(9), "utf8"));
+  if (!Array.isArray(j.lines) || j.lines.length !== 7 || j.lines.some((l) => !l.say || !l.show)) throw new Error("script needs exactly 7 lines with say + show");
+  SCRIPT = j.lines; HOOK_STICKER = j.sticker || HOOK_STICKER;
+}
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const seg = (t, a, b) => clamp((t - a) / (b - a));
@@ -168,7 +178,7 @@ function frame(t, B, total) {
   // beat 0: the product on its own, lit like a hero shot
   const p0 = 1 - seg(t, at(1) - 0.1, at(1) + 0.15);
   if (p0 > 0) scene += `<g opacity="${p0}"><circle cx="540" cy="760" r="520" fill="url(#spot)"/>${productBox(540, 800 + 30 * (1 - out(seg(t, 0, 0.6))), 1.25 * (0.9 + 0.1 * out(seg(t, 0, 0.6))), true)}
-    ${sticker(540, 300, "IT'S NOT THE PRODUCT", seg(t, 0.25, 0.6))}</g>`;
+    ${sticker(540, 300, HOOK_STICKER, seg(t, 0.25, 0.6))}</g>`;
 
   // beats 1-5: the phone
   if (t >= at(1) - 0.05 && t < at(6) + 0.3) {
@@ -258,7 +268,7 @@ function mixAudio(dir, B, total, outFile) {
   const pos = process.argv.slice(2).filter((a) => !a.startsWith("--"));
   const file = path.resolve(pos[0] || path.join(__dirname, "..", "samples", "cinematic", "listing-fixes-v2.mp4"));
   const voice = pos[1] || "am_michael";
-  const dir = path.join(path.dirname(file), "v2-work");
+  const dir = path.join(require("node:os").tmpdir(), "marti-reel2-" + path.basename(file, ".mp4"));
   fs.mkdirSync(dir, { recursive: true });
   const B = timeline(makeVoice(dir, voice));
   const total = B[B.length - 1].end + 1.6;

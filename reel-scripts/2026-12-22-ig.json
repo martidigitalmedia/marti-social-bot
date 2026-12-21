@@ -1,0 +1,10 @@
+{ "sticker": "VISITORS BUT NO ORDERS?",
+  "lines": [
+    {"say": "Getting visitors, but no orders?", "show": "Getting visitors, but NO orders?"},
+    {"say": "Your listing is losing them.", "show": "Your listing is losing them."},
+    {"say": "Fix one. Answer size, use, and details, right in your title.", "show": "Fix 1: answer size, use and details, right in your TITLE."},
+    {"say": "Fix two. Show it properly. Use every image slot.", "show": "Fix 2: show it properly. Use EVERY image slot."},
+    {"say": "Fix three. Add A plus content, so shoppers can compare, and buy.", "show": "Fix 3: add A+ content, so shoppers compare and BUY."},
+    {"say": "Same product. Better listing.", "show": "Same product. Better listing."},
+    {"say": "Want us to check yours? Comment audit. It's free, and takes two minutes.", "show": "Want us to check yours? Comment AUDIT. Free, 2 minutes."}
+  ] }

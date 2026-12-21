@@ -350,10 +350,14 @@ def ig_finish(token, cid, tries=20):
         return mid, ""
 
 
+AI_NOTE = "Voiceover generated with AI."  # Meta asks for realistic AI-made audio to be disclosed
+
+
 def reel_caption(p):
     first = p["caption"].split("\n\n")[0]
     return (first + "\n\nThe full post is on our profile. Save this reel for later."
             + "\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link."
+            + ("\n\n" + AI_NOTE if p.get("ai_voice") else "")
             + ("\n\n" + tags(p) if tags(p) else ""))
 
 
@@ -369,7 +373,17 @@ def ig_publish(p, token, key="feed"):
             cid = ig_create(token, {"image_url": media_url(p["image"]), "caption": ig_caption(p)})
         return ig_finish(token, cid)
     if key == "reel":
-        cid = ig_create(token, {"media_type": "REELS", "video_url": media_url(m["reel"]), "caption": reel_caption(p), "share_to_feed": "true"})
+        params = {"media_type": "REELS", "video_url": media_url(m["reel"]), "caption": reel_caption(p), "share_to_feed": "true"}
+        if p.get("ai_voice"):
+            try:  # Instagram's AI label; if this API version doesn't know the field, the caption note still discloses it
+                cid = ig_create(token, dict(params, is_ai_generated="true"))
+            except ApiError as e:
+                if "is_ai_generated" not in str(e) and "nvalid parameter" not in str(e):
+                    raise
+                print("  AI label field not accepted, publishing with the caption note only")
+                cid = ig_create(token, params)
+        else:
+            cid = ig_create(token, params)
         return ig_finish(token, cid, tries=60)  # up to 5 minutes
     if key.startswith("story_"):
         cid = ig_create(token, {"media_type": "STORIES", "image_url": media_url(m["stories"][key[6:]])})
@@ -554,8 +568,8 @@ def li_carousel_publish(p, token):
 
 def li_video_text(p, link=False):
     first = p["caption"].split("\n\n")[0]
-    return li_text({"caption": first + "\n\n" + LI_CTA + (": " + LI_LINK if link else " (link in the first comment)."),
-                    "hashtags": p.get("hashtags")})
+    return li_text({"caption": first + "\n\n" + LI_CTA + (": " + LI_LINK if link else " (link in the first comment).")
+                    + ("\n\n" + AI_NOTE if p.get("ai_voice") else ""), "hashtags": p.get("hashtags")})
 
 
 def li_video_publish(p, token):

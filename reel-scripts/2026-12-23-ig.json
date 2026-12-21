@@ -1,0 +1,10 @@
+{ "sticker": "TOO MANY RETURNS?",
+  "lines": [
+    {"say": "Too many returns?", "show": "Too many RETURNS?"},
+    {"say": "Your listing might be the reason.", "show": "Your listing might be the reason."},
+    {"say": "Fix one. Show the exact size and weight, in your title.", "show": "Fix 1: show the exact size and weight in your TITLE."},
+    {"say": "Fix two. Use true to life photos, in every image slot.", "show": "Fix 2: true-to-life photos in EVERY image slot."},
+    {"say": "Fix three. Answer buyer questions, before they order.", "show": "Fix 3: answer buyer questions BEFORE they order."},
+    {"say": "Clear listing. Fewer surprises.", "show": "Clear listing. Fewer surprises."},
+    {"say": "Want us to check yours? Comment audit. It's free, and takes two minutes.", "show": "Want us to check yours? Comment AUDIT. Free, 2 minutes."}
+  ] }
