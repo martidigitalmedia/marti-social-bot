@@ -55,6 +55,14 @@ class ApiError(Exception):
         self.status = status
 
 
+class ProcessingError(ApiError):
+    """Instagram accepted the upload but failed while processing it (e.g. 2207076). Usually a one-off on
+    Meta's side or a slow first fetch from the CDN, so it counts as an API error the publish loop can retry."""
+    def __init__(self, message):
+        Exception.__init__(self, message)
+        self.status = 0
+
+
 def http(method, url, *, data=None, json_body=None, headers=None, raw=None):
     """Small urllib wrapper. Returns (status, headers, parsed JSON or text)."""
     headers = dict(headers or {})
@@ -327,7 +335,7 @@ def ig_wait(token, cid, tries=20, every=5):
         if s.get("status_code") == "FINISHED":
             return
         if s.get("status_code") in ("ERROR", "EXPIRED"):
-            raise RuntimeError(f"Instagram could not process the media: {s}")
+            raise ProcessingError(f"Instagram could not process the media: {s}")
         time.sleep(every)
     raise RuntimeError("Instagram is still processing the media; will retry on the next run")
 
@@ -745,7 +753,7 @@ def transient(e):
     """Errors that mean 'Meta could not download the image/video yet' or 'try again', not a real problem."""
     t = str(e)
     return any(x in t for x in ("could not be fetched", "Only photo or video", "Missing or invalid image",
-                                "2207052", '"is_transient":true', "HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504"))
+                                "2207052", "2207076", "Media upload has failed", "could not process the media", '"is_transient":true', "HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504"))
 
 
 def close_alert(title, note):
