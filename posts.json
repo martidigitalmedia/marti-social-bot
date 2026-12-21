@@ -884,12 +884,12 @@
     "at": "2026-12-21T00:21+05:30"
    },
    "story_cta": {
-    "reach": 21,
+    "reach": 23,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 26,
-    "at": "2026-12-21T16:27+05:30"
+    "views": 32,
+    "at": "2026-12-21T18:45+05:30"
    }
   }
  },
@@ -1011,20 +1011,20 @@
     "at": "2026-12-21T00:21+05:30"
    },
    "story_quiz": {
-    "reach": 17,
+    "reach": 20,
     "replies": 0,
     "shares": 0,
     "total_interactions": 1,
-    "views": 27,
-    "at": "2026-12-21T16:27+05:30"
+    "views": 31,
+    "at": "2026-12-21T18:45+05:30"
    },
    "story_answer": {
-    "reach": 13,
+    "reach": 15,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 16,
-    "at": "2026-12-21T16:27+05:30"
+    "views": 22,
+    "at": "2026-12-21T18:45+05:30"
    }
   }
  },
@@ -1128,12 +1128,12 @@
     "at": "2026-12-21T16:27+05:30"
    },
    "story_newpost": {
-    "reach": 11,
+    "reach": 14,
     "replies": 0,
     "shares": 0,
     "total_interactions": 1,
-    "views": 16,
-    "at": "2026-12-21T16:27+05:30"
+    "views": 19,
+    "at": "2026-12-21T18:45+05:30"
    }
   }
  },
@@ -1145,7 +1145,19 @@
   "type": "pinned",
   "image": "media/pinned/pin-3-pricing.jpg",
   "caption": "Simple, clear pricing. No lock-in.\n\nLaunch: ₹14,999 one-time per marketplace. For brands going live on a new platform: account setup, up to 25 SKUs listed with SEO content, and 30 days of go-live support.\n\nGrowth: ₹29,999 per month. A full marketplace team: up to 3 marketplaces and 100 SKUs, daily account management, ads management, and a weekly report with a monthly review call.\n\nScale: custom. For established brands across e-commerce and quick-commerce.\n\nPrices exclude 18% GST. Cancel any time with 30 days' notice.\n\nNot sure which plan fits? DM us AUDIT and we'll send you the free audit link.",
-  "hashtags": "#martidigitalmedia #AmazonSeller #FlipkartSeller #EcommerceIndia #D2CIndia #QuickCommerce"
+  "hashtags": "#martidigitalmedia #AmazonSeller #FlipkartSeller #EcommerceIndia #D2CIndia #QuickCommerce",
+  "posted": {
+   "at": "2026-12-21T18:44+05:30",
+   "id": "18200890405351581",
+   "link": "https://www.instagram.com/p/DhNj3qUDseJ/"
+  },
+  "done": {
+   "fb_feed": {
+    "at": "2026-12-21T18:44+05:30",
+    "id": "1584804184706365_122109391737577480",
+    "link": "https://www.facebook.com/1584804184706365_122109391737577480"
+   }
+  }
  },
  {
   "id": "2026-12-21-pin2",
@@ -1155,7 +1167,19 @@
   "type": "pinned",
   "image": "media/pinned/pin-2-audit.jpg",
   "caption": "How healthy is your marketplace business?\n\nTake our free audit: 10 questions, 2 minutes. You get a score across reach, listings, ads and operations, plus the exact fixes to make first.\n\nTake it at martidigitalmedia.com/audit\n\nSave this for when you're planning your next sale.\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
-  "hashtags": "#martidigitalmedia #AmazonSeller #FlipkartSeller #EcommerceIndia #D2CIndia #QuickCommerce"
+  "hashtags": "#martidigitalmedia #AmazonSeller #FlipkartSeller #EcommerceIndia #D2CIndia #QuickCommerce",
+  "posted": {
+   "at": "2026-12-21T18:44+05:30",
+   "id": "18195990055408279",
+   "link": "https://www.instagram.com/p/DhNj5OrDcgh/"
+  },
+  "done": {
+   "fb_feed": {
+    "at": "2026-12-21T18:45+05:30",
+    "id": "1584804184706365_122109391833577480",
+    "link": "https://www.facebook.com/1584804184706365_122109391833577480"
+   }
+  }
  },
  {
   "id": "2026-12-21-pin1",
@@ -1165,7 +1189,19 @@
   "type": "pinned",
   "image": "media/pinned/pin-1-start.jpg",
   "caption": "Sell at the speed of wind.\n\nWe're Marti Digital Media, a marketplace growth agency in Bengaluru. We launch and grow D2C brands on Amazon, Flipkart, Blinkit, Zepto, Instamart and more.\n\nWhat we do:\n1. Marketplace onboarding and account management\n2. Listings that rank and convert\n3. Amazon, Flipkart, Meta and Google ads\n4. Quick-commerce launches\n\nYou talk to the founder directly, and you see what your money is doing in a weekly report.\n\nFollow for practical marketplace tips every day.\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
-  "hashtags": "#martidigitalmedia #AmazonSeller #FlipkartSeller #EcommerceIndia #D2CIndia #QuickCommerce"
+  "hashtags": "#martidigitalmedia #AmazonSeller #FlipkartSeller #EcommerceIndia #D2CIndia #QuickCommerce",
+  "posted": {
+   "at": "2026-12-21T18:44+05:30",
+   "id": "17916781347667772",
+   "link": "https://www.instagram.com/p/DhNj6qQH_FJ/"
+  },
+  "done": {
+   "fb_feed": {
+    "at": "2026-12-21T18:45+05:30",
+    "id": "1584804184706365_122109391947577480",
+    "link": "https://www.facebook.com/1584804184706365_122109391947577480"
+   }
+  }
  },
  {
   "id": "2026-12-22-ig",
