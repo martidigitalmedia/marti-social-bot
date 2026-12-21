@@ -1524,7 +1524,10 @@
    },
    "reel": "media/2026-12-24-ig/reel.mp4"
   },
-  "theme_color": "gold"
+  "theme_color": "gold",
+  "ai_voice": true,
+  "reel_style": "v3",
+  "reel_script": "reel-scripts/v3/2026-12-24-ig.json"
  },
  {
   "id": "2026-12-24-li",
@@ -1597,7 +1600,10 @@
    },
    "reel": "media/2026-12-25-ig/reel.mp4"
   },
-  "theme_color": "sunset"
+  "theme_color": "sunset",
+  "ai_voice": true,
+  "reel_style": "v3",
+  "reel_script": "reel-scripts/v3/2026-12-25-ig.json"
  },
  {
   "id": "2026-12-25-li",
@@ -1670,7 +1676,10 @@
    },
    "reel": "media/2026-12-26-ig/reel.mp4"
   },
-  "theme_color": "gold"
+  "theme_color": "gold",
+  "ai_voice": true,
+  "reel_style": "v3",
+  "reel_script": "reel-scripts/v3/2026-12-26-ig.json"
  },
  {
   "id": "2026-12-27-ig",
@@ -1731,7 +1740,10 @@
    },
    "reel": "media/2026-12-27-ig/reel.mp4"
   },
-  "theme_color": "sunset"
+  "theme_color": "sunset",
+  "ai_voice": true,
+  "reel_style": "v3",
+  "reel_script": "reel-scripts/v3/2026-12-27-ig.json"
  },
  {
   "id": "2026-12-28-ig",
@@ -1795,7 +1807,10 @@
    },
    "reel": "media/2026-12-28-ig/reel.mp4"
   },
-  "theme_color": "gold"
+  "theme_color": "gold",
+  "ai_voice": true,
+  "reel_style": "v3",
+  "reel_script": "reel-scripts/v3/2026-12-28-ig.json"
  },
  {
   "id": "2026-12-29-ig",
@@ -1854,7 +1869,10 @@
    },
    "reel": "media/2026-12-29-ig/reel.mp4"
   },
-  "theme_color": "sunset"
+  "theme_color": "sunset",
+  "ai_voice": true,
+  "reel_style": "v3",
+  "reel_script": "reel-scripts/v3/2026-12-29-ig.json"
  },
  {
   "id": "2026-12-29-li",
@@ -1927,7 +1945,10 @@
    },
    "reel": "media/2026-12-30-ig/reel.mp4"
   },
-  "theme_color": "gold"
+  "theme_color": "gold",
+  "ai_voice": true,
+  "reel_style": "v3",
+  "reel_script": "reel-scripts/v3/2026-12-30-ig.json"
  },
  {
   "id": "2026-12-30-li",
@@ -2000,7 +2021,10 @@
    },
    "reel": "media/2026-12-31-ig/reel.mp4"
   },
-  "theme_color": "sunset"
+  "theme_color": "sunset",
+  "ai_voice": true,
+  "reel_style": "v3",
+  "reel_script": "reel-scripts/v3/2026-12-31-ig.json"
  },
  {
   "id": "2026-12-31-li",
