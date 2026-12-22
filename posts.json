@@ -1205,7 +1205,10 @@
     "views": 9,
     "at": "2026-12-22T14:01+05:30"
    }
-  }
+  },
+  "ai_voice": true,
+  "reel_style": "v3",
+  "reel_script": "reel-scripts/v3/2026-12-21-ig.json"
  },
  {
   "id": "2026-12-21-pin3",
