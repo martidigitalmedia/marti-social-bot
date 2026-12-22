@@ -53,9 +53,24 @@ def late_jobs(posts, now):
     return [f"{p['id']}/{k}" for p, k in jobs]
 
 
+def get(url):
+    err = None
+    for _ in range(3):   # a slow or busy PC must not make a check fail at the first try
+        try:
+            return json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "marti-tick"}), timeout=45))
+        except Exception as e:
+            err = e
+    raise err
+
+
+def live_queue():
+    """Two small web requests instead of a git fetch, which timed out whenever the PC was busy (22 Dec)."""
+    sha = get(f"{API}/commits/main")["sha"]
+    return get(f"https://raw.githubusercontent.com/martidigitalmedia/marti-social-bot/{sha}/posts.json")
+
+
 def last_run_age(workflow):
-    req = urllib.request.Request(f"{API}/actions/workflows/{workflow}/runs?per_page=1", headers={"User-Agent": "marti-tick"})
-    runs = json.load(urllib.request.urlopen(req, timeout=20))["workflow_runs"]
+    runs = get(f"{API}/actions/workflows/{workflow}/runs?per_page=1")["workflow_runs"]
     if not runs:
         return 1e9
     t = dt.datetime.fromisoformat(runs[0]["created_at"].replace("Z", "+00:00"))
@@ -69,8 +84,7 @@ def tick(branch, why):
 
 def main():
     dry = "--dry" in sys.argv
-    git("fetch", "--quiet", "origin", "main")
-    posts = json.loads(git("show", "origin/main:posts.json"))
+    posts = live_queue()
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
     late = late_jobs(posts, now)
     if late:

@@ -16,6 +16,7 @@ const P = require("./presenter.cjs");
 
 const POOL = Math.max(2, Math.min(8, os.cpus().length - 4));   // frames drawn at the same time; leaves room for other work
 sharp.concurrency(1);
+try { os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL); } catch {}   // a render never slows the posting backup or other work
 const W = 1080, H = 1920, FPS = 30, GAP = 0.2;
 const BLACK = "Segoe UI Black, Segoe UI, Arial", SANS = "Segoe UI, Arial, sans-serif", SERIF = "Georgia, serif", HAND = "Segoe Print, Segoe UI, cursive";
 const THEMES = {
@@ -74,7 +75,7 @@ function timeline(durs) {
     const sw = s.say.split(/\s+/), sl = sw.map((w) => w.replace(/[^\w+₹]/g, "").length + 2), ss = sl.reduce((a, c) => a + c, 0); let sa = 0;
     b.spoken = sw.map((w, k) => { const ws = b.start + 0.05 + speak * (sa / ss); sa += sl[k]; return { w, s: ws, e: b.start + 0.05 + speak * (sa / ss) }; });
     b.groups = []; let g = [];
-    for (const wd of S.host ? b.spoken : b.words) {
+    for (const wd of S.host || S.founder ? b.spoken : b.words) {
       const len = g.map((x) => x.w).join(" ").length + wd.w.length;
       if (g.length && (g.length >= 4 || len > 22)) { b.groups.push(g); g = []; }
       g.push(wd);
@@ -137,7 +138,7 @@ function caption(t, b, K = C) {  // karaoke line under illustrated scenes
     const k = out(seg(t, gs - 0.05, gs + 0.1));
     for (const wd of g) {
       const w = tw(wd.w, size), on = t >= wd.s && t < wd.e + 0.05;
-      if (on) s += `<rect x="${x - 10}" y="${1508}" width="${w + 20}" height="${size * (S.host ? 1.16 : 0.95)}" rx="12" fill="${K.mark}"/>`;
+      if (on) s += `<rect x="${x - 10}" y="${1508}" width="${w + 20}" height="${size * (S.host || S.founder ? 1.16 : 0.95)}" rx="12" fill="${K.mark}"/>`;
       s += `<text x="${x + w / 2}" y="1568" text-anchor="middle" font-family="${BLACK}" font-size="${size}" fill="${on ? K.markInk : K.ink}">${esc(wd.w)}</text>`;
       x += w + tw(" ", size) + 10;
     }
@@ -506,7 +507,26 @@ ${GRADS()}
 // ------------------------------------------------------------ host frame: studio, slides on the screen, Marti's host at the mic
 const VIEW = { hook: [0.66, 810], flow: [0.76, 850], item: [0.8, 740], split: [0.76, 860], myth: [0.84, 800], fact: [0.84, 800], cta: [0.78, 812] };  // zoom and centre of each scene on the screen
 const CAM = { wide: [1, 960, 960], hook: [1.16, 820, 850], face: [1.5, 1150, 900], cta: [1.05, 900, 862] };                                       // zoom, look-at y, where it lands
-let STILL = "";
+let STILL = "", PHOTO = "";
+// "founder": the founder's own photo, shown as it is (no animated lips, no invented voice), slides on a screen above
+function founderFrame(t, B, total) {
+  const cur = B.reduce((a, b, i) => (t >= b.start - 0.1 ? i : a), 0), b = B[cur], f = S.founder, s = { x: 60, y: 82, w: 960, h: 716 };
+  const slide = (q, dx) => { const [vz, vy] = VIEW[q.type], up = q.type === "hook" ? 105 : 0; return `<g transform="translate(${540 + dx} ${s.y + s.h / 2}) scale(${vz * 0.92}) translate(-540 ${-vy - up})">${SCENES[q.type](t, q)}</g>`; };
+  const inK = cur ? out(seg(t, b.start - 0.1, b.start + 0.25)) : 1, slides = (inK < 1 ? slide(B[cur - 1], -s.w * inK) : "") + slide(b, s.w * (1 - inK));
+  const z = 1 + 0.05 * (t / total) + 0.02 * Math.exp(-seg(t, b.start, b.end) * 5) * (cur ? 1 : 0), k = out(seg(t, 0.7, 1.2));
+  const tag = `${f.name}  ·  ${f.role}`, pw = tw(tag, 32) + 72, cap = b.type === "hook" ? "" : caption(t, b, { mark: "#F2B544", markInk: "#0B1626", ink: "#FFFFFF" });
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${studio.defs(BRAND)}<defs>${GRADS()}
+    <clipPath id="scr"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="36"/></clipPath>
+    <linearGradient id="fTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1226"/><stop offset=".45" stop-color="#0A1226"/><stop offset="1" stop-color="#0A1226" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fBot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1226" stop-opacity="0"/><stop offset=".35" stop-color="#0A1226" stop-opacity=".86"/><stop offset=".88" stop-color="#0A1226"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="#0A1226"/>
+  <g transform="translate(540 1300) scale(${z}) translate(-540 -1300)"><image xlink:href="${PHOTO}" x="0" y="800" width="1080" height="1080"/></g>
+  <rect y="740" width="${W}" height="140" fill="url(#fTop)"/><rect y="1400" width="${W}" height="520" fill="url(#fBot)"/>
+  <rect x="${s.x - 10}" y="${s.y - 10}" width="${s.w + 20}" height="${s.h + 20}" rx="44" fill="#F2B544" opacity=".9"/>
+  <g clip-path="url(#scr)"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" fill="url(#base)"/><g transform="translate(0 -430)">${rays(540, 900, t, C.ink, 0.03)}</g>${slides}</g>${cap}
+  <g transform="translate(540 1660) scale(${k})" opacity="${k}"><rect x="${-pw / 2}" y="-34" width="${pw}" height="68" rx="34" fill="#0B1626" stroke="#F2B544" stroke-width="3"/><text y="11" text-anchor="middle" font-family="${BLACK}" font-size="32" fill="#fff">${esc(tag)}</text></g>
+  <rect x="90" y="1744" width="900" height="8" rx="4" fill="#fff" opacity=".18"/><rect x="90" y="1744" width="${900 * Math.min(1, t / total)}" height="8" rx="4" fill="#F2B544"/></svg>`;
+}
 function hostFrame(t, B, total, env) {
   const cur = B.reduce((a, b, i) => (t >= b.start - 0.1 ? i : a), 0), b = B[cur], s = P.SCREEN;
   const shot = (q) => CAM[q.cam] || CAM[q.type] || CAM.wide, from = cur ? shot(B[cur - 1]) : shot(b), to = shot(b), k = cur ? inout(seg(t, b.start - 0.1, b.start + 0.4)) : 1;
@@ -588,6 +608,10 @@ function mixAudio(dir, B, total, outFile) {
     const set = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * 1.5}" height="${H * 1.5}" viewBox="0 0 ${W} ${H}">${studio.defs(BRAND)}<defs>${GRADS()}</defs>${P.set(productPack)}</svg>`;
     STILL = "data:image/jpeg;base64," + (await sharp(Buffer.from(set)).flatten().jpeg({ quality: 92 }).toBuffer()).toString("base64");
     draw = (t) => hostFrame(t, B, total, env);
+  }
+  if (S.founder) {
+    PHOTO = "data:image/jpeg;base64," + (await sharp(path.resolve(path.dirname(pos[0]), S.founder.photo)).resize(1180, 1180).jpeg({ quality: 93 }).toBuffer()).toString("base64");
+    draw = (t) => founderFrame(t, B, total);
   }
   const still = process.argv.find((a) => a.startsWith("--still="));
   if (still) {
