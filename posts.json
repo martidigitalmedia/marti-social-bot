@@ -1223,12 +1223,12 @@
     "at": "2026-12-22T18:54+05:30"
    },
    "story_answer": {
-    "reach": 12,
+    "reach": 13,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 14,
-    "at": "2026-12-22T20:46+05:30"
+    "views": 15,
+    "at": "2026-12-23T01:23+05:30"
    },
    "reel": {
     "reach": 14,
@@ -1242,12 +1242,12 @@
     "at": "2026-12-22T20:46+05:30"
    },
    "story_cta": {
-    "reach": 5,
+    "reach": 9,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 12,
-    "at": "2026-12-22T20:46+05:30"
+    "views": 16,
+    "at": "2026-12-23T01:23+05:30"
    }
   },
   "ai_voice": true,
@@ -1471,20 +1471,20 @@
     "at": "2026-12-22T13:14+05:30"
    },
    "story_newpost": {
-    "reach": 11,
+    "reach": 12,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 16,
-    "at": "2026-12-22T20:46+05:30"
+    "views": 17,
+    "at": "2026-12-23T01:23+05:30"
    },
    "story_quiz": {
-    "reach": 5,
+    "reach": 9,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 11,
-    "at": "2026-12-22T20:46+05:30"
+    "views": 15,
+    "at": "2026-12-23T01:23+05:30"
    }
   },
   "posted": {
@@ -1582,12 +1582,12 @@
   },
   "metrics": {
    "story_teaser": {
-    "reach": 5,
+    "reach": 8,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 11,
-    "at": "2026-12-22T20:46+05:30"
+    "views": 14,
+    "at": "2026-12-23T01:23+05:30"
    }
   }
  },
