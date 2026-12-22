@@ -504,14 +504,14 @@ ${GRADS()}
 }
 
 // ------------------------------------------------------------ host frame: studio, slides on the screen, Marti's host at the mic
-const VIEW = { hook: [0.66, 810], flow: [0.76, 850], item: [0.8, 740], split: [0.76, 860], myth: [0.84, 800], fact: [0.84, 800], cta: [0.84, 830] };  // zoom and centre of each scene on the screen
+const VIEW = { hook: [0.66, 810], flow: [0.76, 850], item: [0.8, 740], split: [0.76, 860], myth: [0.84, 800], fact: [0.84, 800], cta: [0.78, 812] };  // zoom and centre of each scene on the screen
 const CAM = { wide: [1, 960, 960], hook: [1.16, 820, 850], face: [1.5, 1150, 900], cta: [1.05, 900, 862] };                                       // zoom, look-at y, where it lands
 let STILL = "";
 function hostFrame(t, B, total, env) {
   const cur = B.reduce((a, b, i) => (t >= b.start - 0.1 ? i : a), 0), b = B[cur], s = P.SCREEN;
   const shot = (q) => CAM[q.cam] || CAM[q.type] || CAM.wide, from = cur ? shot(B[cur - 1]) : shot(b), to = shot(b), k = cur ? inout(seg(t, b.start - 0.1, b.start + 0.4)) : 1;
   const push = 0.03 * seg(t, b.start, b.end + 0.3), z = lerp(from[0], to[0], k) + push, ay = lerp(from[1], to[1], k), ty = lerp(from[2], to[2], k);
-  const slide = (q, dx) => { const [vz, vy] = q.cam === "face" ? [0.6, 790] : VIEW[q.type], dy = q.cam === "face" ? 222 : 0; return `<g transform="translate(${s.x + s.w / 2 + dx} ${s.y + s.h / 2 + dy}) scale(${vz}) translate(-540 ${-vy})">${SCENES[q.type](t, q)}</g>`; };
+  const slide = (q, dx) => { const [vz, vy] = q.cam === "face" ? [0.54, 790] : VIEW[q.type], dy = q.cam === "face" ? 238 : 0; return `<g transform="translate(${s.x + s.w / 2 + dx} ${s.y + s.h / 2 + dy}) scale(${vz}) translate(-540 ${-vy})">${SCENES[q.type](t, q)}</g>`; };
   const inK = cur ? out(seg(t, b.start - 0.1, b.start + 0.25)) : 1;
   const slides = (inK < 1 ? slide(B[cur - 1], -s.w * inK) : "") + slide(b, s.w * (1 - inK));
   const talking = B.some((q) => t > q.start - 0.05 && t < q.end), m = P.mouthAt(t, b, env[cur], FPS);
@@ -524,7 +524,7 @@ function hostFrame(t, B, total, env) {
   <rect width="${W}" height="${H}" fill="#0B1428"/><g transform="translate(540 ${ty}) scale(${z}) translate(-540 ${-ay})"><image xlink:href="${STILL}" width="${W}" height="${H}"/>
     <g clip-path="url(#scr)"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" fill="url(#base)"/><g transform="translate(0 -300)">${rays(540, 900, t, C.ink, 0.03)}</g>${slides}<path d="M${s.x} ${s.y} h${s.w * 0.42} l-300 ${s.h} h${-s.w * 0.42 + 300}z" fill="#fff" opacity=".05"/></g>
     ${P.host(t, st)}${P.desk(productPack)}${P.mic(t)}</g>${cap}
-  <rect x="90" y="84" width="900" height="8" rx="4" fill="#fff" opacity=".18"/><rect x="90" y="84" width="${900 * Math.min(1, t / total)}" height="8" rx="4" fill="#F2B544"/>
+  <rect x="90" y="1744" width="900" height="8" rx="4" fill="#fff" opacity=".18"/><rect x="90" y="1744" width="${900 * Math.min(1, t / total)}" height="8" rx="4" fill="#F2B544"/>
   <text x="540" y="1700" text-anchor="middle" font-family="${SANS}" font-size="28" font-weight="800" fill="#fff" opacity=".6">@marti_digitalmedia</text></svg>`;
 }
 const productPack = (x, y, z) => productBox(x, y, z, true);
