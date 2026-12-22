@@ -1,0 +1,6 @@
+{"theme": "paper", "voice": "af_heart", "host": true, "scenes": [
+ {"type": "hook", "hero": false, "say": "Your ads are running. So where are the orders?", "show": "Ads RUNNING. No ORDERS?"},
+ {"type": "flow", "say": "Ads only bring shoppers to your listing. If the listing doesn't convince them, they leave."},
+ {"type": "item", "visual": "checklist", "headline": "Fix the LISTING first", "items": ["Photos that answer", "Size + pack in title", "Reviews handled"], "say": "So fix the listing first. Photos that answer questions. Size and pack count in the title. And reviews handled."},
+ {"type": "fact", "cam": "face", "label": "THEN", "statement": "Scale the ADS.", "say": "Do that, and then scale your ads."},
+ {"type": "cta", "follow": "Follow for more →", "say": "Not sure where yours leaks? Comment audit, and we'll check it free."}]}

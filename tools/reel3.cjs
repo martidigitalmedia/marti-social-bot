@@ -1,16 +1,21 @@
+process.env.UV_THREADPOOL_SIZE = process.env.UV_THREADPOOL_SIZE || "10";   // must be set before sharp loads
 // Reel v3: a scene kit. A script JSON lists scenes (hook, item, myth, fact, flow, split, cta); each has one
 // spoken line (free, offline Kokoro voice). The look is "kinetic editorial": huge type that slams in word by
 // word as it is spoken, highlighter swipes on key words, hand-drawn annotations, whip wipes between scenes,
 // and designed sound effects. Two themes (paper, night), so reels in a row don't look alike.
 // The hook text is on screen from frame 1. Free, no tokens, no stock.
-// Usage: node tools/reel3.cjs script.json out.mp4 [voice] [--no-voice]
+// "host": true in the script puts Marti's illustrated host at a mic in a studio, with the scenes on the screen behind her.
+// Usage: node tools/reel3.cjs script.json out.mp4 [voice] [--no-voice] [--still=1.2,5,9 (PNG frames only, for checking)]
 const fs = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
 const { spawn, execFileSync } = require("node:child_process");
 const sharp = require("sharp");
 const studio = require("./studio.cjs");
+const P = require("./presenter.cjs");
 
+const POOL = Math.max(2, Math.min(8, os.cpus().length - 4));   // frames drawn at the same time; leaves room for other work
+sharp.concurrency(1);
 const W = 1080, H = 1920, FPS = 30, GAP = 0.2;
 const BLACK = "Segoe UI Black, Segoe UI, Arial", SANS = "Segoe UI, Arial, sans-serif", SERIF = "Georgia, serif", HAND = "Segoe Print, Segoe UI, cursive";
 const THEMES = {
@@ -47,10 +52,13 @@ if (!Array.isArray(S.scenes) || S.scenes.length < 3 || S.scenes.some((s) => !KIN
 
 function makeVoice(dir, voice) {
   if (process.argv.includes("--no-voice")) return S.scenes.map((s) => +(0.35 + s.say.split(/\s+/).length / 2.7).toFixed(2));
-  const lines = path.join(dir, "lines.json");
-  fs.writeFileSync(lines, JSON.stringify(S.scenes.map((s) => s.say)));
+  const lines = path.join(dir, "lines.json"), key = path.join(dir, "voice.json"), text = JSON.stringify(S.scenes.map((s) => s.say)), id = voice + text;
+  if (fs.existsSync(key)) { const old = JSON.parse(fs.readFileSync(key, "utf8")); if (old.id === id) return old.durations; }  // same words, same voice: reuse
+  fs.writeFileSync(lines, text);
   const r = execFileSync("python", [path.join(__dirname, "voice.py"), lines, dir, voice], { encoding: "utf8" });
-  return JSON.parse(r.trim().split("\n").pop()).durations;
+  const durations = JSON.parse(r.trim().split("\n").pop()).durations;
+  fs.writeFileSync(key, JSON.stringify({ id, durations }));
+  return durations;
 }
 
 function timeline(durs) {
@@ -63,8 +71,10 @@ function timeline(durs) {
     const sum = weight.reduce((a, c) => a + c, 0), speak = b.dur - 0.1;
     let acc = 0;
     b.words = words.map((w, k) => { const ws = b.start + 0.05 + speak * (acc / sum); acc += weight[k]; return { w, s: ws, e: b.start + 0.05 + speak * (acc / sum) }; });
+    const sw = s.say.split(/\s+/), sl = sw.map((w) => w.replace(/[^\w+₹]/g, "").length + 2), ss = sl.reduce((a, c) => a + c, 0); let sa = 0;
+    b.spoken = sw.map((w, k) => { const ws = b.start + 0.05 + speak * (sa / ss); sa += sl[k]; return { w, s: ws, e: b.start + 0.05 + speak * (sa / ss) }; });
     b.groups = []; let g = [];
-    for (const wd of b.words) {
+    for (const wd of S.host ? b.spoken : b.words) {
       const len = g.map((x) => x.w).join(" ").length + wd.w.length;
       if (g.length && (g.length >= 4 || len > 22)) { b.groups.push(g); g = []; }
       g.push(wd);
@@ -117,7 +127,7 @@ function kinetic(t, words, marks, cx, top, maxW, sizes, maxLines, lead = 0.12, c
   return { svg: s, height: lines.length * lh };
 }
 
-function caption(t, b) {  // karaoke line under illustrated scenes
+function caption(t, b, K = C) {  // karaoke line under illustrated scenes
   for (let gi = 0; gi < b.groups.length; gi++) {
     const g = b.groups[gi], gs = g[0].s, next = b.groups[gi + 1];
     const end = next ? next[0].s : Math.min(b.end + 0.25, g[g.length - 1].e + 0.6);
@@ -127,8 +137,8 @@ function caption(t, b) {  // karaoke line under illustrated scenes
     const k = out(seg(t, gs - 0.05, gs + 0.1));
     for (const wd of g) {
       const w = tw(wd.w, size), on = t >= wd.s && t < wd.e + 0.05;
-      if (on) s += `<rect x="${x - 10}" y="${1508}" width="${w + 20}" height="${size * 0.95}" rx="12" fill="${C.mark}"/>`;
-      s += `<text x="${x + w / 2}" y="1568" text-anchor="middle" font-family="${BLACK}" font-size="${size}" fill="${on ? C.markInk : C.ink}">${esc(wd.w)}</text>`;
+      if (on) s += `<rect x="${x - 10}" y="${1508}" width="${w + 20}" height="${size * (S.host ? 1.16 : 0.95)}" rx="12" fill="${K.mark}"/>`;
+      s += `<text x="${x + w / 2}" y="1568" text-anchor="middle" font-family="${BLACK}" font-size="${size}" fill="${on ? K.markInk : K.ink}">${esc(wd.w)}</text>`;
       x += w + tw(" ", size) + 10;
     }
     return `<g opacity="${k}" transform="translate(0 ${12 * (1 - k)})">${s}</g>`;
@@ -424,7 +434,7 @@ Object.assign(VIS, {
     const ws = parts.map((p) => tw(p, 84) + 60), total = ws.reduce((a, c) => a + c, 0) + 16 * (parts.length - 1), sc = Math.min(1, 900 / total);
     let x = 540 - (total * sc) / 2, s = "";
     parts.forEach((p, i) => {
-      const k = seg(t, b.start + 0.2 + i * 0.22, b.start + 0.45 + i * 0.22), w = ws[i] * sc, op = /^[=÷×+\-]$/.test(p);
+      const k = seg(t, b.start + 0.2 + i * 0.22, b.start + 0.45 + i * 0.22), w = ws[i] * sc, op = /^[=÷×+\-−]$/.test(p);
       if (k > 0) s += `<g opacity="${clamp(k * 3)}" transform="translate(${x + w / 2} ${y0 + 260}) scale(${back(k) * sc})">${op ? "" : card(-ws[i] / 2, -80, ws[i], 160)}
         <text y="30" text-anchor="middle" font-family="${BLACK}" font-size="84" fill="${C.ink}">${esc(p)}</text></g>`;
       x += w + 16 * sc;
@@ -466,6 +476,14 @@ function background(t, cur) {
     <g stroke="${C.grid}" stroke-opacity="${C.gridO}" stroke-width="2">${GRID.map((i) => `<path d="M${i * 72 - off} 0V${H}"/>`).join("")}${GRID.map((i) => `<path d="M0 ${i * 72 - off}H${W}"/>`).join("")}</g>`;
 }
 
+const GRADS = () => `<linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg}"/><stop offset="1" stop-color="${C.bg2}"/></linearGradient>
+    <linearGradient id="ctaGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3A3"/><stop offset="1" stop-color="#F2B544"/></linearGradient>
+    <radialGradient id="blob"><stop offset="0" stop-color="${C.blob}" stop-opacity=".30"/><stop offset="1" stop-color="${C.blob}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="prodA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4E2"/><stop offset="1" stop-color="#F3D9B1"/></linearGradient>
+    <linearGradient id="boxWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D99040"/><stop offset="1" stop-color="#B8701F"/></linearGradient>
+    <radialGradient id="heroGlow"><stop offset="0" stop-color="#FFFFFF" stop-opacity="${C.hard ? 0.55 : 0.35}"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>`;
+
 function frame(t, B, total) {
   const cur = B.reduce((a, b, i) => (t >= b.start - 0.1 ? i : a), 0);
   // whip wipe: a band crosses the screen; the scene swaps while it covers the middle
@@ -478,18 +496,38 @@ function frame(t, B, total) {
   const scene = SCENES[b.type](t, b);
   const cap = ["item", "flow", "split"].includes(b.type) ? caption(t, b) : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${studio.defs(BRAND)}<defs>
-    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.bg}"/><stop offset="1" stop-color="${C.bg2}"/></linearGradient>
-    <linearGradient id="ctaGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3A3"/><stop offset="1" stop-color="#F2B544"/></linearGradient>
-    <radialGradient id="blob"><stop offset="0" stop-color="${C.blob}" stop-opacity=".30"/><stop offset="1" stop-color="${C.blob}" stop-opacity="0"/></radialGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <linearGradient id="prodA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4E2"/><stop offset="1" stop-color="#F3D9B1"/></linearGradient>
-    <linearGradient id="boxWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D99040"/><stop offset="1" stop-color="#B8701F"/></linearGradient>
-    <radialGradient id="heroGlow"><stop offset="0" stop-color="#FFFFFF" stop-opacity="${C.hard ? 0.55 : 0.35}"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+${GRADS()}
   </defs>${background(t, cur)}
   <g transform="translate(540 ${H / 2}) scale(${1 + punch + drift}) translate(-540 ${-H / 2})">${scene}</g>${cap}
   <rect x="90" y="96" width="900" height="8" rx="4" fill="${C.ink}" opacity=".12"/><rect x="90" y="96" width="${900 * Math.min(1, t / total)}" height="8" rx="4" fill="${C.accent}"/>
   <text x="540" y="1850" text-anchor="middle" font-family="${SANS}" font-size="26" font-weight="800" fill="${C.ink}" opacity=".45">@marti_digitalmedia</text>${wipe}</svg>`;
 }
+
+// ------------------------------------------------------------ host frame: studio, slides on the screen, Marti's host at the mic
+const VIEW = { hook: [0.66, 810], flow: [0.76, 850], item: [0.8, 740], split: [0.76, 860], myth: [0.84, 800], fact: [0.84, 800], cta: [0.84, 830] };  // zoom and centre of each scene on the screen
+const CAM = { wide: [1, 960, 960], hook: [1.16, 820, 850], face: [1.5, 1150, 900], cta: [1.05, 900, 862] };                                       // zoom, look-at y, where it lands
+let STILL = "";
+function hostFrame(t, B, total, env) {
+  const cur = B.reduce((a, b, i) => (t >= b.start - 0.1 ? i : a), 0), b = B[cur], s = P.SCREEN;
+  const shot = (q) => CAM[q.cam] || CAM[q.type] || CAM.wide, from = cur ? shot(B[cur - 1]) : shot(b), to = shot(b), k = cur ? inout(seg(t, b.start - 0.1, b.start + 0.4)) : 1;
+  const push = 0.03 * seg(t, b.start, b.end + 0.3), z = lerp(from[0], to[0], k) + push, ay = lerp(from[1], to[1], k), ty = lerp(from[2], to[2], k);
+  const slide = (q, dx) => { const [vz, vy] = q.cam === "face" ? [0.6, 790] : VIEW[q.type], dy = q.cam === "face" ? 222 : 0; return `<g transform="translate(${s.x + s.w / 2 + dx} ${s.y + s.h / 2 + dy}) scale(${vz}) translate(-540 ${-vy})">${SCENES[q.type](t, q)}</g>`; };
+  const inK = cur ? out(seg(t, b.start - 0.1, b.start + 0.25)) : 1;
+  const slides = (inK < 1 ? slide(B[cur - 1], -s.w * inK) : "") + slide(b, s.w * (1 - inK));
+  const talking = B.some((q) => t > q.start - 0.05 && t < q.end), m = P.mouthAt(t, b, env[cur], FPS);
+  // she points at the slide as it lands, then talks with her hands; on the last scene she points at the comment card
+  const point = b.cam === "face" ? 0 : P.ease(seg(t, b.start + 0.05, b.start + 0.4)) * (1 - P.ease(seg(t, b.start + (b.type === "cta" ? 9 : 1.7), b.start + (b.type === "cta" ? 10 : 2.2)))) * (b.type === "hook" ? 0 : 1);
+  const talk = P.ease(seg(t, 0, 0.35)) * (talking ? 1 : 0.8), hot = b.spoken.some((w) => isMark(w.w, []) || /[?!]$/.test(w.w) ? t > w.s - 0.15 && t < w.e + 0.1 : false);
+  const st = { mouth: m, blink: P.blinkAt(t), brow: hot ? 1 : 0.25 * point, look: -0.1 + 0.9 * point, point, talk, lead: P.ease(0.5 + 1.6 * Math.sin(t * 1.05 + 1.2)) };
+  const cap = b.type === "hook" ? "" : caption(t, b, { mark: "#F2B544", markInk: "#0B1626", ink: "#FFFFFF" });
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${studio.defs(BRAND)}<defs>${GRADS()}${P.DEFS}<clipPath id="scr"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="28"/></clipPath></defs>
+  <rect width="${W}" height="${H}" fill="#0B1428"/><g transform="translate(540 ${ty}) scale(${z}) translate(-540 ${-ay})"><image xlink:href="${STILL}" width="${W}" height="${H}"/>
+    <g clip-path="url(#scr)"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" fill="url(#base)"/><g transform="translate(0 -300)">${rays(540, 900, t, C.ink, 0.03)}</g>${slides}<path d="M${s.x} ${s.y} h${s.w * 0.42} l-300 ${s.h} h${-s.w * 0.42 + 300}z" fill="#fff" opacity=".05"/></g>
+    ${P.host(t, st)}${P.desk(productPack)}${P.mic(t)}</g>${cap}
+  <rect x="90" y="84" width="900" height="8" rx="4" fill="#fff" opacity=".18"/><rect x="90" y="84" width="${900 * Math.min(1, t / total)}" height="8" rx="4" fill="#F2B544"/>
+  <text x="540" y="1700" text-anchor="middle" font-family="${SANS}" font-size="28" font-weight="800" fill="#fff" opacity=".6">@marti_digitalmedia</text></svg>`;
+}
+const productPack = (x, y, z) => productBox(x, y, z, true);
 
 // ------------------------------------------------------------ sound: voice + beat + designed effects
 function sfxFiles(dir) {
@@ -544,14 +582,27 @@ function mixAudio(dir, B, total, outFile) {
   fs.mkdirSync(dir, { recursive: true });
   const B = timeline(makeVoice(dir, voice));
   const total = B[B.length - 1].end + 1.5;
+  let draw = (t) => frame(t, B, total);
+  if (S.host) {
+    const env = B.map((b, i) => (process.argv.includes("--no-voice") ? Array.from({ length: Math.ceil(b.dur * FPS) }, (_, f) => 0.5 + 0.5 * Math.sin(f * 0.9)) : P.envelope(path.join(dir, `line-${i}.wav`), FPS)));
+    const set = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * 1.5}" height="${H * 1.5}" viewBox="0 0 ${W} ${H}">${studio.defs(BRAND)}<defs>${GRADS()}</defs>${P.set(productPack)}</svg>`;
+    STILL = "data:image/jpeg;base64," + (await sharp(Buffer.from(set)).flatten().jpeg({ quality: 92 }).toBuffer()).toString("base64");
+    draw = (t) => hostFrame(t, B, total, env);
+  }
+  const still = process.argv.find((a) => a.startsWith("--still="));
+  if (still) {
+    await Promise.all(still.slice(8).split(",").map((x) => sharp(Buffer.from(draw(+x))).png().toFile(file.replace(/\.mp4$/, `-${x}.png`))));
+    return console.log("stills done", total.toFixed(1), JSON.stringify(B.map((b) => [b.type, +b.start.toFixed(2), +b.end.toFixed(2)])));
+  }
   const audio = path.join(dir, "mix.m4a");
   mixAudio(dir, B, total, audio);
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", `${W}x${H}`, "-r", String(FPS), "-i", "-", "-i", audio,
     "-vf", `noise=alls=4:allf=t,vignette=PI/${S.theme === "night" ? 6 : 9}`, "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "7M", "-bufsize", "14M",
     "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "copy", "-shortest", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
-  const n = Math.round(total * FPS);
+  const n = Math.round(total * FPS), ahead = [];
   for (let f = 0; f < n; f++) {
-    const buf = await sharp(Buffer.from(frame(f / FPS, B, total))).raw().toBuffer();
+    while (ahead.length < Math.min(POOL, n - f)) ahead.push(sharp(Buffer.from(draw((f + ahead.length) / FPS))).raw().toBuffer());
+    const buf = await ahead.shift();
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
   }
   ff.stdin.end();

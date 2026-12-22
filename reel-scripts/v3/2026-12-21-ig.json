@@ -1,0 +1,6 @@
+{"theme": "pop", "voice": "af_heart", "scenes": [
+ {"type": "hook", "sticker": "SELLER CHECK · PART 1", "say": "Stop. Don't cut your price yet.", "show": "STOP. Don't cut your PRICE yet."},
+ {"type": "item", "n": 1, "visual": "formula", "headline": "What do you KEEP?", "items": ["Price", "−", "Costs"], "sub": ["Marketplace fees", "Ads", "Returns"], "say": "One. Work out what you keep per order, after marketplace fees, ads and returns. A discount comes straight out of that."},
+ {"type": "item", "n": 2, "visual": "packs", "headline": "Try a VALUE pack", "items": ["Single", "Pack of 2", "Pack of 3"], "say": "Two. Try a value pack, like a pack of two. It can work better than a lower single price."},
+ {"type": "item", "n": 3, "visual": "checklist", "headline": "Before you START", "items": ["Set an end date", "Check your stock"], "say": "Three. Set an end date. And check you have stock for the extra orders."},
+ {"type": "cta", "follow": "Follow for Part 2 →", "say": "Not sure what each product earns? Comment audit, and follow for part two."}]}

@@ -16,14 +16,20 @@ LOCAL = ROOT / ".tick"               # gitignored: state and log
 LATE_MIN, AGAIN_MIN, LEADS_MIN = 5, 25, 35
 API = "https://api.github.com/repos/martidigitalmedia/marti-social-bot"
 ENV = dict(os.environ, GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="never")   # never pop up a sign-in window
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
-def git(*a, text=True):
-    r = subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, env=ENV, timeout=90,
-                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    if r.returncode:
-        raise RuntimeError(f"git {a[0]}: {r.stderr.decode('utf-8', 'replace').strip()[:300]}")
-    return r.stdout.decode("utf-8").strip() if text else r.stdout
+def git(*a):
+    p = subprocess.Popen(["git", "-C", str(ROOT), *a], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                         env=ENV, creationflags=NO_WINDOW)
+    try:
+        out, err = p.communicate(timeout=150)
+    except subprocess.TimeoutExpired:   # stop git and the helpers it started, or they would hang around for good
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True, creationflags=NO_WINDOW)
+        raise RuntimeError(f"git {a[0]} took too long")
+    if p.returncode:
+        raise RuntimeError(f"git {a[0]}: {err.decode('utf-8', 'replace').strip()[:300]}")
+    return out.decode("utf-8").strip()
 
 
 def log(msg):
