@@ -511,14 +511,14 @@
   },
   "metrics": {
    "feed": {
-    "reach": 34,
+    "reach": 40,
     "saved": 0,
     "shares": 0,
-    "likes": 7,
+    "likes": 8,
     "comments": 0,
-    "total_interactions": 7,
-    "views": 75,
-    "at": "2026-12-21T13:06+05:30"
+    "total_interactions": 9,
+    "views": 83,
+    "at": "2026-12-22T12:10+05:30"
    }
   }
  },
@@ -685,15 +685,15 @@
     "at": "2026-12-19T23:08+05:30"
    },
    "reel": {
-    "reach": 56,
+    "reach": 64,
     "saved": 0,
     "shares": 0,
-    "likes": 8,
+    "likes": 9,
     "comments": 0,
-    "total_interactions": 8,
-    "views": 76,
-    "ig_reels_avg_watch_time": 4796,
-    "at": "2026-12-21T13:06+05:30"
+    "total_interactions": 10,
+    "views": 84,
+    "ig_reels_avg_watch_time": 4546,
+    "at": "2026-12-22T12:10+05:30"
    },
    "story_cta": {
     "reach": 23,
@@ -1018,14 +1018,14 @@
     "at": "2026-12-20T15:07+05:30"
    },
    "feed": {
-    "reach": 21,
+    "reach": 30,
     "saved": 0,
     "shares": 1,
-    "likes": 6,
+    "likes": 8,
     "comments": 0,
-    "total_interactions": 7,
-    "views": 56,
-    "at": "2026-12-21T13:06+05:30"
+    "total_interactions": 10,
+    "views": 69,
+    "at": "2026-12-22T12:10+05:30"
    },
    "story_newpost": {
     "reach": 19,
@@ -1044,12 +1044,12 @@
     "at": "2026-12-21T23:14+05:30"
    },
    "story_answer": {
-    "reach": 22,
+    "reach": 24,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 34,
-    "at": "2026-12-22T03:09+05:30"
+    "views": 38,
+    "at": "2026-12-22T12:10+05:30"
    },
    "reel": {
     "reach": 13,
@@ -1063,12 +1063,12 @@
     "at": "2026-12-21T23:14+05:30"
    },
    "story_cta": {
-    "reach": 13,
+    "reach": 16,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 16,
-    "at": "2026-12-22T03:09+05:30"
+    "views": 20,
+    "at": "2026-12-22T12:10+05:30"
    }
   }
  },
@@ -1158,6 +1158,11 @@
     "at": "2026-12-21T19:21+05:30",
     "id": "18100085501702156",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4057075201905072585"
+   },
+   "story_answer": {
+    "at": "2026-12-22T12:09+05:30",
+    "id": "17975176446240882",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4057582631226555874"
    }
   },
   "posted": {
@@ -1177,20 +1182,20 @@
     "at": "2026-12-21T16:27+05:30"
    },
    "story_newpost": {
-    "reach": 18,
+    "reach": 20,
     "replies": 0,
     "shares": 0,
     "total_interactions": 1,
-    "views": 29,
-    "at": "2026-12-22T03:09+05:30"
+    "views": 32,
+    "at": "2026-12-22T12:10+05:30"
    },
    "story_quiz": {
-    "reach": 12,
+    "reach": 14,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 14,
-    "at": "2026-12-22T03:09+05:30"
+    "views": 19,
+    "at": "2026-12-22T12:10+05:30"
    }
   }
  },
@@ -1361,6 +1366,21 @@
     "at": "2026-12-21T19:21+05:30",
     "id": "18447821344182604",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4057075286319405901"
+   },
+   "fb_feed": {
+    "at": "2026-12-22T12:09+05:30",
+    "id": "1584804184706365_122109741525577480",
+    "link": "https://www.facebook.com/1584804184706365_122109741525577480"
+   },
+   "story_newpost": {
+    "at": "2026-12-22T12:10+05:30",
+    "id": "17961524079309642",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4057582960353578257"
+   },
+   "fb_story_newpost": {
+    "at": "2026-12-22T12:10+05:30",
+    "id": "1172955641996207",
+    "link": "https://www.facebook.com/1584804184706365"
    }
   },
   "ai_voice": true,
@@ -1368,13 +1388,18 @@
   "reel_script": "reel-scripts/2026-12-22-ig.json",
   "metrics": {
    "story_teaser": {
-    "reach": 11,
+    "reach": 13,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 13,
-    "at": "2026-12-22T03:09+05:30"
+    "views": 18,
+    "at": "2026-12-22T12:10+05:30"
    }
+  },
+  "posted": {
+   "at": "2026-12-22T12:09+05:30",
+   "id": "18036382583925959",
+   "link": "https://www.instagram.com/p/DhPbcPHjfbx/"
   }
  },
  {
@@ -1384,7 +1409,12 @@
   "theme": "One marketplace first",
   "image": null,
   "caption": "One marketplace done well beats five done badly.\n\nA lot of new D2C brands want to launch everywhere at once: Amazon, Flipkart, Myntra or Nykaa, Blinkit, Zepto, Instamart. It feels like more reach. In practice it usually means:\n\n• Listings copied across platforms without being adapted to each one\n• Stock split thin, so every channel runs out at some point\n• Ad budgets spread so small that nothing gets enough data to learn from\n• Nobody with the time to look at the numbers of any single channel properly\n\nThe way I think about it: pick the one marketplace where your buyers already shop, get the listing, pricing, stock and ads working there, and learn what your customers respond to. Then take those lessons to the next platform.\n\nIt's slower for the first few months and much calmer after that.\n\nIf you sell on several platforms today, which one gets most of your attention, and is it the one that earns the most?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
-  "hashtags": "#d2c #ecommerce #marketplace"
+  "hashtags": "#d2c #ecommerce #marketplace",
+  "posted": {
+   "at": "2026-12-22T12:10+05:30",
+   "id": "urn:li:share:7541029758969552896",
+   "link": "https://www.linkedin.com/feed/update/urn:li:share:7541029758969552896/"
+  }
  },
  {
   "id": "2026-12-23-ig",
