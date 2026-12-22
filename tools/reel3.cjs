@@ -17,6 +17,10 @@ const P = require("./presenter.cjs");
 const POOL = Math.max(2, Math.min(8, os.cpus().length - 4));   // frames drawn at the same time; leaves room for other work
 sharp.concurrency(1);
 try { os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL); } catch {}   // a render never slows the posting backup or other work
+// Posting comes first (founder's rule, 22 Dec 2026): rendering waits from 5 minutes before to 35 minutes after each posting time (IST)
+const SLOTS = [420, 540, 750, 1125];   // 7:00, 9:00, 12:30, 18:45
+const posting = (ms) => { const m = Math.floor(ms / 60000 + 330) % 1440; return SLOTS.some((x) => m >= x - 5 && m < x + 35); };
+async function postingFirst() { while (posting(Date.now())) await new Promise((r) => setTimeout(r, 30000)); }
 const W = 1080, H = 1920, FPS = 30, GAP = 0.2;
 const BLACK = "Segoe UI Black, Segoe UI, Arial", SANS = "Segoe UI, Arial, sans-serif", SERIF = "Georgia, serif", HAND = "Segoe Print, Segoe UI, cursive";
 const THEMES = {
@@ -600,6 +604,7 @@ function mixAudio(dir, B, total, outFile) {
   const file = path.resolve(pos[1] || "reel3.mp4"), voice = pos[2] || S.voice || "af_heart";
   const dir = path.join(os.tmpdir(), "marti-reel3-" + path.basename(file, ".mp4"));
   fs.mkdirSync(dir, { recursive: true });
+  await postingFirst();
   const B = timeline(makeVoice(dir, voice));
   const total = B[B.length - 1].end + 1.5;
   let draw = (t) => frame(t, B, total);
@@ -625,6 +630,7 @@ function mixAudio(dir, B, total, outFile) {
     "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "copy", "-shortest", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
   const n = Math.round(total * FPS), ahead = [];
   for (let f = 0; f < n; f++) {
+    if (f % 15 === 0) await postingFirst();
     while (ahead.length < Math.min(POOL, n - f)) ahead.push(sharp(Buffer.from(draw((f + ahead.length) / FPS))).raw().toBuffer());
     const buf = await ahead.shift();
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
