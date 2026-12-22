@@ -1,0 +1,47 @@
+name: Clock
+
+# GitHub's own scheduler skips many runs. This keeps time without it: a run waits in the "clock" environment
+# (Settings > Environments > clock > Wait timer: 30 minutes; waiting uses no machine), then starts the posting and
+# replier bots and the next clock run. Until that timer is set it starts the bots once and stops, so it can never
+# spin in a fast loop. The schedule below only restarts the clock if it has stopped.
+on:
+  schedule:
+    - cron: "3,33 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  restart:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start the clock if it is not running
+        run: |
+          n=$(gh api "repos/$GH_REPO/actions/workflows/clock.yml/runs?event=workflow_dispatch&per_page=10" \
+              --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          echo "clock runs active: $n"
+          if [ "$n" = "0" ]; then gh workflow run clock.yml --ref main; fi
+
+  tick:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: clock
+    steps:
+      - name: Start the bots, then the next tick
+        run: |
+          gh workflow run post.yml --ref main -f mode=post
+          gh workflow run leads.yml --ref main
+          created=$(gh api "repos/$GH_REPO/actions/runs/${{ github.run_id }}" --jq .created_at)
+          waited=$(( $(date +%s) - $(date -d "$created" +%s) ))
+          echo "waited ${waited}s"
+          if [ "$waited" -ge 600 ]; then
+            gh workflow run clock.yml --ref main
+          else
+            echo "No wait timer set on the clock environment yet, so the clock stops here."
+          fi

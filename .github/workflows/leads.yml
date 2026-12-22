@@ -3,6 +3,8 @@ name: Catch AUDIT leads
 on:
   schedule:
     - cron: "10,40 * * * *"   # every 30 minutes
+  push:
+    branches: [tick-leads]   # tools/tick.py asks for a run when GitHub's scheduler falls behind
   workflow_dispatch:
 
 permissions:
@@ -16,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main   # always the newest queue: a run that waited in line must see what the run before it posted
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"

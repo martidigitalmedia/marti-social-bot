@@ -18,7 +18,7 @@ on:
   # scheduler (it skipped most runs on 21 Dec). Pushes made by the bot itself never trigger this (GitHub rule),
   # so there is no loop, and a run only publishes what is already due.
   push:
-    branches: [main]
+    branches: [main, tick-post]   # tick-post: tools/tick.py on the founder's PC asks for a run when a post is late
   workflow_dispatch:
     inputs:
       mode:
@@ -36,6 +36,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main   # always the newest queue: a run that waited in line must see what the run before it posted
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -47,7 +49,9 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MODE: ${{ github.event.inputs.mode || (github.event.schedule == '30 12 * * *' && 'preview') || (github.event.schedule == '45 14 * * 0' && 'report') || 'post' }}
-        run: python bot/post.py "$MODE"
+        run: |
+          export GITHUB_SHA=$(git rev-parse HEAD)   # media links point at the main commit we checked out
+          python bot/post.py "$MODE"
       - name: Save what was posted
         if: always()
         run: |

@@ -1,0 +1,91 @@
+"""Backup trigger: if GitHub's scheduler is late, ask it for a run. Free, no tokens, no AI.
+
+Windows Task Scheduler runs this every 10 minutes while the PC is on (task "Marti posting backup").
+It reads the live queue from GitHub. If a post is more than 5 minutes late it pushes an empty commit to the
+branch tick-post, which starts the posting bot; if the AUDIT replier has not run for 35 minutes, tick-leads does
+the same for it. It never publishes anything itself, and it never touches the main branch or the working files.
+
+  python tools/tick.py          one check (what the scheduled task runs)
+  python tools/tick.py --dry    show what it would do, change nothing
+"""
+import datetime as dt, json, os, subprocess, sys, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LOCAL = ROOT / ".tick"               # gitignored: state and log
+LATE_MIN, AGAIN_MIN, LEADS_MIN = 5, 25, 35
+API = "https://api.github.com/repos/martidigitalmedia/marti-social-bot"
+ENV = dict(os.environ, GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="never")   # never pop up a sign-in window
+
+
+def git(*a, text=True):
+    r = subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, env=ENV, timeout=90,
+                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if r.returncode:
+        raise RuntimeError(f"git {a[0]}: {r.stderr.decode('utf-8', 'replace').strip()[:300]}")
+    return r.stdout.decode("utf-8").strip() if text else r.stdout
+
+
+def log(msg):
+    LOCAL.mkdir(exist_ok=True)
+    f = LOCAL / "tick.log"
+    old = f.read_text(encoding="utf-8").splitlines()[-400:] if f.exists() else []
+    f.write_text("\n".join(old + [f"{dt.datetime.now():%Y-%m-%d %H:%M} {msg}"]) + "\n", encoding="utf-8")
+    if sys.stdout:
+        print(msg)
+
+
+def late_jobs(posts, now):
+    os.environ.setdefault("FB_PAGE_TOKEN", "present")    # only tells the bot's rules that these channels are on
+    os.environ.setdefault("LINKEDIN_TOKEN", "present")
+    sys.path.insert(0, str(ROOT / "bot"))
+    import post
+    cut = now - dt.timedelta(minutes=LATE_MIN)
+    jobs = [(p, k) for p, k in post.due_jobs(posts, cut)]
+    if post.li_recent(posts, now):   # the bot is keeping LinkedIn posts 90 minutes apart on purpose
+        jobs = [(p, k) for p, k in jobs if not (k.startswith("li_") or p.get("platform") == "linkedin")]
+    return [f"{p['id']}/{k}" for p, k in jobs]
+
+
+def last_run_age(workflow):
+    req = urllib.request.Request(f"{API}/actions/workflows/{workflow}/runs?per_page=1", headers={"User-Agent": "marti-tick"})
+    runs = json.load(urllib.request.urlopen(req, timeout=20))["workflow_runs"]
+    if not runs:
+        return 1e9
+    t = dt.datetime.fromisoformat(runs[0]["created_at"].replace("Z", "+00:00"))
+    return (dt.datetime.now(dt.timezone.utc) - t).total_seconds() / 60
+
+
+def tick(branch, why):
+    c = git("commit-tree", "origin/main^{tree}", "-p", "origin/main", "-m", f"tick: {why[:150]}")
+    git("push", "--quiet", "--force", "origin", f"{c}:refs/heads/{branch}")
+
+
+def main():
+    dry = "--dry" in sys.argv
+    git("fetch", "--quiet", "origin", "main")
+    posts = json.loads(git("show", "origin/main:posts.json"))
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
+    late = late_jobs(posts, now)
+    if late:
+        age = last_run_age("post.yml")
+        if age < AGAIN_MIN:
+            log(f"late: {', '.join(late)}; a run started {age:.0f} min ago, waiting")
+        else:
+            if not dry:
+                tick("tick-post", ", ".join(late))
+            log(f"{'would start' if dry else 'started'} the posting bot for {', '.join(late)}")
+    elif dry:
+        log("nothing late")
+    age = last_run_age("leads.yml")
+    if age > LEADS_MIN:
+        if not dry:
+            tick("tick-leads", f"last run {age:.0f} min ago")
+        log(f"{'would start' if dry else 'started'} the replier (last run {age:.0f} min ago)")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:   # offline, asleep mid-run...: the next check in 10 minutes tries again
+        log(f"skipped: {str(e)[:300]}")
