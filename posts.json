@@ -873,15 +873,15 @@
     "at": "2026-12-21T00:21+05:30"
    },
    "reel": {
-    "reach": 67,
+    "reach": 75,
     "saved": 0,
     "shares": 0,
-    "likes": 4,
+    "likes": 6,
     "comments": 1,
-    "total_interactions": 6,
-    "views": 94,
-    "ig_reels_avg_watch_time": 3892,
-    "at": "2026-12-21T23:14+05:30"
+    "total_interactions": 9,
+    "views": 103,
+    "ig_reels_avg_watch_time": 3810,
+    "at": "2026-12-22T20:46+05:30"
    },
    "story_cta": {
     "reach": 26,
@@ -1052,15 +1052,15 @@
     "at": "2026-12-22T12:56+05:30"
    },
    "reel": {
-    "reach": 13,
+    "reach": 23,
     "saved": 0,
     "shares": 0,
-    "likes": 4,
+    "likes": 6,
     "comments": 0,
-    "total_interactions": 4,
-    "views": 24,
-    "ig_reels_avg_watch_time": 6153,
-    "at": "2026-12-21T23:14+05:30"
+    "total_interactions": 7,
+    "views": 48,
+    "ig_reels_avg_watch_time": 5508,
+    "at": "2026-12-22T20:46+05:30"
    },
    "story_cta": {
     "reach": 19,
@@ -1223,12 +1223,31 @@
     "at": "2026-12-22T18:54+05:30"
    },
    "story_answer": {
-    "reach": 10,
+    "reach": 12,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 10,
-    "at": "2026-12-22T18:54+05:30"
+    "views": 14,
+    "at": "2026-12-22T20:46+05:30"
+   },
+   "reel": {
+    "reach": 14,
+    "saved": 0,
+    "shares": 0,
+    "likes": 3,
+    "comments": 0,
+    "total_interactions": 4,
+    "views": 42,
+    "ig_reels_avg_watch_time": 12759,
+    "at": "2026-12-22T20:46+05:30"
+   },
+   "story_cta": {
+    "reach": 5,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "views": 12,
+    "at": "2026-12-22T20:46+05:30"
    }
   },
   "ai_voice": true,
@@ -1452,12 +1471,20 @@
     "at": "2026-12-22T13:14+05:30"
    },
    "story_newpost": {
-    "reach": 9,
+    "reach": 11,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "views": 16,
+    "at": "2026-12-22T20:46+05:30"
+   },
+   "story_quiz": {
+    "reach": 5,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
     "views": 11,
-    "at": "2026-12-22T18:54+05:30"
+    "at": "2026-12-22T20:46+05:30"
    }
   },
   "posted": {
@@ -1551,6 +1578,16 @@
     "at": "2026-12-22T18:54+05:30",
     "id": "18044329619850354",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4057786331585756879"
+   }
+  },
+  "metrics": {
+   "story_teaser": {
+    "reach": 5,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "views": 11,
+    "at": "2026-12-22T20:46+05:30"
    }
   }
  },
