@@ -9,10 +9,11 @@ if something blocks you, stop and explain what happened in your final message.
 3. Find the last scheduled date in `posts.json`. If posts already exist for **10 or more days ahead of today**, stop: the queue is full.
 4. Otherwise add the next **7 days** of posts after the last scheduled date, following the weekly mix and the growth rules in CONTENT-RULES.md (one Instagram post every day, one LinkedIn post every weekday; first look at the last 14 days' metrics to see which themes won). Append them to `posts.json`, keeping its format. Every Instagram `list`, `mythfact` or `formula` post must also get a `story_quiz` (see CONTENT-RULES.md). Do not set `style` yourself.
 5. `node tools/build.cjs` renders, for every new Instagram post, the swipe carousel, the reel and the stories into `media/<id>/`, choosing the style for that week (style test: navy + gold and topic colours alternate weekly). Each reel takes about a minute. For `hero`/`founder` posts it renders nothing: run `node tools/render.cjs` for those (single image in `images/`). Open slide 1, one middle slide, `story-teaser.jpg` and `story-answer.jpg` of every new post and check nothing is cut off or crowded; if something is, shorten the text and run `node tools/build.cjs <id>` again.
+   **Then replace each new reel with a v4 reel.** Read `REEL-STANDARD.md`, write `reel-scripts/v4/<id>.json` for every new Instagram post that has slides, and follow the five steps under "Make one". Each reel must pass `python tools/check-reel.py` with its video. Vary the hook style through the week (problem, contradiction, question, myth). If a v4 reel cannot be made, keep the one from `build.cjs`: a post must never go out without its reel, and never late.
 6. `python bot/post.py check` must report 0 problems.
 7. Commit and push:
    ```
-   git add posts.json images media
+   git add posts.json images media reel-scripts
    git -c user.name=martidigitalmedia -c user.email=martidigitalmedia@gmail.com commit -m "Content: week of <first date>"
    git push
    ```

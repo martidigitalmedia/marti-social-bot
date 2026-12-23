@@ -1,0 +1,9 @@
+{
+ "scenes": [
+  { "type": "hook", "say": "Your product is good. So why can't buyers find it?", "lines": ["Good product.", "So why can’t", "*buyers find it?*"], "visual": "search", "query": "ragi cookies for kids", "empty": true },
+  { "type": "step", "bg": "blue", "say": "You write what you call it. They type what they need.", "lines": ["Use the words", "*they type.*"], "visual": "search", "query": "ragi cookies", "items": ["ragi cookies for kids", "ragi cookies no maida", "ragi cookies sugar free"], "note": "Example suggestions" },
+  { "type": "step", "bg": "green", "say": "Find those words in the search bar, and in your reviews.", "lines": ["They’re in your", "*reviews.*"], "visual": "reviews", "items": ["Finally ==ragi cookies for kids== that aren’t hard!", "Bought it because it has ==no maida==.", "Perfect ==school snack==."], "note": "Example reviews" },
+  { "type": "step", "bg": "amber", "say": "Then put them in your title. Naturally.", "lines": ["Now fix your", "*title.*"], "visual": "title", "before": "Healthy Cookies 200 g", "after": "Ragi Cookies for Kids, No Maida, 200 g", "note": "Example listing" },
+  { "type": "cta", "say": "Follow Marti. One seller fix, every single day.", "lines": ["One seller fix.", "*Every day.*"] }
+ ]
+}

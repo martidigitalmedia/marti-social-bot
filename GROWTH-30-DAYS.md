@@ -26,11 +26,12 @@
 
 | Lever | What we do | Owner |
 |---|---|---|
+| Reels v4 (from 23 Dec) | Hook, pain, fix, follow, as in `REEL-STANDARD.md`. Follow is the main ask on all three platforms; AUDIT is second. Replaces v3 once the founder approves the look. | Bot |
 | Reels v3 | One a day. Rotate the paper and night themes and five scene kits. Run each idea as a numbered **series** ("Seller Check · Part N") and end every reel with "Follow for Part N+1". | Bot |
 | Carousels | Save-worthy checklists ending with "Send this to your co-founder". | Bot |
 | Stories | A daily quiz or poll, a reel teaser and the audit offer. | Bot |
 | Trial Reels | Test 2 hooks a week with non-followers, then post the winner to the main feed. | Bot (next build) |
-| Collab posts | Co-post with Neralu and later clients (with their OK), so we reach their followers too. | Founder approves |
+| Collab posts | Co-post with clients (only with their written OK), so we reach their followers too. | Founder approves |
 | Comments | 15 minutes a day of real comments on big D2C and e-commerce accounts. | Founder |
 | LinkedIn | Founder posts from their personal profile, and the company Page reshares. Invite connections to follow the Page (monthly credits). Post PDF document carousels (the top LinkedIn format). | Founder + bot |
 

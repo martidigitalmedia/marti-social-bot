@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1024" height="1024">
+    <defs>
+      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f6d58e"/>
+        <stop offset="0.55" stop-color="#e8b04b"/>
+        <stop offset="1" stop-color="#d99b2b"/>
+      </linearGradient>
+      <linearGradient id="comet" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="61" y2="0">
+        <stop offset="0" stop-color="#e8b04b" stop-opacity="0"/>
+        <stop offset="0.55" stop-color="#e8b04b" stop-opacity="0.9"/>
+        <stop offset="1" stop-color="#f6d58e"/>
+      </linearGradient>
+      <mask id="cross" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+        <rect width="64" height="64" fill="#fff"/>
+        <path d="M3 34 A29 9.5 0 0 0 61 34" transform="rotate(-18 32 34)" stroke="#000" stroke-width="7.5" fill="none"/>
+      </mask>
+    </defs>
+    <path d="M3 34 A29 9.5 0 0 1 61 34" transform="rotate(-18 32 34)" stroke="url(#gold)" stroke-opacity="0.4" stroke-width="2.4" fill="none"/>
+    <path d="M19 46 V21 L32 35 L45 21 V46" stroke="url(#gold)" stroke-width="7.5" fill="none"
+          stroke-miterlimit="10" mask="url(#cross)"/>
+    <path d="M3 34 A29 9.5 0 0 0 61 34" transform="rotate(-18 32 34)" stroke="url(#comet)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <g transform="rotate(-18 32 34)"><circle cx="61" cy="34" r="3.7" fill="#fff1cf"/></g></svg>

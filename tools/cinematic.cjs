@@ -1,4 +1,4 @@
-// Cinematic reel prototype: "listing makeover" in the Neralu v4 style (depth, light, camera moves,
+// Cinematic reel prototype: "listing makeover" in our premium website style (depth, light, camera moves,
 // line-mask type reveals), rendered frame by frame in code with sharp and ffmpeg. Free, no AI, no stock.
 // The product is a clearly labelled EXAMPLE (same fictional "Ragi Cookies" as the listing checker).
 // Usage: node tools/cinematic.cjs [out.mp4]

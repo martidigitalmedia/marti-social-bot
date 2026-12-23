@@ -42,6 +42,9 @@ So write **one Instagram post for every day** (each with slides, reel and storie
 
 Rotate topics so no theme repeats within 4 weeks (check the last 30 entries in posts.json).
 
+## Reels
+**Every reel follows [REEL-STANDARD.md](REEL-STANDARD.md)**: hook, pain, fix, follow. It must pass `tools/check-reel.py`. The first goal of every reel is new followers on all three platforms; the AUDIT line comes second.
+
 ## Growth rules (how posts win new followers)
 Posting alone doesn't bring followers; posts must be worth saving and sharing with someone new. For every post:
 - **Hook first.** Slide 1 and the first caption line name one specific seller problem in under 10 words ("Why your listing gets clicks but no orders"). No greetings, no brand name first. The reel shows the same hook in its first 2 seconds.
@@ -50,7 +53,7 @@ Posting alone doesn't bring followers; posts must be worth saving and sharing wi
 - **Ask a question** in the caption body that is easy to answer in a word ("Which marketplace do you sell on?"), so people comment.
 - **Seasonal topics.** Tie posts to what Indian sellers are preparing for: Republic Day sales (January), Valentine's Day, Holi, end-of-season sales, Prime Day, the big festive sales (Great Indian Festival, Big Billion Days), Diwali. Talk about preparing (stock, listings, ads budget) and say "check the platform's announced dates"; never state a sale date unless it has been announced.
 - **Hashtags:** at most **5** (Instagram's hard limit since Dec 2025; the bot drops extras, brand tag first). Use 3 to 5 specific ones, e.g. #AmazonSeller #FlipkartSeller #EcommerceIndia #D2CIndia #QuickCommerce. Hashtags help search, not reach: put the real keywords in the caption's first line too. No banned or unrelated trending tags.
-- **2027 reach rules (Instagram and Meta, from their own creator guidance):** sends and watch time rank highest, so every post needs a line worth sending ("Send this to a friend who sells on Amazon"). Original work only: never repost or reuse stock templates, accounts that post unoriginal carousels lose recommendations. Reels: hook in the first 2 seconds, 30 to 90 seconds.
+- **2027 reach rules (Instagram and Meta, from their own creator guidance):** sends and watch time rank highest, so every post needs a line worth sending ("Send this to a friend who sells on Amazon"). Original work only: never repost or reuse stock templates, accounts that post unoriginal carousels lose recommendations. Reels: hook in the first 2 seconds, length as in REEL-STANDARD.md.
 - **LinkedIn:** links in the post text cost reach, so the bot puts the audit link in its own first comment. Never write a URL in a LinkedIn caption.
 - **Learn from the numbers.** Before writing, read the `metrics` of posts from the last 14 days in posts.json. Rank by (saved + shares) ÷ reach, then by reach. Write more posts like the top 2 themes and fewer like the bottom 2, and say which in your final message. Never copy a post; vary the angle.
 
