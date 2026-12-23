@@ -10,7 +10,7 @@
   "2026-12-23": 36
  },
  "facebook_check": {
-  "at": "2026-12-23T06:45+05:30",
+  "at": "2026-12-23T12:30+05:30",
   "items": [
    {
     "post": "2026-12-18-ig",
@@ -115,9 +115,23 @@
     "status_type": "added_photos",
     "permalink_url": "https://www.facebook.com/122109391989577480/posts/122109741525577480",
     "created_time": "2026-12-22T06:39:55+0000"
+   },
+   {
+    "post": "2026-12-23-ig",
+    "key": "fb_feed",
+    "id": "1584804184706365_122110226991577480",
+    "is_published": true,
+    "status_type": "added_photos",
+    "permalink_url": "https://www.facebook.com/122109391989577480/posts/122110226991577480",
+    "created_time": "2026-12-23T06:59:55+0000"
    }
   ],
   "page_timeline": [
+   {
+    "id": "1584804184706365_122110226991577480",
+    "created_time": "2026-12-23T06:59:55+0000",
+    "status_type": "added_photos"
+   },
    {
     "id": "1584804184706365_122109863397577480",
     "created_time": "2026-12-22T13:22:34+0000",
@@ -162,11 +176,6 @@
     "id": "1584804184706365_122108724657577480",
     "created_time": "2026-12-20T06:49:47+0000",
     "status_type": "added_photos"
-   },
-   {
-    "id": "1584804184706365_122108535543577480",
-    "created_time": "2026-12-19T17:37:55+0000",
-    "status_type": "added_video"
    }
   ]
  }

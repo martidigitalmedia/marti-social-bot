@@ -518,7 +518,7 @@
     "comments": 0,
     "total_interactions": 9,
     "views": 83,
-    "at": "2026-12-22T12:10+05:30"
+    "at": "2026-12-23T12:30+05:30"
    }
   }
  },
@@ -658,7 +658,7 @@
     "comments": 0,
     "total_interactions": 9,
     "views": 106,
-    "at": "2026-12-22T16:04+05:30"
+    "at": "2026-12-23T12:30+05:30"
    },
    "story_newpost": {
     "reach": 8,
@@ -691,9 +691,9 @@
     "likes": 9,
     "comments": 0,
     "total_interactions": 10,
-    "views": 84,
-    "ig_reels_avg_watch_time": 4546,
-    "at": "2026-12-22T12:10+05:30"
+    "views": 85,
+    "ig_reels_avg_watch_time": 4505,
+    "at": "2026-12-23T12:30+05:30"
    },
    "story_cta": {
     "reach": 23,
@@ -846,7 +846,7 @@
     "comments": 0,
     "total_interactions": 9,
     "views": 102,
-    "at": "2026-12-22T16:04+05:30"
+    "at": "2026-12-23T12:30+05:30"
    },
    "story_newpost": {
     "reach": 27,
@@ -1025,7 +1025,7 @@
     "comments": 0,
     "total_interactions": 10,
     "views": 69,
-    "at": "2026-12-22T12:10+05:30"
+    "at": "2026-12-23T12:30+05:30"
    },
    "story_newpost": {
     "reach": 19,
@@ -1197,14 +1197,14 @@
   },
   "metrics": {
    "feed": {
-    "reach": 23,
+    "reach": 26,
     "saved": 0,
     "shares": 0,
     "likes": 5,
     "comments": 0,
     "total_interactions": 7,
-    "views": 62,
-    "at": "2026-12-22T12:55+05:30"
+    "views": 67,
+    "at": "2026-12-23T12:30+05:30"
    },
    "story_newpost": {
     "reach": 20,
@@ -1242,12 +1242,12 @@
     "at": "2026-12-22T20:46+05:30"
    },
    "story_cta": {
-    "reach": 9,
+    "reach": 11,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 16,
-    "at": "2026-12-23T06:45+05:30"
+    "views": 18,
+    "at": "2026-12-23T12:30+05:30"
    }
   },
   "ai_voice": true,
@@ -1277,14 +1277,14 @@
   },
   "metrics": {
    "feed": {
-    "reach": 12,
+    "reach": 15,
     "saved": 0,
     "shares": 0,
     "likes": 3,
     "comments": 0,
     "total_interactions": 4,
-    "views": 18,
-    "at": "2026-12-22T16:04+05:30"
+    "views": 22,
+    "at": "2026-12-23T12:30+05:30"
    }
   }
  },
@@ -1311,14 +1311,14 @@
   },
   "metrics": {
    "feed": {
-    "reach": 14,
+    "reach": 15,
     "saved": 0,
     "shares": 0,
     "likes": 4,
     "comments": 0,
     "total_interactions": 5,
-    "views": 26,
-    "at": "2026-12-22T16:04+05:30"
+    "views": 27,
+    "at": "2026-12-23T12:30+05:30"
    }
   }
  },
@@ -1345,14 +1345,14 @@
   },
   "metrics": {
    "feed": {
-    "reach": 19,
+    "reach": 20,
     "saved": 0,
     "shares": 0,
     "likes": 5,
     "comments": 0,
     "total_interactions": 6,
-    "views": 33,
-    "at": "2026-12-22T16:04+05:30"
+    "views": 35,
+    "at": "2026-12-23T12:30+05:30"
    }
   }
  },
@@ -1446,6 +1446,11 @@
     "at": "2026-12-22T18:54+05:30",
     "id": "18663902395031119",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4057786214396866777"
+   },
+   "story_answer": {
+    "at": "2026-12-23T12:29+05:30",
+    "id": "18112501184338047",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4058317573549269628"
    }
   },
   "ai_voice": true,
@@ -1461,14 +1466,14 @@
     "at": "2026-12-22T18:54+05:30"
    },
    "feed": {
-    "reach": 3,
+    "reach": 12,
     "saved": 0,
     "shares": 0,
-    "likes": 2,
+    "likes": 3,
     "comments": 0,
-    "total_interactions": 2,
-    "views": 10,
-    "at": "2026-12-22T13:14+05:30"
+    "total_interactions": 3,
+    "views": 27,
+    "at": "2026-12-23T12:30+05:30"
    },
    "story_newpost": {
     "reach": 12,
@@ -1479,12 +1484,12 @@
     "at": "2026-12-23T06:45+05:30"
    },
    "story_quiz": {
-    "reach": 9,
+    "reach": 11,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 15,
-    "at": "2026-12-23T06:45+05:30"
+    "views": 17,
+    "at": "2026-12-23T12:30+05:30"
    }
   },
   "posted": {
@@ -1578,17 +1583,37 @@
     "at": "2026-12-22T18:54+05:30",
     "id": "18044329619850354",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4057786331585756879"
+   },
+   "fb_feed": {
+    "at": "2026-12-23T12:29+05:30",
+    "id": "1584804184706365_122110226991577480",
+    "link": "https://www.facebook.com/1584804184706365_122110226991577480"
+   },
+   "story_newpost": {
+    "at": "2026-12-23T12:30+05:30",
+    "id": "18662922250020979",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4058317827060051297"
+   },
+   "fb_story_newpost": {
+    "at": "2026-12-23T12:30+05:30",
+    "id": "1837047677554028",
+    "link": "https://www.facebook.com/1584804184706365"
    }
   },
   "metrics": {
    "story_teaser": {
-    "reach": 8,
+    "reach": 10,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 14,
-    "at": "2026-12-23T06:45+05:30"
+    "views": 16,
+    "at": "2026-12-23T12:30+05:30"
    }
+  },
+  "posted": {
+   "at": "2026-12-23T12:29+05:30",
+   "id": "18237280438334042",
+   "link": "https://www.instagram.com/p/DhSCjfjnCO8/"
   }
  },
  {
@@ -1598,7 +1623,12 @@
   "theme": "The first 90 days",
   "image": null,
   "caption": "Founders often ask me what the first few months on a new marketplace look like. Honestly, it's less exciting than people expect, and that's fine.\n\nThe way I explain it, it happens in three stages:\n\n1. Set up properly. Account, listings, images, pricing and stock. Getting this right is boring and it matters more than anything that comes after.\n\n2. Learn. The first weeks of ads and sales are mostly data: which searches bring buyers, which products convert, what people ask and complain about.\n\n3. Improve. Now you change things one at a time based on what you learned: titles, images, bids, prices.\n\nThe brands that struggle are usually the ones that skip stage 1 or panic during stage 2 and change everything at once.\n\nEvery brand and category moves at a different speed, so I never promise a timeline. But I do promise to show the numbers every week.\n\nIf you launched on a marketplace this year, which stage took longest for you?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
-  "hashtags": "#ecommerce #d2c #marketplace"
+  "hashtags": "#ecommerce #d2c #marketplace",
+  "posted": {
+   "at": "2026-12-23T12:30+05:30",
+   "id": "urn:li:share:7541397184613769216",
+   "link": "https://www.linkedin.com/feed/update/urn:li:share:7541397184613769216/"
+  }
  },
  {
   "id": "2026-12-24-ig",
