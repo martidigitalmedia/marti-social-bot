@@ -28,12 +28,22 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: read
 
-concurrency: social-bot
+env:
+  IG_TOKEN: ${{ secrets.IG_TOKEN }}
+  LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+  LINKEDIN_COMPANY_READY: ${{ vars.LINKEDIN_COMPANY_READY }}
+  FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  MODE: ${{ github.event.inputs.mode || (github.event.schedule == '30 12 * * *' && 'preview') || (github.event.schedule == '45 14 * * 0' && 'report') || 'post' }}
 
 jobs:
-  run:
+  run:                          # publishes everything that is due right now
     runs-on: ubuntu-latest
+    concurrency: social-bot     # one run at a time touches the queue
+    outputs:
+      wait: ${{ steps.next.outputs.wait }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -42,29 +52,53 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run the bot
-        env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
-          LINKEDIN_COMPANY_READY: ${{ vars.LINKEDIN_COMPANY_READY }}
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MODE: ${{ github.event.inputs.mode || (github.event.schedule == '30 12 * * *' && 'preview') || (github.event.schedule == '45 14 * * 0' && 'report') || 'post' }}
-        run: |
-          export GITHUB_SHA=$(git rev-parse HEAD)   # media links point at the main commit we checked out
-          python bot/post.py "$MODE"
-      - name: Save what was posted
+        run: bash bot/run.sh
+      - name: Is a posting time coming up?
+        id: next
         if: always()
         run: |
-          git add posts.json stats.json 2>/dev/null || git add posts.json
-          if ! git diff --cached --quiet; then
-            git config user.name "marti-social-bot"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Bot: update post status"
-            # another push may land at the same moment (a content update or the other bot): retry instead of failing
-            for i in 1 2 3 4 5; do
-              if git pull --rebase && git push; then exit 0; fi
-              git rebase --abort 2>/dev/null || true
-              sleep $((i * 7))
-            done
-            echo "Could not save after 5 tries"; exit 1
-          fi
+          s=$(python bot/post.py wait) || s=0
+          echo "next posting time in ${s}s (0 = none within 90 minutes)"
+          echo "wait=$s" >> "$GITHUB_OUTPUT"
+
+  hold:                         # GitHub started this run early: wait for the posting time (one waiting run is enough)
+    needs: run
+    if: always() && needs.run.outputs.wait != '' && needs.run.outputs.wait != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    outputs:
+      go: ${{ steps.hold.outputs.go }}
+    steps:
+      - name: Wait for the posting time
+        id: hold
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SECONDS_LEFT: ${{ needs.run.outputs.wait }}
+        run: |
+          end=$(( $(date +%s) + SECONDS_LEFT ))
+          for id in $(gh api "repos/$GH_REPO/actions/workflows/post.yml/runs?status=in_progress&per_page=20" --jq '.workflow_runs[].id' || true); do
+            if [ "$id" -lt "$GITHUB_RUN_ID" ]; then
+              busy=$(gh api "repos/$GH_REPO/actions/runs/$id/jobs" --jq '[.jobs[] | select(.name == "hold" and .status == "in_progress")] | length' || echo 0)
+              if [ "$busy" != "0" ]; then echo "run $id is already waiting"; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+            fi
+          done
+          left=$(( end - $(date +%s) )); if [ "$left" -gt 0 ]; then sleep "$left"; fi
+          echo "go=yes" >> "$GITHUB_OUTPUT"
+
+  on-time:                      # publishes at the posting time itself
+    needs: hold
+    if: always() && needs.hold.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    concurrency: social-bot
+    env:
+      MODE: post
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Run the bot
+        run: bash bot/run.sh

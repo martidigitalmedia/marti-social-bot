@@ -818,6 +818,19 @@ def fb_selfcheck(posts, token):
 LI_GAP_MIN = 90  # LinkedIn shows back-to-back posts to fewer people, so keep them apart when runs are late
 
 
+def wait_seconds(posts, now, window_min=90):
+    """Seconds until the next posting time that has something to publish, if it starts within window_min; else 0.
+    A run that GitHub starts early waits for the slot instead of going home (23 Dec: a 6:44 AM run left, and the
+    7 AM post went out at 12:29 PM)."""
+    copy = json.loads(json.dumps(posts))   # due_jobs may mark old stories as expired; never do that to the real queue
+    for t in sorted(slot_time(now.date(), s) for s in SLOTS):
+        if 0 < (t - now).total_seconds() <= window_min * 60:
+            already = {(p["id"], k) for p, k in due_jobs(copy, now)}
+            if {(p["id"], k) for p, k in due_jobs(copy, t)} - already:
+                return int((t - now).total_seconds()) + 5
+    return 0
+
+
 def li_recent(posts, now):
     for q in posts:
         keys = ["feed"] if q.get("platform") == "linkedin" else ["li_video", "li_carousel"]
@@ -1188,7 +1201,7 @@ def cmd_whoami():
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["check", "dry", "preview", "post", "report", "whoami", "leads"])
+    ap.add_argument("mode", choices=["check", "dry", "preview", "post", "report", "whoami", "leads", "wait"])
     ap.add_argument("--date", help="pretend today is YYYY-MM-DD (dry runs)")
     ap.add_argument("--now", help="pretend the time is YYYY-MM-DDTHH:MM IST (testing)")
     a = ap.parse_args()
@@ -1206,6 +1219,9 @@ def main():
             print(f"\n=== {p['id']} → {p['platform']} | image: {p.get('image') or 'none'}")
             print("problems: " + ("; ".join(problems(p)) or "none"))
             print(ig_caption(p) if p["platform"] == "instagram" else li_text(p))
+        return
+    if a.mode == "wait":
+        print(wait_seconds(posts, dt.datetime.fromisoformat(a.now).replace(tzinfo=IST) if a.now else now_ist()))
         return
     if a.mode == "whoami":
         return cmd_whoami()
