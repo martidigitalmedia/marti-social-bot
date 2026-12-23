@@ -1247,7 +1247,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 19,
-    "at": "2026-12-23T17:58+05:30"
+    "at": "2026-12-23T18:48+05:30"
    }
   },
   "ai_voice": true,
@@ -1451,6 +1451,31 @@
     "at": "2026-12-23T12:29+05:30",
     "id": "18112501184338047",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4058317573549269628"
+   },
+   "reel": {
+    "at": "2026-12-23T18:47+05:30",
+    "id": "18123210991779515",
+    "link": "https://www.instagram.com/reel/DhStuJYumns/"
+   },
+   "fb_reel": {
+    "at": "2026-12-23T18:47+05:30",
+    "id": "2181690779112508",
+    "link": "https://www.facebook.com/2181690779112508"
+   },
+   "story_cta": {
+    "at": "2026-12-23T18:47+05:30",
+    "id": "18122189015148310",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4058507649826489564"
+   },
+   "fb_story_cta": {
+    "at": "2026-12-23T18:47+05:30",
+    "id": "1168482149245074",
+    "link": "https://www.facebook.com/1584804184706365"
+   },
+   "li_video": {
+    "at": "2026-12-23T18:47+05:30",
+    "id": "urn:li:ugcPost:7541492222115041280",
+    "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541492222115041280/"
    }
   },
   "ai_voice": true,
@@ -1489,7 +1514,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 18,
-    "at": "2026-12-23T17:58+05:30"
+    "at": "2026-12-23T18:48+05:30"
    },
    "story_answer": {
     "reach": 9,
@@ -1497,7 +1522,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 9,
-    "at": "2026-12-23T17:58+05:30"
+    "at": "2026-12-23T18:48+05:30"
    }
   },
   "posted": {
@@ -1611,6 +1636,11 @@
     "at": "2026-12-23T16:04+05:30",
     "id": "urn:li:ugcPost:7541451093592113152",
     "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541451093592113152/"
+   },
+   "story_quiz": {
+    "at": "2026-12-23T18:47+05:30",
+    "id": "18003981818829201",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4058507880513393956"
    }
   },
   "metrics": {
@@ -1620,7 +1650,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 18,
-    "at": "2026-12-23T17:58+05:30"
+    "at": "2026-12-23T18:48+05:30"
    },
    "feed": {
     "reach": 7,
@@ -1638,7 +1668,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 8,
-    "at": "2026-12-23T17:58+05:30"
+    "at": "2026-12-23T18:48+05:30"
    }
   },
   "posted": {
@@ -1726,7 +1756,14 @@
   "theme_color": "gold",
   "ai_voice": true,
   "reel_style": "v3",
-  "reel_script": "reel-scripts/v3/2026-12-24-ig.json"
+  "reel_script": "reel-scripts/v3/2026-12-24-ig.json",
+  "done": {
+   "story_teaser": {
+    "at": "2026-12-23T18:48+05:30",
+    "id": "18162525367550886",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4058507958979379065"
+   }
+  }
  },
  {
   "id": "2026-12-24-li",
