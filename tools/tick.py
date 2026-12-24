@@ -3,7 +3,7 @@
 Windows Task Scheduler runs this every 10 minutes while the PC is on (task "Marti posting backup").
 It reads the live queue from GitHub. When a posting time is up to 25 minutes away and no run is ready for it, it
 starts one early; that run waits on GitHub and posts on the minute (24 Dec: 7 AM went out at 7:11). If a post is more than 5 minutes late it pushes an empty commit to the
-branch tick-post, which starts the posting bot; if the AUDIT replier has not run for 35 minutes, tick-leads does
+branch tick-post, which starts the posting bot; if the AUDIT replier has not run for 9 minutes, tick-leads does
 the same for it. It never publishes anything itself, and it never touches the main branch or the working files.
 
   python tools/tick.py          one check (what the scheduled task runs)
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCAL = ROOT / ".tick"               # gitignored: state and log
-LATE_MIN, AGAIN_MIN, LEADS_MIN, EARLY_MIN = 5, 25, 35, 25
+LATE_MIN, AGAIN_MIN, LEADS_MIN, EARLY_MIN = 5, 25, 9, 25
 API = "https://api.github.com/repos/martidigitalmedia/marti-social-bot"
 ENV = dict(os.environ, GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="never")   # never pop up a sign-in window
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)

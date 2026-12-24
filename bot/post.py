@@ -1210,15 +1210,16 @@ def cmd_leads():
                 entry["public"] = public
             except ApiError as e:
                 entry["public"] = f"failed: {str(e)[:150]}"
-        book["seen"][cid] = entry
-        status = (f"Answered automatically.\n- DM: {entry['dm']}\n- Public reply: {entry['public']}" if live else
+        # this repository is public: keep what was done, never who asked or what they wrote
+        book["seen"][cid] = {k: v for k, v in entry.items() if k not in ("who", "text", "public")} | {"public": "sent" if entry["public"] and not str(entry["public"]).startswith("failed") else entry["public"]}
+        status = (f"Answered automatically.\n- DM: {entry['dm']}\n- Public reply: {book['seen'][cid]['public']}" if live else
                   "**Not answered yet.** Reply within a few hours, a lead that waits goes cold. Suggested public reply:\n\n> "
-                  + pub_link.format(name=name) + "\n\nSuggested DM:\n\n> " + dm_text.format(name=f' {first}' if first else '').replace("\n", "\n> "))
+                  + pub_link.format(name="") + "\n\nSuggested DM:\n\n> " + dm_text.format(name="").replace("\n", "\n> "))
         gh("POST", "/issues", {
-            "title": f"New {'CHECKLIST' if kit else 'AUDIT'} lead on {net.title()}: {who or 'someone'}",
-            "body": f"**{who or 'Someone'}** commented on {link}:\n\n> {text}\n\n{status}",
+            "title": f"New {'CHECKLIST' if kit else 'AUDIT'} lead on {net.title()}",
+            "body": f"Someone commented {'CHECKLIST' if kit else 'AUDIT'} on {link}\n\nOpen the post, or our DMs, to see who it is and say hello yourself.\n\n{status}",
             "labels": ["lead"]})
-        print(f"  lead: {net} {who!r}: {text[:60]!r} → dm={entry['dm']} public={'yes' if entry['public'] and not str(entry['public']).startswith('failed') else entry['public']}")
+        print(f"  lead: {net} {'checklist' if kit else 'audit'} → dm={entry['dm']} public={'yes' if entry['public'] and not str(entry['public']).startswith('failed') else entry['public']}")
     if new:
         save_leads(book)
     return True
