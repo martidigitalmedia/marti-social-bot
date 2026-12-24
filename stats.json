@@ -11,25 +11,8 @@
   "2026-12-24": 35
  },
  "facebook_check": {
-  "at": "2026-12-24T18:50+05:30",
+  "at": "2026-12-24T18:53+05:30",
   "items": [
-   {
-    "post": "2026-12-18-ig",
-    "key": "fb_feed",
-    "id": "1584804184706365_122107883121577480",
-    "is_published": true,
-    "status_type": "added_photos",
-    "permalink_url": "https://www.facebook.com/122109391989577480/posts/122107883121577480",
-    "created_time": "2026-12-18T09:55:12+0000"
-   },
-   {
-    "post": "2026-12-18-ig",
-    "key": "fb_reel",
-    "id": "1183823657943503",
-    "published": true,
-    "permalink_url": "/reel/1183823657943503/",
-    "created_time": "2026-12-19T17:37:36+0000"
-   },
    {
     "post": "2026-12-19-ig",
     "key": "fb_feed",
