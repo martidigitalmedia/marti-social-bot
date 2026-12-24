@@ -60,7 +60,7 @@ window.seek=t=>{let i=0;while(i<S.length-1&&t>=C[i+1])i++;const s=S[i],u=sg(t,C[
  A(".ln:not(.au)").forEach((e,j)=>rise(e,t,s.t[j]));const nm=$(".num",E);if(nm)nm.style.transform=`translateY(${-60*u}px)`;
  const o=$(".ob",E);if(o){const k=expo((q+(i?0:.35))/.7),fl=Math.sin(t*1.6)*8;o.style.transform=`translateY(${(1-k)*600+fl}px) rotateY(${mix(dr*26,-dr*5,io(u))}deg) rotateX(${mix(16,3,io(u))}deg) scale(${mix(.95,1.03,u)})`;
   const Q=$(".q",E);if(Q){const n=Math.floor(sg(t,C[i]+(i?.1:-.15),C[i]+(i?.75:1.1))*s.query.length+.01);Q.innerHTML=esc(s.query.slice(0,n))+`<span style="opacity:${t%.7<.42?1:0};color:#F0A92E;font-weight:500">|</span>`}
-  A(".r").forEach((e,j)=>{const a=s.r[j],k=bk((t-a)/.3);e.style.opacity=t>=a?1:0;e.style.transform=`translateY(${(1-k)*60}px) scale(${mix(.86,1,k)})`;e.style.setProperty("--k",100*io(sg(t,a+.2,a+.6))+"%")});
+  A(".r").forEach((e,j)=>{const a=s.r&&s.r[j]!=null?s.r[j]:C[i]+.45+j*.22,k=bk((t-a)/.3);e.style.opacity=t>=a?1:0;e.style.transform=`translateY(${(1-k)*60}px) scale(${mix(.86,1,k)})`;e.style.setProperty("--k",100*io(sg(t,a+.2,a+.6))+"%")});
   const tt=$(".tot",E);if(tt){const a=i?C[i]+L[i].d*.62:-1,k=bk((t-a)/.35);tt.style.opacity=t>=a?1:0;tt.style.transform=`scale(${mix(.8,1,k)})`}
   const nn=$(".n",E);if(nn){const k=expo((q-.15)/.5);nn.style.transform=`scale(${mix(1.5,1,k)})`;nn.style.opacity=sg(q,.15,.25)}
   A(".bar").forEach((e,j)=>e.style.height=+e.dataset.h*expo((q-.15-j*.12)/.6)*4+"px");
