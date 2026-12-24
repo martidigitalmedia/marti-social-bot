@@ -1539,9 +1539,9 @@
     "reach": 11,
     "replies": 0,
     "shares": 0,
-    "total_interactions": 1,
+    "total_interactions": 0,
     "views": 12,
-    "at": "2026-12-24T12:10+05:30"
+    "at": "2026-12-24T12:30+05:30"
    }
   },
   "posted": {
@@ -1698,9 +1698,9 @@
     "reach": 10,
     "replies": 0,
     "shares": 0,
-    "total_interactions": 1,
+    "total_interactions": 0,
     "views": 10,
-    "at": "2026-12-24T12:10+05:30"
+    "at": "2026-12-24T12:30+05:30"
    }
   },
   "posted": {
@@ -1809,6 +1809,11 @@
     "at": "2026-12-24T07:11+05:30",
     "id": "1494445768741274",
     "link": "https://www.facebook.com/1584804184706365"
+   },
+   "li_carousel": {
+    "at": "2026-12-24T12:30+05:30",
+    "id": "urn:li:ugcPost:7541759727752577024",
+    "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541759727752577024/"
    }
   },
   "metrics": {
@@ -1816,9 +1821,9 @@
     "reach": 10,
     "replies": 0,
     "shares": 0,
-    "total_interactions": 1,
+    "total_interactions": 0,
     "views": 12,
-    "at": "2026-12-24T12:10+05:30"
+    "at": "2026-12-24T12:30+05:30"
    },
    "feed": {
     "reach": 5,
