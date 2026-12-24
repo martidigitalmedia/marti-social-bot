@@ -55,4 +55,4 @@ Checked on 24 Dec 2026: 9 days, 1 share. Shares are what put us in front of peop
 - Before writing, finish this sentence: "Someone would send this to ___ because ___." If you can't, choose another idea.
 - The caption always has a send line ("Know a seller with this problem? Send them this reel.") and a follow line. The bot adds both, unless the reel has its own `reel_text`; then write them yourself.
 - One ask on screen at the end: Follow. AUDIT stays small below it.
-- Do not mention CHECKLIST in any caption until `KIT_ON` in `bot/post.py` is true. The founder decides that.
+- **CHECKLIST is on** (founder approved, 24 Dec 2026). The bot adds the line to daily Instagram reel captions and sends `magnets/listing-checklist.pdf` to anyone who comments it. Never ask for CHECKLIST on Facebook or LinkedIn: comments there aren't answered by the bot. `KIT_ON = False` in `bot/post.py` stops it.

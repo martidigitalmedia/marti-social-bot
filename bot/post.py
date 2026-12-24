@@ -361,13 +361,15 @@ def ig_finish(token, cid, tries=20):
 AI_NOTE = "Voiceover generated with AI."  # Meta asks for realistic AI-made audio to be disclosed
 
 
-def reel_caption(p):
+def reel_caption(p, kit=False):
+    """kit: ask for CHECKLIST instead of AUDIT. Instagram only, because Facebook comments can't be read yet."""
     if p.get("reel_text"):   # this reel has its own approved caption (e.g. the founder reel): use it word for word
         return p["reel_text"] + ("\n\n" + AI_NOTE if p.get("ai_voice") else "")
     first = p["caption"].split("\n\n")[0]
     return (first + "\n\nKnow a seller with this problem? Send them this reel."
             + "\n\nFollow for one seller fix every day."   # sends and follows are what bring new people
-            + "\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link."
+            + ("\n\nWant our free 20-point listing checklist? Comment CHECKLIST and we'll send it to you." if kit else
+               "\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.")
             + ("\n\n" + AI_NOTE if p.get("ai_voice") else "")
             + ("\n\n" + tags(p) if tags(p) else ""))
 
@@ -384,7 +386,7 @@ def ig_publish(p, token, key="feed"):
             cid = ig_create(token, {"image_url": media_url(p["image"]), "caption": ig_caption(p)})
         return ig_finish(token, cid)
     if key == "reel":
-        params = {"media_type": "REELS", "video_url": media_url(m["reel"]), "caption": reel_caption(p), "share_to_feed": "true"}
+        params = {"media_type": "REELS", "video_url": media_url(m["reel"]), "caption": reel_caption(p, KIT_ON), "share_to_feed": "true"}
         if p.get("ai_voice"):
             try:  # Instagram's AI label; if this API version doesn't know the field, the caption note still discloses it
                 cid = ig_create(token, dict(params, is_ai_generated="true"))
@@ -1073,7 +1075,7 @@ def note_health(bot, status):
     d[bot] = dict(status, since=now_ist().strftime("%Y-%m-%dT%H:%M+05:30"))
     HEALTH.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", "utf-8")
 AUDIT_RE = re.compile(r"\baudit\b", re.I)
-KIT_ON = False   # the founder's OK is needed before the bot sends the checklist to anyone
+KIT_ON = True   # approved by the founder on 24 Dec 2026. False stops both the replies and the caption line
 KIT_RE = re.compile(r"\bcheck\s?list\b", re.I)
 KIT_URL = "https://cdn.jsdelivr.net/gh/martidigitalmedia/marti-social-bot@main/magnets/listing-checklist.pdf"
 AUDIT_URL = "https://martidigitalmedia.com/audit"

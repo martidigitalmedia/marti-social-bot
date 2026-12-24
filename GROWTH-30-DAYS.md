@@ -27,7 +27,7 @@
 These are targets, not predictions. The 10K goal stays as the stretch goal. Four things we do about it:
 1. **People who know the founder**, one by one, with the invite kit (founder, 20 minutes a day).
 2. **A reason to send** in every reel and post, and a follow line in every caption (bot, from 25 Dec).
-3. **A free checklist** for anyone who comments CHECKLIST (built and tested, off until the founder says yes).
+3. **A free checklist** for anyone who comments CHECKLIST (on since 24 Dec, Instagram only).
 4. **Joint posts** with businesses that serve the same sellers (founder asks, bot designs).
 
 The 10 AM meeting checks this every day.
