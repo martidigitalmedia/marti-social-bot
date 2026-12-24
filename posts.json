@@ -1967,8 +1967,8 @@
   },
   "theme_color": "sunset",
   "ai_voice": true,
-  "reel_style": "v3",
-  "reel_script": "reel-scripts/v3/2026-12-25-ig.json",
+  "reel_style": "v4",
+  "reel_script": "reel-scripts/v4/2026-12-25-ig.json",
   "done": {
    "story_teaser": {
     "at": "2026-12-24T18:46+05:30",
@@ -2050,8 +2050,8 @@
   },
   "theme_color": "gold",
   "ai_voice": true,
-  "reel_style": "v3",
-  "reel_script": "reel-scripts/v3/2026-12-26-ig.json"
+  "reel_style": "v4",
+  "reel_script": "reel-scripts/v4/2026-12-26-ig.json"
  },
  {
   "id": "2026-12-27-ig",
@@ -2114,8 +2114,8 @@
   },
   "theme_color": "sunset",
   "ai_voice": true,
-  "reel_style": "v3",
-  "reel_script": "reel-scripts/v3/2026-12-27-ig.json"
+  "reel_style": "v4",
+  "reel_script": "reel-scripts/v4/2026-12-27-ig.json"
  },
  {
   "id": "2026-12-28-ig",
@@ -2181,8 +2181,8 @@
   },
   "theme_color": "gold",
   "ai_voice": true,
-  "reel_style": "v3",
-  "reel_script": "reel-scripts/v3/2026-12-28-ig.json"
+  "reel_style": "v4",
+  "reel_script": "reel-scripts/v4/2026-12-28-ig.json"
  },
  {
   "id": "2026-12-29-ig",
@@ -2243,8 +2243,8 @@
   },
   "theme_color": "sunset",
   "ai_voice": true,
-  "reel_style": "v3",
-  "reel_script": "reel-scripts/v3/2026-12-29-ig.json"
+  "reel_style": "v4",
+  "reel_script": "reel-scripts/v4/2026-12-29-ig.json"
  },
  {
   "id": "2026-12-29-li",
@@ -2319,8 +2319,8 @@
   },
   "theme_color": "gold",
   "ai_voice": true,
-  "reel_style": "v3",
-  "reel_script": "reel-scripts/v3/2026-12-30-ig.json",
+  "reel_style": "v4",
+  "reel_script": "reel-scripts/v4/2026-12-30-ig.json",
   "reel_title": "Don't start 2027 with last year's listing",
   "reel_text": "Don't start 2027 with last year's listing.\n\nBefore the 1st, check three things: your images match the pack you sell today, January stock is ordered, and old offers have ended.\n\nHappy New Year from all of us at Marti. Send this to a seller who is still working tonight.\n\nFollow for one seller fix every day. Want us to check your listings? Comment AUDIT and we'll send you the free audit link.\n\n#newyear2027 #amazonseller #flipkartseller #d2cbrands"
  },
@@ -2397,8 +2397,8 @@
   },
   "theme_color": "sunset",
   "ai_voice": true,
-  "reel_style": "v3",
-  "reel_script": "reel-scripts/v3/2026-12-31-ig.json"
+  "reel_style": "v4",
+  "reel_script": "reel-scripts/v4/2026-12-31-ig.json"
  },
  {
   "id": "2026-12-31-li",
@@ -2478,7 +2478,8 @@
     "quiz": "media/2027-01-01-ig/story-quiz.jpg",
     "answer": "media/2027-01-01-ig/story-answer.jpg",
     "cta": "media/2027-01-01-ig/story-cta.jpg"
-   }
+   },
+   "reel": "media/2027-01-01-ig/reel.mp4"
   }
  },
  {
