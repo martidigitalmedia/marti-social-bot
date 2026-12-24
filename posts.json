@@ -517,8 +517,8 @@
     "likes": 8,
     "comments": 0,
     "total_interactions": 9,
-    "views": 83,
-    "at": "2026-12-23T12:30+05:30"
+    "views": 84,
+    "at": "2026-12-24T09:10+05:30"
    }
   }
  },
@@ -658,7 +658,7 @@
     "comments": 0,
     "total_interactions": 9,
     "views": 106,
-    "at": "2026-12-23T12:30+05:30"
+    "at": "2026-12-24T09:10+05:30"
    },
    "story_newpost": {
     "reach": 8,
@@ -691,9 +691,9 @@
     "likes": 9,
     "comments": 0,
     "total_interactions": 10,
-    "views": 85,
-    "ig_reels_avg_watch_time": 4505,
-    "at": "2026-12-23T12:30+05:30"
+    "views": 86,
+    "ig_reels_avg_watch_time": 4438,
+    "at": "2026-12-24T09:10+05:30"
    },
    "story_cta": {
     "reach": 23,
@@ -846,7 +846,7 @@
     "comments": 0,
     "total_interactions": 9,
     "views": 102,
-    "at": "2026-12-23T12:30+05:30"
+    "at": "2026-12-24T09:10+05:30"
    },
    "story_newpost": {
     "reach": 27,
@@ -1024,8 +1024,8 @@
     "likes": 8,
     "comments": 0,
     "total_interactions": 10,
-    "views": 69,
-    "at": "2026-12-23T12:30+05:30"
+    "views": 70,
+    "at": "2026-12-24T09:10+05:30"
    },
    "story_newpost": {
     "reach": 19,
@@ -1197,14 +1197,14 @@
   },
   "metrics": {
    "feed": {
-    "reach": 26,
+    "reach": 27,
     "saved": 0,
     "shares": 0,
     "likes": 5,
     "comments": 0,
     "total_interactions": 7,
-    "views": 67,
-    "at": "2026-12-23T12:30+05:30"
+    "views": 71,
+    "at": "2026-12-24T09:10+05:30"
    },
    "story_newpost": {
     "reach": 20,
@@ -1283,8 +1283,8 @@
     "likes": 3,
     "comments": 0,
     "total_interactions": 4,
-    "views": 22,
-    "at": "2026-12-23T12:30+05:30"
+    "views": 24,
+    "at": "2026-12-24T09:10+05:30"
    }
   }
  },
@@ -1317,8 +1317,8 @@
     "likes": 4,
     "comments": 0,
     "total_interactions": 5,
-    "views": 27,
-    "at": "2026-12-23T12:30+05:30"
+    "views": 31,
+    "at": "2026-12-24T09:10+05:30"
    }
   }
  },
@@ -1351,8 +1351,8 @@
     "likes": 5,
     "comments": 0,
     "total_interactions": 6,
-    "views": 35,
-    "at": "2026-12-23T12:30+05:30"
+    "views": 37,
+    "at": "2026-12-24T09:10+05:30"
    }
   }
  },
@@ -1491,14 +1491,14 @@
     "at": "2026-12-22T18:54+05:30"
    },
    "feed": {
-    "reach": 12,
+    "reach": 14,
     "saved": 0,
     "shares": 0,
-    "likes": 3,
+    "likes": 5,
     "comments": 0,
-    "total_interactions": 3,
-    "views": 27,
-    "at": "2026-12-23T12:30+05:30"
+    "total_interactions": 6,
+    "views": 39,
+    "at": "2026-12-24T09:10+05:30"
    },
    "story_newpost": {
     "reach": 12,
@@ -1522,7 +1522,7 @@
     "shares": 0,
     "total_interactions": 1,
     "views": 13,
-    "at": "2026-12-24T07:17+05:30"
+    "at": "2026-12-24T09:10+05:30"
    },
    "reel": {
     "reach": 19,
@@ -1541,7 +1541,7 @@
     "shares": 0,
     "total_interactions": 1,
     "views": 12,
-    "at": "2026-12-24T07:17+05:30"
+    "at": "2026-12-24T09:10+05:30"
    }
   },
   "posted": {
@@ -1692,7 +1692,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 12,
-    "at": "2026-12-24T07:17+05:30"
+    "at": "2026-12-24T09:10+05:30"
    },
    "story_quiz": {
     "reach": 10,
@@ -1700,7 +1700,7 @@
     "shares": 0,
     "total_interactions": 1,
     "views": 10,
-    "at": "2026-12-24T07:17+05:30"
+    "at": "2026-12-24T09:10+05:30"
    }
   },
   "posted": {
@@ -1813,12 +1813,22 @@
   },
   "metrics": {
    "story_teaser": {
-    "reach": 9,
+    "reach": 10,
     "replies": 0,
     "shares": 0,
     "total_interactions": 1,
-    "views": 11,
-    "at": "2026-12-24T07:17+05:30"
+    "views": 12,
+    "at": "2026-12-24T09:10+05:30"
+   },
+   "feed": {
+    "reach": 5,
+    "saved": 0,
+    "shares": 0,
+    "likes": 0,
+    "comments": 0,
+    "total_interactions": 0,
+    "views": 21,
+    "at": "2026-12-24T09:10+05:30"
    }
   },
   "posted": {
@@ -1834,7 +1844,12 @@
   "theme": "Quick-commerce is different",
   "image": null,
   "hashtags": "#quickcommerce #d2c #ecommerce",
-  "caption": "Quick-commerce is not just a faster marketplace. It works differently, and brands that treat it like Amazon often struggle.\n\nA few differences I keep pointing out to founders:\n\n• It's city by city. Stock sits in small stores close to the buyer, so being available in one city doesn't mean you're available in the next.\n\n• Buyers decide in seconds. Your product shows up as a small tile on a phone, so the pack, the name and the price need to be clear at that size.\n\n• Smaller packs often matter. People buy for today, not for the month.\n\n• Running out hits faster. Small stores hold little stock, so planning restocks matters even more.\n\nThe basics still apply: clear listings, honest pricing, knowing what you keep per order. But the playbook needs adjusting.\n\nIf you sell on Blinkit, Zepto or Instamart, what surprised you most when you started?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit"
+  "caption": "Quick-commerce is not just a faster marketplace. It works differently, and brands that treat it like Amazon often struggle.\n\nA few differences I keep pointing out to founders:\n\n• It's city by city. Stock sits in small stores close to the buyer, so being available in one city doesn't mean you're available in the next.\n\n• Buyers decide in seconds. Your product shows up as a small tile on a phone, so the pack, the name and the price need to be clear at that size.\n\n• Smaller packs often matter. People buy for today, not for the month.\n\n• Running out hits faster. Small stores hold little stock, so planning restocks matters even more.\n\nThe basics still apply: clear listings, honest pricing, knowing what you keep per order. But the playbook needs adjusting.\n\nIf you sell on Blinkit, Zepto or Instamart, what surprised you most when you started?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
+  "posted": {
+   "at": "2026-12-24T09:10+05:30",
+   "id": "urn:li:share:7541709347215777792",
+   "link": "https://www.linkedin.com/feed/update/urn:li:share:7541709347215777792/"
+  }
  },
  {
   "id": "2026-12-25-ig",
