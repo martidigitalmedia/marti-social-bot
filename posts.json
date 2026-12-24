@@ -1728,12 +1728,12 @@
     "at": "2026-12-24T18:20+05:30"
    },
    "story_answer": {
-    "reach": 11,
+    "reach": 12,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 12,
-    "at": "2026-12-24T20:07+05:30"
+    "views": 13,
+    "at": "2026-12-24T21:51+05:30"
    },
    "reel": {
     "reach": 4,
@@ -1745,6 +1745,14 @@
     "views": 10,
     "ig_reels_avg_watch_time": 5662,
     "at": "2026-12-24T19:57+05:30"
+   },
+   "story_cta": {
+    "reach": 6,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "views": 7,
+    "at": "2026-12-24T21:51+05:30"
    }
   },
   "posted": {
@@ -1884,12 +1892,12 @@
     "at": "2026-12-24T09:10+05:30"
    },
    "story_newpost": {
-    "reach": 10,
+    "reach": 12,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 10,
-    "at": "2026-12-24T20:07+05:30"
+    "views": 12,
+    "at": "2026-12-24T21:51+05:30"
    }
   },
   "posted": {
@@ -1985,6 +1993,15 @@
     "at": "2026-12-24T18:46+05:30",
     "id": "17907436305378661",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4059232230010419346"
+   }
+  },
+  "metrics": {
+   "story_teaser": {
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "views": 6,
+    "at": "2026-12-24T21:51+05:30"
    }
   }
  },
