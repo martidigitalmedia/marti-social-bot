@@ -365,7 +365,8 @@ def reel_caption(p):
     if p.get("reel_text"):   # this reel has its own approved caption (e.g. the founder reel): use it word for word
         return p["reel_text"] + ("\n\n" + AI_NOTE if p.get("ai_voice") else "")
     first = p["caption"].split("\n\n")[0]
-    return (first + "\n\nThe full post is on our profile. Save this reel for later."
+    return (first + "\n\nKnow a seller with this problem? Send them this reel."
+            + "\n\nFollow for one seller fix every day."   # sends and follows are what bring new people
             + "\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link."
             + ("\n\n" + AI_NOTE if p.get("ai_voice") else "")
             + ("\n\n" + tags(p) if tags(p) else ""))
@@ -437,6 +438,28 @@ def ig_insights(token, mid, names):
         return out
 
 
+def collect_audience(st, token, now):
+    """For the morning meeting: did yesterday's posts reach people who don't follow us, and did they open our profile?
+    Only numbers in stats.json. Each one is asked for separately and none may ever fail a run."""
+    day = (now - dt.timedelta(days=1)).date(); a = dt.datetime.combine(day, dt.time(0), now.tzinfo); row = (st.get("audience") or {}).get(day.isoformat()) or {}
+    if len(row) >= 3:
+        return   # already have yesterday
+    span = {"period": "day", "metric_type": "total_value", "since": int(a.timestamp()), "until": int((a + dt.timedelta(days=1)).timestamp())}
+    for metric, extra in (("reach", {"breakdown": "follow_type"}), ("profile_views", {})):
+        try:
+            tv = (ig_get(token, f"{ig_uid(token)}/insights", metric=metric, **span, **extra).get("data") or [{}])[0].get("total_value") or {}
+            if extra:
+                for r in (tv.get("breakdowns") or [{}])[0].get("results") or []:
+                    row[{"FOLLOWER": "reach_followers", "NON_FOLLOWER": "reach_new"}.get(r["dimension_values"][0], "reach_unknown")] = int(r["value"])
+            elif isinstance(tv.get("value"), int):
+                row[metric] = tv["value"]
+        except Exception as e:
+            print(f"  {metric}: not available:", type(e).__name__)
+    if row:
+        st.setdefault("audience", {})[day.isoformat()] = row
+        save_stats(st)
+
+
 def collect_metrics(posts, token):
     """Saves insights on each published item into posts.json, and today's follower count into stats.json.
     Story insights only exist for 24 hours, so they're read on every run while the story is live."""
@@ -478,6 +501,7 @@ def collect_metrics(posts, token):
                 save_stats(st)
     except Exception as e:
         print("  Facebook followers: not available:", type(e).__name__)
+    collect_audience(st, token, now)
     print(f"  insights updated for {got} item(s)")
 
 
@@ -1049,6 +1073,9 @@ def note_health(bot, status):
     d[bot] = dict(status, since=now_ist().strftime("%Y-%m-%dT%H:%M+05:30"))
     HEALTH.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", "utf-8")
 AUDIT_RE = re.compile(r"\baudit\b", re.I)
+KIT_ON = False   # the founder's OK is needed before the bot sends the checklist to anyone
+KIT_RE = re.compile(r"\bcheck\s?list\b", re.I)
+KIT_URL = "https://cdn.jsdelivr.net/gh/martidigitalmedia/marti-social-bot@main/magnets/listing-checklist.pdf"
 AUDIT_URL = "https://martidigitalmedia.com/audit"
 LEAD_DAYS = 30              # look at comments on posts from the last 30 days
 DM_TEXT = ("Hi{name}! Thanks for asking for the free audit. 🙌\n\n"
@@ -1056,8 +1083,17 @@ DM_TEXT = ("Hi{name}! Thanks for asking for the free audit. 🙌\n\n"
            "10 quick questions, 2 minutes. You get your marketplace score across reach, listings, ads and "
            "operations, plus the exact fixes to make first.\n\n"
            "Any questions, just reply here.\nMaruthi, Marti Digital Media")
+KIT_DM = ("Hi{name}! Here's your free listing checklist: 20 checks for any product page.\n\n" + KIT_URL + "\n\n"
+          "We share one seller fix every day at @marti_digitalmedia, so follow along if it helps.\n\nMaruthi, Marti Digital Media")
+KIT_PUBLIC_DM = "Thank you{name}! We've sent you a DM with the free checklist."
+KIT_PUBLIC_LINK = "Thank you{name}! Here's the free checklist: " + KIT_URL
 PUBLIC_DM = "Thank you{name}! 🙏 We've sent you a DM with the free audit link."
 PUBLIC_LINK = "Thank you{name}! 🙏 Here's your free audit (2 minutes): martidigitalmedia.com/audit"
+
+
+def wants(text):
+    """What a comment asks for: "audit", "kit" (the free checklist) or None. AUDIT wins if both are there."""
+    return "audit" if AUDIT_RE.search(text or "") else "kit" if KIT_ON and KIT_RE.search(text or "") else None
 
 
 def load_leads():
@@ -1087,7 +1123,7 @@ def ig_audit_comments(token):
             continue
         cs = ig_get(token, f"{m['id']}/comments", fields="id,text,username,timestamp,replies{username}", limit=50).get("data", [])
         for c in cs:
-            if (c.get("username") or "").lower() == me or not AUDIT_RE.search(c.get("text") or ""):
+            if (c.get("username") or "").lower() == me or not wants(c.get("text")):
                 continue
             if any((r.get("username") or "").lower() == me for r in (c.get("replies") or {}).get("data", [])):
                 continue  # already answered (by hand or by us)
@@ -1107,7 +1143,7 @@ def fb_audit_comments(token):
             _, _, r = http("GET", f"{FB}/{v['id']}/comments?" + urllib.parse.urlencode({
                 "fields": "id,message,from,created_time,comments{from}", "limit": 50, "access_token": pg["token"]}))
             for c in r.get("data", []):
-                if (c.get("from") or {}).get("id") == pg["id"] or not AUDIT_RE.search(c.get("message") or ""):
+                if (c.get("from") or {}).get("id") == pg["id"] or not wants(c.get("message")):
                     continue
                 if any((x.get("from") or {}).get("id") == pg["id"] for x in (c.get("comments") or {}).get("data", [])):
                     continue
@@ -1151,16 +1187,18 @@ def cmd_leads():
     for net, cid, who, text, link, c in new:
         first = who.split()[0] if who and net == "facebook" else ""
         name = f" {first}" if first else (f" @{who}" if who else "")
-        entry = {"network": net, "who": who, "text": text, "post": link,
+        kit = wants(text) == "kit"
+        dm_text, pub_dm, pub_link = (KIT_DM, KIT_PUBLIC_DM, KIT_PUBLIC_LINK) if kit else (DM_TEXT, PUBLIC_DM, PUBLIC_LINK)
+        entry = {"asked": "checklist" if kit else "audit", "network": net, "who": who, "text": text, "post": link,
                  "at": now_ist().strftime("%Y-%m-%dT%H:%M+05:30"), "dm": None, "public": None}
         if live:
             tok = ig_tok if net == "instagram" else fb_tok
             try:
-                private_reply(tok, cid, DM_TEXT.format(name=f" {first}" if first else ""))
+                private_reply(tok, cid, dm_text.format(name=f" {first}" if first else ""))
                 entry["dm"] = "sent"
             except ApiError as e:
                 entry["dm"] = f"failed: {str(e)[:150]}"
-            public = (PUBLIC_DM if entry["dm"] == "sent" else PUBLIC_LINK).format(name=name)
+            public = (pub_dm if entry["dm"] == "sent" else pub_link).format(name=name)
             try:
                 if net == "instagram":
                     http("POST", f"{ig_base(tok)}/{cid}/replies", data={"message": public, "access_token": tok})
@@ -1173,9 +1211,9 @@ def cmd_leads():
         book["seen"][cid] = entry
         status = (f"Answered automatically.\n- DM: {entry['dm']}\n- Public reply: {entry['public']}" if live else
                   "**Not answered yet.** Reply within a few hours, a lead that waits goes cold. Suggested public reply:\n\n> "
-                  + PUBLIC_LINK.format(name=name) + "\n\nSuggested DM:\n\n> " + DM_TEXT.format(name=f' {first}' if first else '').replace("\n", "\n> "))
+                  + pub_link.format(name=name) + "\n\nSuggested DM:\n\n> " + dm_text.format(name=f' {first}' if first else '').replace("\n", "\n> "))
         gh("POST", "/issues", {
-            "title": f"New AUDIT lead on {net.title()}: {who or 'someone'}",
+            "title": f"New {'CHECKLIST' if kit else 'AUDIT'} lead on {net.title()}: {who or 'someone'}",
             "body": f"**{who or 'Someone'}** commented on {link}:\n\n> {text}\n\n{status}",
             "labels": ["lead"]})
         print(f"  lead: {net} {who!r}: {text[:60]!r} → dm={entry['dm']} public={'yes' if entry['public'] and not str(entry['public']).startswith('failed') else entry['public']}")

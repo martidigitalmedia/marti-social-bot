@@ -49,3 +49,10 @@ It makes the cover from the reel's hook (or from the post's own `"cover"` lines)
 - One idea per slide, 12 words at most. If it needs more, it is two slides.
 - The cover must stop someone who has never heard of us: a problem or a question, never the topic's name.
 - Festivals and big days: follow [EVENTS.md](EVENTS.md).
+
+## Every reel and post must earn a send
+Checked on 24 Dec 2026: 9 days, 1 share. Shares are what put us in front of people who don't know us.
+- Before writing, finish this sentence: "Someone would send this to ___ because ___." If you can't, choose another idea.
+- The caption always has a send line ("Know a seller with this problem? Send them this reel.") and a follow line. The bot adds both, unless the reel has its own `reel_text`; then write them yourself.
+- One ask on screen at the end: Follow. AUDIT stays small below it.
+- Do not mention CHECKLIST in any caption until `KIT_ON` in `bot/post.py` is true. The founder decides that.

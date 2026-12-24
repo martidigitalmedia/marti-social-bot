@@ -13,6 +13,25 @@
   - 100K stays the 6–12 month goal.
   - No bought followers and no engagement pods, ever. They break the 2026 originality rules and would hurt the brand.
 
+## Where we are (24 Dec) and the working targets
+
+35 Instagram followers, 2 on Facebook. Posts reach about 10 to 110 people and almost nobody shares them, so new people don't see us.
+
+| By | Instagram target |
+|---|---|
+| 31 Dec | 100 |
+| 7 Jan | 200 |
+| 14 Jan | 350 |
+| 21 Jan | 500 |
+
+These are targets, not predictions. The 10K goal stays as the stretch goal. Four things we do about it:
+1. **People who know the founder**, one by one, with the invite kit (founder, 20 minutes a day).
+2. **A reason to send** in every reel and post, and a follow line in every caption (bot, from 25 Dec).
+3. **A free checklist** for anyone who comments CHECKLIST (built and tested, off until the founder says yes).
+4. **Joint posts** with businesses that serve the same sellers (founder asks, bot designs).
+
+The 10 AM meeting checks this every day.
+
 ## What Instagram and Facebook reward now
 
 - **Sends** (people sharing a post by DM), **watch time** and **likes**, measured per person reached.
