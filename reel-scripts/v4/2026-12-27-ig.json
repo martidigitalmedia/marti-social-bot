@@ -1,0 +1,86 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "Stop chasing only new buyers. Grow each order.",
+   "lines": [
+    "Stop chasing",
+    "only",
+    "*new buyers.*"
+   ],
+   "visual": "bill",
+   "items": [
+    [
+     "1 pack",
+     "₹199"
+    ]
+   ],
+   "total": "₹199",
+   "note": "Example order"
+  },
+  {
+   "type": "step",
+   "bg": "blue",
+   "say": "Offer a pack of three, at a fair price.",
+   "lines": [
+    "Offer a",
+    "*pack of 3.*"
+   ],
+   "visual": "bill",
+   "items": [
+    [
+     "Pack of 3",
+     "₹549"
+    ]
+   ],
+   "total": "₹549",
+   "note": "Example order"
+  },
+  {
+   "type": "step",
+   "bg": "green",
+   "say": "Or combine products that are used together.",
+   "lines": [
+    "Build a",
+    "*combo.*"
+   ],
+   "visual": "bill",
+   "items": [
+    [
+     "Cookies",
+     "₹199"
+    ],
+    [
+     "Health mix",
+     "₹249"
+    ]
+   ],
+   "label": "Combo",
+   "total": "₹419",
+   "note": "Example order"
+  },
+  {
+   "type": "step",
+   "bg": "amber",
+   "say": "Then check what you keep, after fees, ads and returns.",
+   "lines": [
+    "Check what",
+    "*you keep.*"
+   ],
+   "visual": "list",
+   "items": [
+    "After fees",
+    "After ads",
+    "After returns"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": "Follow Marti. One seller fix, every single day.",
+   "lines": [
+    "One seller fix.",
+    "*Every day.*"
+   ]
+  }
+ ]
+}

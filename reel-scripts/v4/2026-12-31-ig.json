@@ -1,0 +1,88 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "Amazon, Flipkart, Blinkit. Who runs it all?",
+   "lines": [
+    "Amazon. Flipkart.",
+    "Blinkit. Zepto.",
+    "*Who runs it all?*"
+   ],
+   "visual": "list",
+   "mark": "?",
+   "items": [
+    "Accounts",
+    "Listings",
+    "Ads"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "blue",
+   "say": "We launch and manage your marketplace accounts.",
+   "lines": [
+    "We launch",
+    "*and manage.*"
+   ],
+   "visual": "list",
+   "items": [
+    "Account setup",
+    "Listings and titles",
+    "Stock and pricing"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "green",
+   "say": "We run your ads, and launch you on quick commerce.",
+   "lines": [
+    "We run",
+    "*your ads.*"
+   ],
+   "visual": "list",
+   "items": [
+    "Amazon and Flipkart",
+    "Meta and Google",
+    "Blinkit, Zepto, Instamart"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "amber",
+   "say": "And every week, you see where your money went.",
+   "lines": [
+    "See where your",
+    "*money went.*"
+   ],
+   "visual": "bars",
+   "label": "Weekly report",
+   "items": [
+    [
+     "Wk 1",
+     45
+    ],
+    [
+     "Wk 2",
+     60
+    ],
+    [
+     "Wk 3",
+     55
+    ],
+    [
+     "Wk 4",
+     80
+    ]
+   ],
+   "note": "Example report"
+  },
+  {
+   "type": "cta",
+   "say": "Follow Marti. One seller fix, every single day.",
+   "lines": [
+    "One seller fix.",
+    "*Every day.*"
+   ]
+  }
+ ]
+}

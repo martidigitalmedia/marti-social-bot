@@ -1,0 +1,76 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "Every buyer question is a gap in your listing.",
+   "lines": [
+    "Buyers asking?",
+    "Your listing has",
+    "*a gap.*"
+   ],
+   "visual": "chat",
+   "items": [
+    {
+     "q": "How many in a pack?"
+    },
+    {
+     "q": "Is it sugar free?"
+    }
+   ],
+   "note": "Example questions"
+  },
+  {
+   "type": "step",
+   "bg": "blue",
+   "say": "Collect questions from Q and A, messages and reviews.",
+   "lines": [
+    "Collect the",
+    "*questions.*"
+   ],
+   "visual": "list",
+   "items": [
+    "Q&A section",
+    "Your DMs",
+    "Your reviews"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "green",
+   "say": "Answer the top three in your bullet points.",
+   "lines": [
+    "Answer the",
+    "*top 3.*"
+   ],
+   "visual": "chat",
+   "items": [
+    {
+     "q": "How many in a pack?",
+     "a": "12 cookies, 200 g"
+    }
+   ],
+   "note": "Example answer"
+  },
+  {
+   "type": "step",
+   "bg": "amber",
+   "say": "And show the biggest one in an image.",
+   "lines": [
+    "Show it in",
+    "*an image.*"
+   ],
+   "visual": "big",
+   "big": "12",
+   "sub": "cookies in every pack",
+   "note": "Example image"
+  },
+  {
+   "type": "cta",
+   "say": "Follow Marti. One seller fix, every single day.",
+   "lines": [
+    "One seller fix.",
+    "*Every day.*"
+   ]
+  }
+ ]
+}

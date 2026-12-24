@@ -1,0 +1,85 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "Running out of stock costs you twice.",
+   "lines": [
+    "Out of stock",
+    "costs you",
+    "*twice.*"
+   ],
+   "visual": "list",
+   "mark": "✕",
+   "items": [
+    "Sales stop",
+    "Ad money wasted"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "blue",
+   "say": "Know how many units you sell in a normal week.",
+   "lines": [
+    "Count your",
+    "*weekly units.*"
+   ],
+   "visual": "bars",
+   "label": "Units sold",
+   "items": [
+    [
+     "Wk 1",
+     62
+    ],
+    [
+     "Wk 2",
+     70
+    ],
+    [
+     "Wk 3",
+     66
+    ],
+    [
+     "Wk 4",
+     84
+    ]
+   ],
+   "note": "Example numbers"
+  },
+  {
+   "type": "step",
+   "bg": "green",
+   "say": "Know how many days a restock takes.",
+   "lines": [
+    "Know your",
+    "*restock days.*"
+   ],
+   "visual": "big",
+   "big": "12",
+   "sub": "days to restock",
+   "note": "Example"
+  },
+  {
+   "type": "step",
+   "bg": "amber",
+   "say": "Reorder before that, plus a little extra.",
+   "lines": [
+    "Then reorder",
+    "*early.*"
+   ],
+   "visual": "list",
+   "items": [
+    "Weekly units known",
+    "Restock days known",
+    "A little extra"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": "Follow Marti. One seller fix, every single day.",
+   "lines": [
+    "One seller fix.",
+    "*Every day.*"
+   ]
+  }
+ ]
+}

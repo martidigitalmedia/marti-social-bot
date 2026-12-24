@@ -1,0 +1,76 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "Don't start twenty twenty-seven with last year's listing.",
+   "lines": [
+    "Don’t start 2027",
+    "with last year’s",
+    "*listing.*"
+   ],
+   "visual": "year",
+   "from": "6",
+   "to": "7",
+   "fest": true
+  },
+  {
+   "type": "step",
+   "bg": "blue",
+   "say": "Check your images. Do they match the pack you sell today?",
+   "lines": [
+    "Check your",
+    "*images.*"
+   ],
+   "visual": "compare",
+   "items": [
+    {
+     "name": "Old photo",
+     "stars": "3.9",
+     "blur": 1
+    },
+    {
+     "name": "Today’s pack",
+     "stars": "4.6"
+    }
+   ],
+   "note": "Example products"
+  },
+  {
+   "type": "step",
+   "bg": "green",
+   "say": "Check that January stock is planned, and ordered.",
+   "lines": [
+    "Check January",
+    "*stock.*"
+   ],
+   "visual": "list",
+   "items": [
+    "Planned",
+    "Ordered",
+    "Arriving on time"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "red",
+   "say": "And end the old offers you forgot.",
+   "lines": [
+    "End your",
+    "*old offers.*"
+   ],
+   "visual": "title",
+   "before": "Diwali offer: 20% off",
+   "after": "Offer ended. Full price is back.",
+   "note": "Example listing"
+  },
+  {
+   "type": "cta",
+   "fest": true,
+   "say": "Happy New Year from Marti. Follow for one seller fix, every day.",
+   "lines": [
+    "Happy New Year.",
+    "*One fix a day.*"
+   ]
+  }
+ ]
+}

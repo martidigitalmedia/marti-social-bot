@@ -2320,7 +2320,9 @@
   "theme_color": "gold",
   "ai_voice": true,
   "reel_style": "v3",
-  "reel_script": "reel-scripts/v3/2026-12-30-ig.json"
+  "reel_script": "reel-scripts/v3/2026-12-30-ig.json",
+  "reel_title": "Don't start 2027 with last year's listing",
+  "reel_text": "Don't start 2027 with last year's listing.\n\nBefore the 1st, check three things: your images match the pack you sell today, January stock is ordered, and old offers have ended.\n\nHappy New Year from all of us at Marti. Send this to a seller who is still working tonight.\n\nFollow for one seller fix every day. Want us to check your listings? Comment AUDIT and we'll send you the free audit link.\n\n#newyear2027 #amazonseller #flipkartseller #d2cbrands"
  },
  {
   "id": "2026-12-30-li",
@@ -2406,5 +2408,85 @@
   "image": null,
   "caption": "As 2026 ends, here are the three numbers I'd want every D2C founder to know about their business going into 2027:\n\n1. What you keep per order. Not revenue: the money left after tax, marketplace fees, ads, product cost and returns.\n\n2. Your conversion rate. Out of everyone who opens your listing, how many buy? It tells you whether to fix traffic or fix the listing.\n\n3. How many customers come back. Repeat buyers are the cheapest sales you'll ever make.\n\nIf you know these three, most decisions get easier: which products to push, where to spend on ads, when a discount makes sense.\n\nIf you don't know them yet, that's a great first job for January.\n\nHappy new year. Which of the three do you track today?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
   "hashtags": "#d2c #ecommerce #newyear"
+ },
+ {
+  "id": "2027-01-01-ig",
+  "date": "2027-01-01",
+  "platform": "instagram",
+  "theme": "Seller habits for 2027",
+  "image": "media/2027-01-01-ig/slide-1.jpg",
+  "type": "list",
+  "cover": [
+   "Happy New Year.",
+   "Make selling",
+   "*simple.*"
+  ],
+  "card": {
+   "kicker": "HAPPY NEW YEAR",
+   "title": "5 seller habits for 2027",
+   "items": [
+    {
+     "tag": "1",
+     "text": "Check your stock every Monday"
+    },
+    {
+     "tag": "2",
+     "text": "Read your new reviews every week"
+    },
+    {
+     "tag": "3",
+     "text": "Know what you keep from each order"
+    },
+    {
+     "tag": "4",
+     "text": "Pause ads that bring no orders"
+    },
+    {
+     "tag": "5",
+     "text": "Improve one listing every week"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "Happy New Year. Big goals fade by February, but small habits stay.\n\n5 habits that keep a store healthy:\n\n1. Check your stock every Monday, before it becomes a problem.\n2. Read your new reviews every week. Buyers tell you what to fix.\n3. Know what you keep from each order, after fees, ads and returns.\n4. Pause ads that bring clicks but no orders, then find out why.\n5. Improve one listing every week. That's about 50 better listings by December.\n\nWhich one will you start with today?\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#newyear2027 #amazonseller #flipkartseller #ecommercetips #d2cbrands",
+  "story_quiz": {
+   "claim": "You need a big plan to sell more in 2027.",
+   "answer": "Myth",
+   "why": "Improving one listing a week adds up to about 50 better listings in a year."
+  },
+  "ai_voice": true,
+  "reel_style": "v4",
+  "reel_script": "reel-scripts/v4/2027-01-01-ig.json",
+  "reel_title": "Out of stock costs you twice",
+  "reel_text": "Running out of stock stops your sales, and it wastes every rupee of ads that brought buyers to an empty listing.\n\nKnow your weekly units, know your restock days, and reorder a little early.\n\nFollow for one seller fix every day. Want us to check your listings? Comment AUDIT and we'll send you the free audit link.\n\n#inventorymanagement #amazonseller #quickcommerce #d2cbrands",
+  "style": "classic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2027-01-01-ig/slide-1.jpg",
+    "media/2027-01-01-ig/slide-2.jpg",
+    "media/2027-01-01-ig/slide-3.jpg",
+    "media/2027-01-01-ig/slide-4.jpg",
+    "media/2027-01-01-ig/slide-5.jpg",
+    "media/2027-01-01-ig/slide-6.jpg",
+    "media/2027-01-01-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2027-01-01-ig/story-teaser.jpg",
+    "newpost": "media/2027-01-01-ig/story-newpost.jpg",
+    "quiz": "media/2027-01-01-ig/story-quiz.jpg",
+    "answer": "media/2027-01-01-ig/story-answer.jpg",
+    "cta": "media/2027-01-01-ig/story-cta.jpg"
+   }
+  }
+ },
+ {
+  "id": "2027-01-01-li",
+  "date": "2027-01-01",
+  "platform": "linkedin",
+  "theme": "One habit for 2027",
+  "caption": "Happy New Year.\n\nOne idea for every seller starting 2027: pick a habit, not a target.\n\n\"Double my sales\" is a target. You can't do it on a Monday morning.\n\n\"Improve one listing every week\" is a habit. Better photos this week, a clearer title next week, three buyer questions answered the week after.\n\nDo it 50 times and your store looks very different by December.\n\nWhat's the one habit you'd pick for your store this year?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
+  "hashtags": "#ecommerce #d2c #amazonseller"
  }
 ]

@@ -2,28 +2,30 @@
 // Uses its own hidden Edge window with a throwaway profile; it never touches anyone's open browser. Free, no tokens.
 //   node tools/reel4.mjs <page.html> <work dir | script.json> <out.mp4> [--still=0,1.5,3]
 // With a script.json (the daily reels) the voice is made here from each scene's "say".
+//   node tools/reel4.mjs reel-pages/carousel.html <carousel.json> <folder> --slides      makes slide-1.jpg, slide-2.jpg ...
 // The page provides window.setup(timing) -> total seconds, and window.seek(t). The work dir holds line-N.wav.
 import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { spawn, execFileSync } from "node:child_process"; import { pathToFileURL } from "node:url"; import { createRequire } from "node:module";
 const sharp = createRequire(import.meta.url)("sharp");
 try { os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL); } catch {}
-let [page, dir, out] = process.argv.slice(2, 5).map((p) => path.resolve(p)); const still = process.argv.find((a) => a.startsWith("--still=")), secs = +(process.argv.find((a) => a.startsWith("--secs=")) || "").slice(7) || 0;   // --secs=1 films only the first second (a quick test)
+let [page, dir, out] = process.argv.slice(2, 5).map((p) => path.resolve(p)); const still = process.argv.find((a) => a.startsWith("--still=")), slides = process.argv.includes("--slides"), secs = +(process.argv.find((a) => a.startsWith("--secs=")) || "").slice(7) || 0;   // --secs=1 films only the first second (a quick test)
 const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/i, "$1")).replace(/%20/g, " "), W = 1080, H = 1920, FPS = 30;
 const busy = () => { const m = Math.floor(Date.now() / 60000 + 330) % 1440; return [420, 540, 750, 1125].some((x) => m >= x - 5 && m < x + 35); };   // posting comes first
 const postingFirst = async () => { while (busy()) await new Promise((r) => setTimeout(r, 30000)); };
 const edge = ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"].find((p) => fs.existsSync(p));
 
 let script = null;
-if (dir.endsWith(".json")) {
+if (slides) script = JSON.parse(fs.readFileSync(dir, "utf8"));
+else if (dir.endsWith(".json")) {
   script = JSON.parse(fs.readFileSync(dir, "utf8")); const base = path.basename(dir, ".json"); dir = path.join(os.tmpdir(), "marti-reel4-" + base); fs.mkdirSync(dir, { recursive: true });
   const lines = JSON.stringify(script.scenes.map((s) => s.say)), f = path.join(dir, "lines.json");
   if (!fs.existsSync(f) || fs.readFileSync(f, "utf8") !== lines) { fs.readdirSync(dir).filter((x) => x.startsWith("line-")).forEach((x) => fs.rmSync(path.join(dir, x))); fs.writeFileSync(f, lines); execFileSync("python", [path.join(here, "voice.py"), f, dir, script.voice || "af_heart"], { stdio: ["ignore", "ignore", "ignore"] }); }
 }
-const durs = []; for (let i = 0; fs.existsSync(path.join(dir, `line-${i}.wav`)); i++) {
+const durs = []; if (!slides) for (let i = 0; fs.existsSync(path.join(dir, `line-${i}.wav`)); i++) {
   const o = path.join(dir, `cut-${i}.wav`), sil = "silenceremove=start_periods=1:start_threshold=-42dB";
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(dir, `line-${i}.wav`), "-af", `${sil},areverse,${sil},areverse,atempo=1.03`, "-ar", "48000", o]);
   durs.push(+execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", o]).toString());
 }
-if (!still) await postingFirst();
+if (!still && !slides) await postingFirst();
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), "marti-reel4-"));
 const br = spawn(edge, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${prof}`, "--no-first-run", "--disable-extensions", "--allow-file-access-from-files", "--hide-scrollbars", "--force-device-scale-factor=1", "--window-size=1500,2300", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--disable-background-timer-throttling", "--disable-features=CalculateNativeWinOcclusion", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
 const ws = await new Promise((ok, no) => { let s = ""; br.stderr.on("data", (d) => { s += d; const m = s.match(/ws:\/\/\S+/); if (m) ok(m[0]); }); setTimeout(() => no(new Error("Edge did not start: " + s.slice(-300))), 25000); });
@@ -41,7 +43,11 @@ const open = async () => {
 };
 const shot = async (s, t) => { await run(s, `seek(${t.toFixed(4)});new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))`); return Buffer.from((await send("Page.captureScreenshot", { format: "jpeg", quality: 96, clip: { x: 0, y: 0, width: W, height: H, scale: 1 }, captureBeyondViewport: false }, s)).data, "base64"); };
 try {
-  if (still) {
+  if (slides) {   // a carousel: one 1080 x 1350 JPEG per slide
+    const s = await open(); fs.mkdirSync(out, { recursive: true });
+    for (let i = 0; i < info.slides; i++) { await shot(s, i); const b = await shot(s, i); await sharp(b).extract({ left: 0, top: 0, width: 1080, height: 1350 }).jpeg({ quality: 90, chromaSubsampling: "4:4:4" }).toFile(path.join(out, `slide-${i + 1}.jpg`)); }
+    console.log(`${info.slides} slides in ${out}`);
+  } else if (still) {
     const s = await open(), T = still.slice(8).split(",").map(Number), c = Math.min(6, T.length), ims = [];
     for (const t of T) ims.push({ input: await sharp(await shot(s, t)).resize(still.includes("full") ? 1080 : 360).toBuffer(), left: (ims.length % c) * 360, top: Math.floor(ims.length / c) * 640 });
     await sharp({ create: { width: 360 * c, height: 640 * Math.ceil(T.length / c), channels: 3, background: "#888" } }).composite(ims).jpeg({ quality: 88 }).toFile(script ? out.replace(/\.mp4$/, "-sheet.jpg") : path.join(dir, "sheet.jpg")); console.log(JSON.stringify(info));

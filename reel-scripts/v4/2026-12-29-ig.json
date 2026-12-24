@@ -1,0 +1,81 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "Cheaper price. Still no sale? Here's why.",
+   "lines": [
+    "Cheaper price.",
+    "Still no",
+    "*sale?*"
+   ],
+   "visual": "compare",
+   "items": [
+    {
+     "name": "₹199",
+     "stars": "3.9",
+     "blur": 1
+    },
+    {
+     "name": "₹229",
+     "stars": "4.6"
+    }
+   ],
+   "note": "Example products"
+  },
+  {
+   "type": "step",
+   "bg": "blue",
+   "say": "Buyers compare your images, not only your price.",
+   "lines": [
+    "They compare",
+    "*your images.*"
+   ],
+   "visual": "compare",
+   "items": [
+    {
+     "name": "Blurry pack",
+     "stars": "3.9",
+     "blur": 1
+    },
+    {
+     "name": "Clear pack",
+     "stars": "4.6"
+    }
+   ],
+   "note": "Example products"
+  },
+  {
+   "type": "step",
+   "bg": "green",
+   "say": "They compare reviews, and how fast it arrives.",
+   "lines": [
+    "Then reviews",
+    "*and speed.*"
+   ],
+   "visual": "list",
+   "items": [
+    "Ratings and reviews",
+    "Delivery time"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "amber",
+   "say": "So check your product as a tiny tile, on your phone.",
+   "lines": [
+    "Check it as",
+    "*a tiny tile.*"
+   ],
+   "visual": "tiles",
+   "note": "Example search page"
+  },
+  {
+   "type": "cta",
+   "say": "Follow Marti. One seller fix, every single day.",
+   "lines": [
+    "One seller fix.",
+    "*Every day.*"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "Is your listing quietly losing buyers?",
+   "lines": [
+    "Is your listing",
+    "losing buyers",
+    "*quietly?*"
+   ],
+   "visual": "list",
+   "mark": "?",
+   "items": [
+    "Images",
+    "Title",
+    "Price",
+    "Ads"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "blue",
+   "say": "Send us your store link. It takes two minutes.",
+   "lines": [
+    "Send us your",
+    "*store link.*"
+   ],
+   "visual": "big",
+   "big": "2",
+   "sub": "minutes. No call needed."
+  },
+  {
+   "type": "step",
+   "bg": "green",
+   "say": "We check your listing, images, pricing and ads.",
+   "lines": [
+    "We check",
+    "*all four.*"
+   ],
+   "visual": "list",
+   "items": [
+    "Listing",
+    "Images",
+    "Pricing",
+    "Ads"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "amber",
+   "say": "In forty-eight hours, you get your top three fixes. Free.",
+   "lines": [
+    "Your top 3 fixes.",
+    "*Free.*"
+   ],
+   "visual": "big",
+   "big": "48",
+   "sub": "hours to your report"
+  },
+  {
+   "type": "cta",
+   "say": "Follow Marti. One seller fix, every single day.",
+   "lines": [
+    "One seller fix.",
+    "*Every day.*"
+   ]
+  }
+ ]
+}

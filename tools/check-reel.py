@@ -2,8 +2,14 @@
   python tools/check-reel.py reel-scripts/v4/<id>.json [reel.mp4]      exit code 0 = passes"""
 import json, re, subprocess, sys
 from pathlib import Path
-VIS = {"search": "query", "reviews": "items", "title": "after", "list": "items"}
+VIS = {"search": "query", "reviews": "items", "title": "after", "list": "items", "chat": "items", "bill": "total", "compare": "items", "tiles": "note", "big": "big", "bars": "items", "year": "to"}
+MADE_UP = ("search", "reviews", "title", "chat", "bill", "compare", "tiles", "bars")   # invented on screen, so they must say "Example"
 BAD = r"guarantee|double your sales|100%|no\.? ?1 agency|best agency|only \d+ (slots|seats)|limited (slots|seats)|\bBMW\b|\[|\]|testimonial|our clients? (made|earned|grew)"
+
+
+def texts(x):
+    """Every word in a scene, without the JSON punctuation."""
+    return [x] if isinstance(x, str) else [t for v in (x.values() if isinstance(x, dict) else x) for t in texts(v)] if isinstance(x, (dict, list)) else []
 
 
 def check(s):
@@ -23,8 +29,8 @@ def check(s):
             v = x.get("visual")
             if v not in VIS: e.append(f"{n}: visual must be one of {', '.join(VIS)}")
             elif not x.get(VIS[v]): e.append(f"{n}: visual '{v}' needs '{VIS[v]}'")
-            if x.get("type") == "step" and v in ("search", "reviews", "title") and not re.match("example", x.get("note", ""), re.I): e.append(f"{n}: made-up {v} must carry a note starting with 'Example'")
-        m = re.search(BAD, json.dumps(x, ensure_ascii=False)[1:-1].replace('"items": [', "").replace('"lines": [', "").replace("]", ""), re.I)
+            if (x.get("type") == "step" or v not in ("search",)) and v in MADE_UP and not re.match("example", x.get("note", ""), re.I): e.append(f"{n}: made-up {v} must carry a note starting with 'Example'")
+        m = re.search(BAD, " ".join(texts(x)), re.I)
         if m: e.append(f"{n}: not allowed: '{m.group(0)}'")
     if sc and "follow" not in sc[-1].get("say", "").lower(): e.append("the last line must ask people to follow")
     return e
