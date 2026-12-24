@@ -176,8 +176,10 @@ def problems(p):
         dt.date.fromisoformat(p.get("date", ""))
     except ValueError:
         out.append("date must be YYYY-MM-DD")
-    if re.search(r"\[[^\]]*\]", p.get("caption", "")):
+    if re.search(r"\[[^\]]*\]", p.get("caption", "") + p.get("reel_text", "")):
         out.append("caption still has [brackets] to fill in")
+    if len(p.get("reel_text", "")) > 2100:
+        out.append("reel_text too long")
     img = p.get("image")
     if img:
         if not (ROOT / img).exists():
@@ -360,6 +362,8 @@ AI_NOTE = "Voiceover generated with AI."  # Meta asks for realistic AI-made audi
 
 
 def reel_caption(p):
+    if p.get("reel_text"):   # this reel has its own approved caption (e.g. the founder reel): use it word for word
+        return p["reel_text"] + ("\n\n" + AI_NOTE if p.get("ai_voice") else "")
     first = p["caption"].split("\n\n")[0]
     return (first + "\n\nThe full post is on our profile. Save this reel for later."
             + "\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link."
@@ -577,6 +581,9 @@ def li_carousel_publish(p, token):
 
 
 def li_video_text(p, link=False):
+    if p.get("reel_text"):
+        return li_text({"caption": p["reel_text"] + (f"\n\nFree audit: {LI_LINK}" if link else "")
+                        + ("\n\n" + AI_NOTE if p.get("ai_voice") else "")})
     first = p["caption"].split("\n\n")[0]
     return li_text({"caption": first + "\n\n" + LI_CTA + (": " + LI_LINK if link else " (link in the first comment).")
                     + ("\n\n" + AI_NOTE if p.get("ai_voice") else ""), "hashtags": p.get("hashtags")})
@@ -607,7 +614,7 @@ def li_video_publish(p, token):
     body = {
         "author": author, "commentary": li_video_text(p), "visibility": "PUBLIC",
         "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [], "thirdPartyDistributionChannels": []},
-        "content": {"media": {"id": v["video"], "title": p.get("theme", "Marti Digital Media")}},
+        "content": {"media": {"id": v["video"], "title": p.get("reel_title") or p.get("theme", "Marti Digital Media")}},
         "lifecycleState": "PUBLISHED", "isReshareDisabledByAuthor": False,
     }
     _, h, _ = http("POST", "https://api.linkedin.com/rest/posts", headers=li_headers(token), json_body=body)

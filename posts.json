@@ -1816,12 +1816,11 @@
     "answer": "media/2026-12-24-ig/story-answer.jpg",
     "cta": "media/2026-12-24-ig/story-cta.jpg"
    },
-   "reel": "media/2026-12-24-ig/reel.mp4"
+   "reel": "media/2026-12-24-ig/reel-founder.mp4"
   },
   "theme_color": "gold",
   "ai_voice": true,
-  "reel_style": "v3",
-  "reel_script": "reel-scripts/v3/2026-12-24-ig.json",
+  "reel_style": "v4-founder",
   "done": {
    "story_teaser": {
     "at": "2026-12-23T18:48+05:30",
@@ -1886,7 +1885,9 @@
    "at": "2026-12-24T07:11+05:30",
    "id": "17973066081231840",
    "link": "https://www.instagram.com/p/DhUC64DCQKx/"
-  }
+  },
+  "reel_title": "Meet the founder of Marti Digital Media",
+  "reel_text": "Don't hire an agency until you know who is checking your numbers.\n\nI'm Maruthi, founder of Marti Digital Media and a software engineer for 6+ years. I personally review every client's plan and numbers, and you talk to me directly. No lock-in, 30 days' notice.\n\nFollow for one seller fix every day. Want a free listing check? Comment AUDIT."
  },
  {
   "id": "2026-12-24-li",

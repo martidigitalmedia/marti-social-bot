@@ -32,5 +32,7 @@ Set by the founder: every reel must look top-tier and **win followers on Instagr
 4. The same command without `--still` renders the video (it waits by itself around posting times).
 5. `python tools/check-reel.py reel-scripts/v4/<id>.json samples/v4/<id>.mp4`, then copy it to `media/<id>/reel.mp4` and set `ai_voice: true`, `reel_style: "v4"` and `reel_script` on the post.
 
+A reel that needs its own caption (instead of the first paragraph of its post) gets `reel_text`, used word for word on all three platforms, and `reel_title` for LinkedIn.
+
 ## Measure
 Every Sunday, compare reels by **followers gained, sends per reach and watch time**. Use the best hook style more and drop the weakest. Views alone don't count as a win.
