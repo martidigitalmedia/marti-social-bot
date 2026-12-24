@@ -468,6 +468,16 @@ def collect_metrics(posts, token):
         save_stats(st)
     except (ApiError, KeyError) as e:
         print("  followers: not available:", str(e)[:200])
+    try:   # the Facebook Page's followers too; only a number for the morning meeting, so it must never fail a run
+        fb = os.environ.get("FB_PAGE_TOKEN")
+        if fb:
+            pg = fb_page(fb)
+            _, _, r = http("GET", f"{FB}/{pg['id']}?" + urllib.parse.urlencode({"fields": "followers_count", "access_token": pg["token"]}))
+            if isinstance(r, dict) and isinstance(r.get("followers_count"), int):
+                st.setdefault("fb_followers", {})[now.date().isoformat()] = r["followers_count"]
+                save_stats(st)
+    except Exception as e:
+        print("  Facebook followers: not available:", type(e).__name__)
     print(f"  insights updated for {got} item(s)")
 
 

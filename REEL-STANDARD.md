@@ -36,3 +36,16 @@ A reel that needs its own caption (instead of the first paragraph of its post) g
 
 ## Measure
 Every Sunday, compare reels by **followers gained, sends per reach and watch time**. Use the best hook style more and drop the weakest. Views alone don't count as a win.
+
+## Posts follow the same standard
+Since 24 Dec 2026 carousels use the same look as the founder reel. After `node tools/build.cjs <id> --no-reel` has made the stories, run:
+
+```
+python tools/carousel4.py <id>
+```
+
+It makes the cover from the reel's hook (or from the post's own `"cover"` lines), then one idea per slide, then Follow. 2 to 10 slides. Look at every slide before uploading.
+
+- One idea per slide, 12 words at most. If it needs more, it is two slides.
+- The cover must stop someone who has never heard of us: a problem or a question, never the topic's name.
+- Festivals and big days: follow [EVENTS.md](EVENTS.md).
