@@ -1,0 +1,78 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "Sankranti orders come early. Is your store ready?",
+   "lines": [
+    "Sankranti orders",
+    "come early.",
+    "*Ready?*"
+   ],
+   "visual": "list",
+   "mark": "?",
+   "items": [
+    "Stock",
+    "Gift packs",
+    "Delivery"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "blue",
+   "say": "Count your festive stock today, and reorder early.",
+   "lines": [
+    "Count your",
+    "*stock today.*"
+   ],
+   "visual": "list",
+   "items": [
+    "Gift items",
+    "Festive foods",
+    "Reorder early"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "green",
+   "say": "Show gift packs clearly: what's inside, and the price.",
+   "lines": [
+    "Show your",
+    "*gift pack.*"
+   ],
+   "visual": "bill",
+   "items": [
+    [
+     "Til laddoo",
+     "₹249"
+    ],
+    [
+     "Gift box",
+     "₹99"
+    ]
+   ],
+   "label": "Gift pack",
+   "total": "₹348",
+   "note": "Example gift pack"
+  },
+  {
+   "type": "step",
+   "bg": "amber",
+   "say": "And plan delivery so it arrives before the fourteenth.",
+   "lines": [
+    "Arrive before",
+    "*the 14th.*"
+   ],
+   "visual": "big",
+   "big": "14",
+   "sub": "January. Plan delivery to arrive before it."
+  },
+  {
+   "type": "cta",
+   "say": "Follow Marti. One seller fix, every single day.",
+   "lines": [
+    "One seller fix.",
+    "*Every day.*"
+   ]
+  }
+ ]
+}

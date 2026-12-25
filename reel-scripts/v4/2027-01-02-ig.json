@@ -1,0 +1,78 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "More keywords in your title? That's costing you sales.",
+   "lines": [
+    "More keywords?",
+    "That’s costing",
+    "*you sales.*"
+   ],
+   "visual": "list",
+   "mark": "?",
+   "items": [
+    "More keywords",
+    "Copy the top seller",
+    "List and forget"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "blue",
+   "say": "Buyers read your title on a small phone. Keep it clear.",
+   "lines": [
+    "Keep your title",
+    "*clear.*"
+   ],
+   "visual": "title",
+   "before": "Ragi Cookie Snack Kids Healthy Best",
+   "after": "Ragi Cookies for Kids, No Maida, 200 g",
+   "note": "Example listing"
+  },
+  {
+   "type": "step",
+   "bg": "green",
+   "say": "Don't copy the top seller. Show what makes you different.",
+   "lines": [
+    "Don’t copy.",
+    "*Stand out.*"
+   ],
+   "visual": "compare",
+   "items": [
+    {
+     "name": "Same as everyone",
+     "stars": "4.1",
+     "blur": 1
+    },
+    {
+     "name": "Clearly different",
+     "stars": "4.5"
+    }
+   ],
+   "note": "Example products"
+  },
+  {
+   "type": "step",
+   "bg": "amber",
+   "say": "And fix your listing a little, every month.",
+   "lines": [
+    "Fix it a little,",
+    "*every month.*"
+   ],
+   "visual": "list",
+   "items": [
+    "New reviews",
+    "New questions",
+    "New season"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": "Follow Marti. One seller fix, every single day.",
+   "lines": [
+    "One seller fix.",
+    "*Every day.*"
+   ]
+  }
+ ]
+}

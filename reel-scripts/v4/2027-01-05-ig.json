@@ -1,0 +1,73 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "Great product. One-star review. Check the box.",
+   "lines": [
+    "Great product.",
+    "One-star review.",
+    "*Check the box.*"
+   ],
+   "visual": "reviews",
+   "items": [
+    "Arrived ==damaged==. Sad.",
+    "Box was ==leaking==."
+   ],
+   "note": "Example reviews"
+  },
+  {
+   "type": "step",
+   "bg": "blue",
+   "say": "Pack it to survive drops. Test one parcel yourself.",
+   "lines": [
+    "Pack it to",
+    "*survive drops.*"
+   ],
+   "visual": "list",
+   "items": [
+    "Strong box",
+    "Fill the gaps",
+    "Test one parcel"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "green",
+   "say": "Seal liquids and powders twice, so nothing leaks.",
+   "lines": [
+    "Seal it",
+    "*twice.*"
+   ],
+   "visual": "list",
+   "items": [
+    "Liquids",
+    "Powders",
+    "Oils"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "red",
+   "say": "And ship on time. Late parcels get bad reviews too.",
+   "lines": [
+    "Ship it",
+    "*on time.*"
+   ],
+   "visual": "chat",
+   "items": [
+    {
+     "q": "Where is my order?"
+    }
+   ],
+   "note": "Example message"
+  },
+  {
+   "type": "cta",
+   "say": "Follow Marti. One seller fix, every single day.",
+   "lines": [
+    "One seller fix.",
+    "*Every day.*"
+   ]
+  }
+ ]
+}

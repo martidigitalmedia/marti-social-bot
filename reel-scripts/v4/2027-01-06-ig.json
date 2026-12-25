@@ -1,0 +1,75 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "A bad review can be your best free advice.",
+   "lines": [
+    "A bad review is",
+    "free",
+    "*advice.*"
+   ],
+   "visual": "reviews",
+   "items": [
+    "Too ==small== for the price.",
+    "Pack was ==hard to open==."
+   ],
+   "note": "Example reviews"
+  },
+  {
+   "type": "step",
+   "bg": "blue",
+   "say": "Read what they complain about. That's your fix list.",
+   "lines": [
+    "Read the",
+    "*complaint.*"
+   ],
+   "visual": "list",
+   "items": [
+    "Size",
+    "Taste",
+    "Packing",
+    "Photo"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "green",
+   "say": "Where you can reply, stay calm and helpful.",
+   "lines": [
+    "Reply calmly.",
+    "*Others read it.*"
+   ],
+   "visual": "chat",
+   "items": [
+    {
+     "q": "Too small for the price.",
+     "a": "Sorry! Size in grams is now in our photos."
+    }
+   ],
+   "note": "Example reply"
+  },
+  {
+   "type": "step",
+   "bg": "red",
+   "say": "And never ask friends for fake five-star reviews.",
+   "lines": [
+    "No fake",
+    "*reviews.*"
+   ],
+   "visual": "list",
+   "items": [
+    "Not from friends",
+    "Not paid",
+    "Only real buyers"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": "Follow Marti. One seller fix, every single day.",
+   "lines": [
+    "One seller fix.",
+    "*Every day.*"
+   ]
+  }
+ ]
+}

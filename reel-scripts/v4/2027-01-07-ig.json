@@ -1,0 +1,79 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "Always chasing new buyers? Look at who came back.",
+   "lines": [
+    "Always chasing",
+    "new buyers?",
+    "*Look back.*"
+   ],
+   "visual": "bars",
+   "label": "Example",
+   "items": [
+    [
+     "New",
+     70
+    ],
+    [
+     "Came back",
+     20
+    ]
+   ],
+   "note": "Example numbers"
+  },
+  {
+   "type": "step",
+   "bg": "blue",
+   "say": "Keep the same quality in every single order.",
+   "lines": [
+    "Same quality,",
+    "*every order.*"
+   ],
+   "visual": "list",
+   "items": [
+    "Same taste",
+    "Same size",
+    "Same pack"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "green",
+   "say": "Stay in stock. An empty listing sends them elsewhere.",
+   "lines": [
+    "Stay",
+    "*in stock.*"
+   ],
+   "visual": "big",
+   "big": "0",
+   "sub": "units left means a lost buyer"
+  },
+  {
+   "type": "step",
+   "bg": "amber",
+   "say": "And offer a refill, or a better value bigger pack.",
+   "lines": [
+    "Offer a",
+    "*refill pack.*"
+   ],
+   "visual": "bill",
+   "items": [
+    [
+     "Refill pack",
+     "₹299"
+    ]
+   ],
+   "total": "₹299",
+   "note": "Example order"
+  },
+  {
+   "type": "cta",
+   "say": "Follow Marti. One seller fix, every single day.",
+   "lines": [
+    "One seller fix.",
+    "*Every day.*"
+   ]
+  }
+ ]
+}

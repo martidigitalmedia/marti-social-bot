@@ -1,0 +1,79 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "Lots of views, very few clicks. Why?",
+   "lines": [
+    "Lots of views.",
+    "Few clicks.",
+    "*Why?*"
+   ],
+   "visual": "bars",
+   "label": "Example",
+   "items": [
+    [
+     "Views",
+     90
+    ],
+    [
+     "Clicks",
+     12
+    ]
+   ],
+   "note": "Example numbers"
+  },
+  {
+   "type": "step",
+   "bg": "blue",
+   "say": "Your main image must be clear, even as a tiny tile.",
+   "lines": [
+    "Clear image,",
+    "*even tiny.*"
+   ],
+   "visual": "tiles",
+   "note": "Example search page"
+  },
+  {
+   "type": "step",
+   "bg": "green",
+   "say": "Say what it is, and the size, in the first words.",
+   "lines": [
+    "First words",
+    "*matter most.*"
+   ],
+   "visual": "title",
+   "before": "Premium Quality Healthy Snack",
+   "after": "Ragi Cookies, 200 g, No Maida",
+   "note": "Example listing"
+  },
+  {
+   "type": "step",
+   "bg": "amber",
+   "say": "Then check your price next to the products beside you.",
+   "lines": [
+    "Check the price",
+    "*beside you.*"
+   ],
+   "visual": "compare",
+   "items": [
+    {
+     "name": "Your price",
+     "stars": "4.3"
+    },
+    {
+     "name": "Next to you",
+     "stars": "4.3"
+    }
+   ],
+   "note": "Example products"
+  },
+  {
+   "type": "cta",
+   "say": "Follow Marti. One seller fix, every single day.",
+   "lines": [
+    "One seller fix.",
+    "*Every day.*"
+   ]
+  }
+ ]
+}

@@ -2624,5 +2624,516 @@
   "theme": "One habit for 2027",
   "caption": "Happy New Year.\n\nOne idea for every seller starting 2027: pick a habit, not a target.\n\n\"Double my sales\" is a target. You can't do it on a Monday morning.\n\n\"Improve one listing every week\" is a habit. Better photos this week, a clearer title next week, three buyer questions answered the week after.\n\nDo it 50 times and your store looks very different by December.\n\nWhat's the one habit you'd pick for your store this year?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
   "hashtags": "#ecommerce #d2c #amazonseller"
+ },
+ {
+  "id": "2027-01-02-ig",
+  "date": "2027-01-02",
+  "platform": "instagram",
+  "theme": "Listing myths that cost sales",
+  "image": "media/2027-01-02-ig/slide-1.jpg",
+  "type": "mythfact",
+  "card": {
+   "kicker": "MYTH VS FACT",
+   "title": "Listing myths that cost you sales",
+   "items": [
+    {
+     "tag": "MYTH",
+     "text": "More keywords in the title means more sales"
+    },
+    {
+     "tag": "FACT",
+     "text": "A clear, readable title gets more clicks"
+    },
+    {
+     "tag": "MYTH",
+     "text": "Copy the top seller's listing and you'll win"
+    },
+    {
+     "tag": "FACT",
+     "text": "Show what makes your product different"
+    },
+    {
+     "tag": "MYTH",
+     "text": "Once it's live, a listing is done"
+    },
+    {
+     "tag": "FACT",
+     "text": "Good listings get small fixes every month"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "Three listing myths that quietly cost sellers orders.\n\nMyth: stuffing more keywords into your title brings more sales.\nFact: buyers read titles on a small phone screen. A clear title with the product, the key benefit and the size gets the click.\n\nMyth: copy the top seller's listing and you'll win too.\nFact: if your listing looks the same as theirs, buyers have no reason to pick you. Show what makes your product different.\n\nMyth: once a listing is live, it's done.\nFact: reviews, questions and seasons change. Good listings get small fixes every month.\n\nWhich myth did you believe? Tell us in the comments.\n\nSend this to a seller friend who needs it.\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#amazonseller #flipkartseller #listingoptimization #ecommerceindia #d2cbrands",
+  "story_quiz": {
+   "claim": "More keywords in your title means more sales.",
+   "answer": "Myth",
+   "why": "Buyers read titles on a small phone screen. A clear title with the product, key benefit and size gets the click."
+  },
+  "style": "classic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2027-01-02-ig/slide-1.jpg",
+    "media/2027-01-02-ig/slide-2.jpg",
+    "media/2027-01-02-ig/slide-3.jpg",
+    "media/2027-01-02-ig/slide-4.jpg",
+    "media/2027-01-02-ig/slide-5.jpg",
+    "media/2027-01-02-ig/slide-6.jpg",
+    "media/2027-01-02-ig/slide-7.jpg",
+    "media/2027-01-02-ig/slide-8.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2027-01-02-ig/story-teaser.jpg",
+    "newpost": "media/2027-01-02-ig/story-newpost.jpg",
+    "quiz": "media/2027-01-02-ig/story-quiz.jpg",
+    "answer": "media/2027-01-02-ig/story-answer.jpg",
+    "cta": "media/2027-01-02-ig/story-cta.jpg"
+   },
+   "reel": "media/2027-01-02-ig/reel.mp4"
+  },
+  "ai_voice": true,
+  "reel_style": "v4",
+  "reel_script": "reel-scripts/v4/2027-01-02-ig.json"
+ },
+ {
+  "id": "2027-01-03-ig",
+  "date": "2027-01-03",
+  "platform": "instagram",
+  "theme": "Sankranti and Pongal prep",
+  "image": "media/2027-01-03-ig/slide-1.jpg",
+  "type": "list",
+  "card": {
+   "kicker": "SANKRANTI AND PONGAL",
+   "title": "Get your store ready for Sankranti",
+   "items": [
+    {
+     "tag": "1",
+     "text": "Count festive and gift stock now"
+    },
+    {
+     "tag": "2",
+     "text": "Show gift packs: what's inside and the price"
+    },
+    {
+     "tag": "3",
+     "text": "Add festival words only if the product fits"
+    },
+    {
+     "tag": "4",
+     "text": "Plan delivery to arrive before the 14th"
+    },
+    {
+     "tag": "5",
+     "text": "End festive offers when the festival ends"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "Sankranti and Pongal are on 14 January (15 January in Karnataka). Festive orders start days before, so the time to prepare is now.\n\n5 things to check this week:\n1. Stock: count your festive and gift items today, and reorder early.\n2. Gift packs: if you sell one, show it with a clear photo, what's inside and the price.\n3. Words: add festival words like \"Sankranti gift\" to your listing only if the product really fits.\n4. Delivery: plan so orders reach buyers before the 14th, and check the platform's current delivery timelines.\n5. After: end festive offers and wording once the festival is over.\n\nDo you sell anything people buy for Sankranti or Pongal? Tell us below.\n\nSave this and check it off this week.\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#sankranti #pongal #ecommerceindia #amazonseller #d2cbrands",
+  "story_quiz": {
+   "claim": "Festive orders start on the festival day itself.",
+   "answer": "Myth",
+   "why": "Buyers order days before so it arrives in time. Plan your stock and delivery early."
+  },
+  "style": "classic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2027-01-03-ig/slide-1.jpg",
+    "media/2027-01-03-ig/slide-2.jpg",
+    "media/2027-01-03-ig/slide-3.jpg",
+    "media/2027-01-03-ig/slide-4.jpg",
+    "media/2027-01-03-ig/slide-5.jpg",
+    "media/2027-01-03-ig/slide-6.jpg",
+    "media/2027-01-03-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2027-01-03-ig/story-teaser.jpg",
+    "newpost": "media/2027-01-03-ig/story-newpost.jpg",
+    "quiz": "media/2027-01-03-ig/story-quiz.jpg",
+    "answer": "media/2027-01-03-ig/story-answer.jpg",
+    "cta": "media/2027-01-03-ig/story-cta.jpg"
+   },
+   "reel": "media/2027-01-03-ig/reel.mp4"
+  },
+  "ai_voice": true,
+  "reel_style": "v4",
+  "reel_script": "reel-scripts/v4/2027-01-03-ig.json"
+ },
+ {
+  "id": "2027-01-04-ig",
+  "date": "2027-01-04",
+  "platform": "instagram",
+  "theme": "Click-through rate explained",
+  "image": "media/2027-01-04-ig/slide-1.jpg",
+  "type": "formula",
+  "card": {
+   "kicker": "SALES IN PLAIN WORDS",
+   "title": "Seen by many, clicked by few?",
+   "items": [
+    {
+     "tag": "Image",
+     "text": "Main image clear even as a tiny tile"
+    },
+    {
+     "tag": "Title",
+     "text": "What it is and the size, in the first words"
+    },
+    {
+     "tag": "Price",
+     "text": "Fair next to the products shown beside you"
+    },
+    {
+     "tag": "Rating",
+     "text": "Fix what buyers complain about in reviews"
+    }
+   ],
+   "cta": "Save this post",
+   "box": "Click-through rate = Clicks ÷ Times shown"
+  },
+  "caption": "Lots of people see your product, but few click? That's a click-through rate problem.\n\nClick-through rate = clicks ÷ the number of times your product was shown.\n\nIf it's low, buyers are scrolling past you in search. Check these first:\nImage: is your main image clear even as a tiny tile on a phone?\nTitle: do the first few words say what it is, the key benefit and the size?\nPrice: is it fair next to the products shown beside you?\nRating: are you reading reviews and fixing what buyers complain about?\n\nYour ads dashboard shows clicks and impressions. Look at yours this week.\n\nWhich of these four would you fix first?\n\nSend this to a seller friend who runs ads.\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#amazonads #amazonseller #flipkartseller #ecommercetips #d2cbrands",
+  "story_quiz": {
+   "claim": "If people see your product, they will click on it.",
+   "answer": "Myth",
+   "why": "Seen is not clicked. A clear main image, a clear title and a fair price get the click."
+  },
+  "style": "topic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2027-01-04-ig/slide-1.jpg",
+    "media/2027-01-04-ig/slide-2.jpg",
+    "media/2027-01-04-ig/slide-3.jpg",
+    "media/2027-01-04-ig/slide-4.jpg",
+    "media/2027-01-04-ig/slide-5.jpg",
+    "media/2027-01-04-ig/slide-6.jpg",
+    "media/2027-01-04-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2027-01-04-ig/story-teaser.jpg",
+    "newpost": "media/2027-01-04-ig/story-newpost.jpg",
+    "quiz": "media/2027-01-04-ig/story-quiz.jpg",
+    "answer": "media/2027-01-04-ig/story-answer.jpg",
+    "cta": "media/2027-01-04-ig/story-cta.jpg"
+   },
+   "reel": "media/2027-01-04-ig/reel.mp4"
+  },
+  "ai_voice": true,
+  "reel_style": "v4",
+  "reel_script": "reel-scripts/v4/2027-01-04-ig.json"
+ },
+ {
+  "id": "2027-01-05-ig",
+  "date": "2027-01-05",
+  "platform": "instagram",
+  "theme": "Packing and dispatch",
+  "image": "media/2027-01-05-ig/slide-1.jpg",
+  "type": "list",
+  "card": {
+   "kicker": "SELLER MISTAKE",
+   "title": "Good product, bad review? Check the box",
+   "items": [
+    {
+     "tag": "1",
+     "text": "Pack it to survive drops and rough handling"
+    },
+    {
+     "tag": "2",
+     "text": "Seal liquids and powders twice"
+    },
+    {
+     "tag": "3",
+     "text": "Ship on time, every time"
+    },
+    {
+     "tag": "4",
+     "text": "Add a card: how to use it"
+    },
+    {
+     "tag": "5",
+     "text": "Search reviews for damaged, leaked or late"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "A good product can still get a bad review if it arrives broken, leaking or late.\n\n5 packing and dispatch checks:\n1. Pack it to survive drops and rough handling. Test one parcel yourself.\n2. Seal liquids and powders twice, so nothing leaks.\n3. Ship on time, every time. Late dispatch can hurt your seller account, so check your marketplace's current rules.\n4. Add a small card inside that shows how to use the product.\n5. Search your reviews for words like \"damaged\", \"leaked\" and \"late\". They show what to fix first.\n\nWhen did you last open one of your own parcels like a buyer would?\n\nSend this to a seller friend who ships their own orders.\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#ecommercepackaging #amazonseller #flipkartseller #ecommerceindia #d2cbrands",
+  "story_quiz": {
+   "claim": "Bad reviews are always about the product itself.",
+   "answer": "Myth",
+   "why": "Many are about the parcel: broken, leaking or late. Pack it well and ship on time."
+  },
+  "style": "topic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2027-01-05-ig/slide-1.jpg",
+    "media/2027-01-05-ig/slide-2.jpg",
+    "media/2027-01-05-ig/slide-3.jpg",
+    "media/2027-01-05-ig/slide-4.jpg",
+    "media/2027-01-05-ig/slide-5.jpg",
+    "media/2027-01-05-ig/slide-6.jpg",
+    "media/2027-01-05-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2027-01-05-ig/story-teaser.jpg",
+    "newpost": "media/2027-01-05-ig/story-newpost.jpg",
+    "quiz": "media/2027-01-05-ig/story-quiz.jpg",
+    "answer": "media/2027-01-05-ig/story-answer.jpg",
+    "cta": "media/2027-01-05-ig/story-cta.jpg"
+   },
+   "reel": "media/2027-01-05-ig/reel.mp4"
+  },
+  "ai_voice": true,
+  "reel_style": "v4",
+  "reel_script": "reel-scripts/v4/2027-01-05-ig.json"
+ },
+ {
+  "id": "2027-01-06-ig",
+  "date": "2027-01-06",
+  "platform": "instagram",
+  "theme": "Handling bad reviews",
+  "image": "media/2027-01-06-ig/slide-1.jpg",
+  "type": "mythfact",
+  "card": {
+   "kicker": "MYTH VS FACT",
+   "title": "Bad reviews aren't the end",
+   "items": [
+    {
+     "tag": "MYTH",
+     "text": "Bad reviews are only bad news"
+    },
+    {
+     "tag": "FACT",
+     "text": "They're free advice on what to fix"
+    },
+    {
+     "tag": "MYTH",
+     "text": "Reply angrily to set the record straight"
+    },
+    {
+     "tag": "FACT",
+     "text": "Where you can reply, stay calm and helpful"
+    },
+    {
+     "tag": "MYTH",
+     "text": "Ask friends for 5-star reviews"
+    },
+    {
+     "tag": "FACT",
+     "text": "Fake reviews break marketplace rules"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "A bad review stings. What you do next matters more.\n\nMyth: bad reviews are only bad news.\nFact: they're free advice. They tell you exactly what to fix: the size, the taste, the packing or the photo.\n\nMyth: reply angrily to set the record straight.\nFact: where the platform lets you reply, stay calm and helpful. Other buyers read it too.\n\nMyth: ask friends and family for 5-star reviews to balance it out.\nFact: fake or paid reviews break marketplace rules and can put your account at risk. Fix the problem and let real buyers speak. Check your platform's current review rules.\n\nWhat's the most common complaint in your reviews?\n\nSave this for the next time a bad review lands.\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#customerreviews #amazonseller #flipkartseller #ecommercetips #d2cbrands",
+  "story_quiz": {
+   "claim": "Asking friends for 5-star reviews is a smart way to start.",
+   "answer": "Myth",
+   "why": "Fake or paid reviews break marketplace rules. Fix what real buyers flag instead."
+  },
+  "style": "topic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2027-01-06-ig/slide-1.jpg",
+    "media/2027-01-06-ig/slide-2.jpg",
+    "media/2027-01-06-ig/slide-3.jpg",
+    "media/2027-01-06-ig/slide-4.jpg",
+    "media/2027-01-06-ig/slide-5.jpg",
+    "media/2027-01-06-ig/slide-6.jpg",
+    "media/2027-01-06-ig/slide-7.jpg",
+    "media/2027-01-06-ig/slide-8.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2027-01-06-ig/story-teaser.jpg",
+    "newpost": "media/2027-01-06-ig/story-newpost.jpg",
+    "quiz": "media/2027-01-06-ig/story-quiz.jpg",
+    "answer": "media/2027-01-06-ig/story-answer.jpg",
+    "cta": "media/2027-01-06-ig/story-cta.jpg"
+   },
+   "reel": "media/2027-01-06-ig/reel.mp4"
+  },
+  "ai_voice": true,
+  "reel_style": "v4",
+  "reel_script": "reel-scripts/v4/2027-01-06-ig.json"
+ },
+ {
+  "id": "2027-01-07-ig",
+  "date": "2027-01-07",
+  "platform": "instagram",
+  "theme": "Repeat customer rate",
+  "image": "media/2027-01-07-ig/slide-1.jpg",
+  "type": "formula",
+  "card": {
+   "kicker": "SALES IN PLAIN WORDS",
+   "title": "Always chasing new buyers?",
+   "items": [
+    {
+     "tag": "Quality",
+     "text": "The same quality in every single order"
+    },
+    {
+     "tag": "Stock",
+     "text": "Be in stock when they come back"
+    },
+    {
+     "tag": "Size",
+     "text": "Offer a refill or a better-value pack"
+    },
+    {
+     "tag": "Card",
+     "text": "Add usage tips inside the pack"
+    }
+   ],
+   "cta": "Save this post",
+   "box": "Repeat rate = Repeat buyers ÷ All buyers"
+  },
+  "caption": "Chasing only new buyers is expensive. Buyers who come back are often your cheapest sales.\n\nRepeat rate = repeat buyers ÷ all buyers, over the same period.\n\nFour ways to bring buyers back:\nQuality: the same quality in every single order.\nStock: be in stock when they come back. An empty listing sends them to someone else.\nSize: offer a refill or a better-value bigger pack.\nCard: add a small card with usage tips inside the pack. Check your marketplace's rules on what an insert may say.\n\nDo you know how many of your buyers ordered twice?\n\nSend this to a founder who only counts new orders.\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#repeatcustomers #d2cbrands #amazonseller #ecommercetips #ecommerceindia",
+  "story_quiz": {
+   "claim": "A returning buyer is often cheaper than a new one.",
+   "answer": "Fact",
+   "why": "They already trust you. Same quality, steady stock and a refill pack bring them back."
+  },
+  "style": "topic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2027-01-07-ig/slide-1.jpg",
+    "media/2027-01-07-ig/slide-2.jpg",
+    "media/2027-01-07-ig/slide-3.jpg",
+    "media/2027-01-07-ig/slide-4.jpg",
+    "media/2027-01-07-ig/slide-5.jpg",
+    "media/2027-01-07-ig/slide-6.jpg",
+    "media/2027-01-07-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2027-01-07-ig/story-teaser.jpg",
+    "newpost": "media/2027-01-07-ig/story-newpost.jpg",
+    "quiz": "media/2027-01-07-ig/story-quiz.jpg",
+    "answer": "media/2027-01-07-ig/story-answer.jpg",
+    "cta": "media/2027-01-07-ig/story-cta.jpg"
+   },
+   "reel": "media/2027-01-07-ig/reel.mp4"
+  },
+  "ai_voice": true,
+  "reel_style": "v4",
+  "reel_script": "reel-scripts/v4/2027-01-07-ig.json"
+ },
+ {
+  "id": "2027-01-08-ig",
+  "date": "2027-01-08",
+  "platform": "instagram",
+  "theme": "Show your pack size clearly",
+  "image": "media/2027-01-08-ig/slide-1.jpg",
+  "type": "list",
+  "card": {
+   "kicker": "LISTING TIP",
+   "title": "Buyers keep asking: how big is it?",
+   "items": [
+    {
+     "tag": "1",
+     "text": "Put weight, volume or count in the title"
+    },
+    {
+     "tag": "2",
+     "text": "Show it in a hand in one image"
+    },
+    {
+     "tag": "3",
+     "text": "Use the same unit on pack and listing"
+    },
+    {
+     "tag": "4",
+     "text": "Say how long it lasts, if you know"
+    },
+    {
+     "tag": "5",
+     "text": "Answer size questions in your bullets"
+    }
+   ],
+   "cta": "Save this post"
+  },
+  "caption": "\"How big is it?\" If buyers keep asking, your listing isn't showing size clearly. And many won't ask: they just leave.\n\n5 ways to make size obvious:\n1. Put the weight, volume or count in the title, for example 200 g, 500 ml or pack of 12.\n2. Show the product in a hand in one image, so buyers see the real size.\n3. Use the same unit on the pack, the title and the bullet points.\n4. If you know it, say how long it lasts, for example 30 servings.\n5. Answer the most common size question in your bullet points.\n\nSize confusion also leads to returns, so this fix helps twice.\n\nWhich of your products get the most size questions?\n\nSend this to a seller friend who keeps answering size questions.\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.",
+  "hashtags": "#amazonseller #flipkartseller #listingoptimization #ecommercetips #d2cbrands",
+  "story_quiz": {
+   "claim": "Buyers can guess a product's size from the photo.",
+   "answer": "Myth",
+   "why": "Photos can mislead. Put the weight or count in the title and show the product in a hand."
+  },
+  "style": "topic",
+  "format": "carousel",
+  "media": {
+   "slides": [
+    "media/2027-01-08-ig/slide-1.jpg",
+    "media/2027-01-08-ig/slide-2.jpg",
+    "media/2027-01-08-ig/slide-3.jpg",
+    "media/2027-01-08-ig/slide-4.jpg",
+    "media/2027-01-08-ig/slide-5.jpg",
+    "media/2027-01-08-ig/slide-6.jpg",
+    "media/2027-01-08-ig/slide-7.jpg"
+   ],
+   "stories": {
+    "teaser": "media/2027-01-08-ig/story-teaser.jpg",
+    "newpost": "media/2027-01-08-ig/story-newpost.jpg",
+    "quiz": "media/2027-01-08-ig/story-quiz.jpg",
+    "answer": "media/2027-01-08-ig/story-answer.jpg",
+    "cta": "media/2027-01-08-ig/story-cta.jpg"
+   },
+   "reel": "media/2027-01-08-ig/reel.mp4"
+  },
+  "ai_voice": true,
+  "reel_style": "v4",
+  "reel_script": "reel-scripts/v4/2027-01-08-ig.json"
+ },
+ {
+  "id": "2027-01-04-li",
+  "date": "2027-01-04",
+  "platform": "linkedin",
+  "theme": "Fix the listing before ads",
+  "image": null,
+  "caption": "A mistake I see often: spending on ads before the listing is ready.\n\nAds bring people to your product page. They don't make them buy. If the images are unclear, the title is confusing or the size isn't obvious, you pay for every click and still lose most of those visitors.\n\nBefore spending on ads for any product, I'd check four things:\n\n1. Can a buyer tell what it is and how big it is from the main image alone?\n2. Do the first few words of the title say what it is?\n3. Do the bullet points answer the questions buyers keep asking?\n4. Are recent reviews about the product, or about broken and late parcels?\n\nIf any answer is no, that's where the first rupee should go. Fixing it costs little, and every ad you run afterwards works harder.\n\nAs a software engineer, I think of it like fixing a bug before scaling a server. Scaling a broken thing only makes the problem bigger, faster.\n\nWhat do you check before you turn on ads?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
+  "hashtags": "#ecommerce #amazonads #d2c"
+ },
+ {
+  "id": "2027-01-05-li",
+  "date": "2027-01-05",
+  "platform": "linkedin",
+  "theme": "The weekly report habit",
+  "image": null,
+  "caption": "One thing worth automating early for any seller: the weekly report.\n\nMany founders look at their numbers only when something feels wrong. By then the stock has run out, or an ad has spent for a week with no orders.\n\nA weekly report fixes that. It doesn't need to be fancy. It needs the same few numbers, every Monday, in the same place:\n\n1. Orders and revenue, compared with last week\n2. Ad spend, and the orders it brought\n3. Stock left on your top products\n4. New reviews, especially the low ones\n\nNo single number is the magic. Seeing them side by side every week is, because you notice a change in days instead of months.\n\nStart with a spreadsheet and a fixed time every Monday. Once the habit sticks, automate it so the report arrives without anyone having to remember. Weekly automated reports are part of how we work at Marti for exactly this reason.\n\nWhich number would you want in front of you every Monday?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
+  "hashtags": "#automation #ecommerce #d2c"
+ },
+ {
+  "id": "2027-01-06-li",
+  "date": "2027-01-06",
+  "platform": "linkedin",
+  "theme": "Getting ready for January sales",
+  "image": null,
+  "caption": "January brings one of the first big sale seasons of the year, around Republic Day. For small sellers, the work starts well before the sale does.\n\nIf you plan to take part, here's what I'd do this week:\n\n1. Check the platform's announced dates and the deadlines for joining deals. Don't plan around last year's dates.\n2. Check stock on your top 3 products. Selling out on day one stops your sales and wastes the ads that bring buyers to an empty listing.\n3. Fix your listing before the traffic arrives. More visitors to a weak listing just means more people leaving.\n4. Decide your ad budget and your lowest price now, while you can think calmly. Sale week is not the time to do maths.\n5. Know what you keep per order at the sale price, after fees, ads and returns.\n\nNot every sale is worth joining. If the numbers don't work, sitting one out is a valid choice.\n\nAre you planning to take part in the January sales?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
+  "hashtags": "#ecommerce #smallbusiness #d2c"
+ },
+ {
+  "id": "2027-01-07-li",
+  "date": "2027-01-07",
+  "platform": "linkedin",
+  "theme": "Why we have no lock-in",
+  "image": null,
+  "caption": "Marti's plans have no lock-in contracts. Here's why I think that matters for small sellers.\n\nThe plans are simple. Launch is ₹14,999 one-time per marketplace. Growth is ₹29,999 a month. Scale is custom. Anyone can leave with 30 days' notice, and ad spend is paid directly by the client, not through us.\n\nA long contract protects the agency, not the seller. If the work is good, clients stay. If it isn't, they shouldn't be stuck paying for it. No lock-in means every month has to earn the next one.\n\nPaying ad spend directly matters too. The seller sees where every rupee of ad money goes, and nobody in the middle has a reason to push spend up.\n\nSoftware engineering taught me to ship, measure and improve every week. Clear prices, weekly reports and the freedom to leave are how that thinking shows up in a business.\n\nIf you've worked with an agency before, what do you wish had been clearer?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
+  "hashtags": "#ecommerce #d2c #smallbusiness"
+ },
+ {
+  "id": "2027-01-08-li",
+  "date": "2027-01-08",
+  "platform": "linkedin",
+  "theme": "The one-sentence buyer test",
+  "image": null,
+  "caption": "A test I like to run on any product listing: can you say who it's for in one sentence?\n\n\"Ragi cookies for school kids, with no maida.\" That's clear.\n\"Healthy premium snacks for everyone.\" That's not.\n\nWhen a product is for everyone, the listing tries to say everything, and buyers remember nothing. When it's for someone specific, everything gets easier:\n\n1. The title uses the words that person actually searches for.\n2. The images show the moment they use it.\n3. The bullet points answer their worries, not everyone's.\n4. Ads can reach the people most likely to buy.\n\nSmall brands can't outspend big ones. But they can be much clearer about who they serve, and on a marketplace, clear often beats big.\n\nBeing specific doesn't stop other people from buying. It gives the right buyer a reason to stop scrolling.\n\nCan you describe your best-selling product's buyer in one sentence?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
+  "hashtags": "#d2c #branding #ecommerce"
  }
 ]

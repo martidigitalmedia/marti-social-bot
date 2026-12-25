@@ -1,0 +1,67 @@
+{
+ "scenes": [
+  {
+   "type": "hook",
+   "say": "Buyers keep asking how big it is? Fix this.",
+   "lines": [
+    "“How big is it?”",
+    "Fix this",
+    "*today.*"
+   ],
+   "visual": "big",
+   "big": "?",
+   "sub": "How big is it?"
+  },
+  {
+   "type": "step",
+   "bg": "blue",
+   "say": "Put the weight, volume or count in your title.",
+   "lines": [
+    "Size in",
+    "*the title.*"
+   ],
+   "visual": "title",
+   "before": "Ragi Cookies for Kids",
+   "after": "Ragi Cookies for Kids, 200 g",
+   "note": "Example listing"
+  },
+  {
+   "type": "step",
+   "bg": "green",
+   "say": "Show it in a hand, so buyers see the real size.",
+   "lines": [
+    "Show it",
+    "*in a hand.*"
+   ],
+   "visual": "list",
+   "items": [
+    "In a hand",
+    "Next to a cup",
+    "On a kitchen shelf"
+   ]
+  },
+  {
+   "type": "step",
+   "bg": "amber",
+   "say": "Use the same unit everywhere: pack, title and bullets.",
+   "lines": [
+    "Same unit,",
+    "*everywhere.*"
+   ],
+   "visual": "list",
+   "items": [
+    "Pack: 200 g",
+    "Title: 200 g",
+    "Bullets: 200 g"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": "Follow Marti. One seller fix, every single day.",
+   "lines": [
+    "One seller fix.",
+    "*Every day.*"
+   ]
+  }
+ ]
+}
