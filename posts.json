@@ -1525,15 +1525,15 @@
     "at": "2026-12-24T12:10+05:30"
    },
    "reel": {
-    "reach": 112,
+    "reach": 115,
     "saved": 1,
     "shares": 0,
     "likes": 6,
     "comments": 0,
     "total_interactions": 9,
-    "views": 129,
-    "ig_reels_avg_watch_time": 3472,
-    "at": "2026-12-25T14:23+05:30"
+    "views": 135,
+    "ig_reels_avg_watch_time": 3416,
+    "at": "2026-12-26T12:10+05:30"
    },
    "story_cta": {
     "reach": 14,
@@ -1957,12 +1957,12 @@
     "at": "2026-12-25T21:57+05:30"
    },
    "story_cta": {
-    "reach": 12,
+    "reach": 13,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 19,
-    "at": "2026-12-26T07:11+05:30"
+    "views": 20,
+    "at": "2026-12-26T12:10+05:30"
    }
   },
   "posted": {
@@ -2118,12 +2118,20 @@
     "at": "2026-12-26T07:11+05:30"
    },
    "story_quiz": {
-    "reach": 11,
+    "reach": 12,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 13,
-    "at": "2026-12-26T07:11+05:30"
+    "views": 14,
+    "at": "2026-12-26T12:10+05:30"
+   },
+   "story_answer": {
+    "reach": 6,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "views": 6,
+    "at": "2026-12-26T12:10+05:30"
    }
   },
   "posted": {
@@ -2236,12 +2244,30 @@
   },
   "metrics": {
    "story_teaser": {
-    "reach": 10,
+    "reach": 11,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 13,
-    "at": "2026-12-26T07:11+05:30"
+    "views": 14,
+    "at": "2026-12-26T12:10+05:30"
+   },
+   "feed": {
+    "reach": 10,
+    "saved": 0,
+    "shares": 0,
+    "likes": 3,
+    "comments": 0,
+    "total_interactions": 4,
+    "views": 33,
+    "at": "2026-12-26T12:10+05:30"
+   },
+   "story_newpost": {
+    "reach": 5,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "views": 8,
+    "at": "2026-12-26T12:10+05:30"
    }
   },
   "posted": {
