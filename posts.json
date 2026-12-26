@@ -511,14 +511,14 @@
   },
   "metrics": {
    "feed": {
-    "reach": 40,
+    "reach": 41,
     "saved": 0,
     "shares": 0,
     "likes": 8,
     "comments": 0,
     "total_interactions": 9,
-    "views": 84,
-    "at": "2026-12-25T07:14+05:30"
+    "views": 85,
+    "at": "2026-12-26T07:11+05:30"
    }
   }
  },
@@ -651,14 +651,14 @@
     "at": "2026-12-18T15:25+05:30"
    },
    "feed": {
-    "reach": 43,
+    "reach": 44,
     "saved": 0,
     "shares": 0,
     "likes": 8,
     "comments": 0,
     "total_interactions": 9,
-    "views": 106,
-    "at": "2026-12-25T07:14+05:30"
+    "views": 107,
+    "at": "2026-12-26T07:11+05:30"
    },
    "story_newpost": {
     "reach": 8,
@@ -685,15 +685,15 @@
     "at": "2026-12-19T23:08+05:30"
    },
    "reel": {
-    "reach": 64,
+    "reach": 65,
     "saved": 0,
     "shares": 0,
     "likes": 9,
     "comments": 0,
     "total_interactions": 10,
-    "views": 86,
-    "ig_reels_avg_watch_time": 4438,
-    "at": "2026-12-25T07:14+05:30"
+    "views": 90,
+    "ig_reels_avg_watch_time": 4310,
+    "at": "2026-12-26T07:11+05:30"
    },
    "story_cta": {
     "reach": 23,
@@ -846,7 +846,7 @@
     "comments": 0,
     "total_interactions": 9,
     "views": 102,
-    "at": "2026-12-25T07:14+05:30"
+    "at": "2026-12-26T07:11+05:30"
    },
    "story_newpost": {
     "reach": 27,
@@ -873,15 +873,15 @@
     "at": "2026-12-21T00:21+05:30"
    },
    "reel": {
-    "reach": 75,
+    "reach": 76,
     "saved": 0,
     "shares": 0,
-    "likes": 6,
+    "likes": 7,
     "comments": 1,
-    "total_interactions": 9,
-    "views": 104,
-    "ig_reels_avg_watch_time": 3766,
-    "at": "2026-12-25T10:06+05:30"
+    "total_interactions": 10,
+    "views": 108,
+    "ig_reels_avg_watch_time": 3666,
+    "at": "2026-12-26T07:11+05:30"
    },
    "story_cta": {
     "reach": 26,
@@ -1018,14 +1018,14 @@
     "at": "2026-12-20T15:07+05:30"
    },
    "feed": {
-    "reach": 30,
+    "reach": 31,
     "saved": 0,
     "shares": 1,
     "likes": 8,
     "comments": 0,
     "total_interactions": 10,
-    "views": 70,
-    "at": "2026-12-25T07:14+05:30"
+    "views": 74,
+    "at": "2026-12-26T07:11+05:30"
    },
    "story_newpost": {
     "reach": 19,
@@ -1052,15 +1052,15 @@
     "at": "2026-12-22T12:56+05:30"
    },
    "reel": {
-    "reach": 26,
+    "reach": 28,
     "saved": 0,
     "shares": 0,
     "likes": 6,
     "comments": 0,
     "total_interactions": 7,
-    "views": 55,
-    "ig_reels_avg_watch_time": 5274,
-    "at": "2026-12-25T10:06+05:30"
+    "views": 59,
+    "ig_reels_avg_watch_time": 4953,
+    "at": "2026-12-26T07:11+05:30"
    },
    "story_cta": {
     "reach": 19,
@@ -1197,14 +1197,14 @@
   },
   "metrics": {
    "feed": {
-    "reach": 27,
+    "reach": 28,
     "saved": 0,
     "shares": 0,
     "likes": 5,
     "comments": 0,
     "total_interactions": 7,
-    "views": 71,
-    "at": "2026-12-25T07:14+05:30"
+    "views": 73,
+    "at": "2026-12-26T07:11+05:30"
    },
    "story_newpost": {
     "reach": 20,
@@ -1231,15 +1231,15 @@
     "at": "2026-12-23T06:45+05:30"
    },
    "reel": {
-    "reach": 58,
+    "reach": 62,
     "saved": 0,
     "shares": 0,
     "likes": 5,
     "comments": 0,
     "total_interactions": 6,
-    "views": 99,
-    "ig_reels_avg_watch_time": 6175,
-    "at": "2026-12-25T10:06+05:30"
+    "views": 109,
+    "ig_reels_avg_watch_time": 6003,
+    "at": "2026-12-26T07:11+05:30"
    },
    "story_cta": {
     "reach": 12,
@@ -1284,7 +1284,7 @@
     "comments": 0,
     "total_interactions": 4,
     "views": 25,
-    "at": "2026-12-25T07:14+05:30"
+    "at": "2026-12-26T07:11+05:30"
    }
   }
  },
@@ -1318,7 +1318,7 @@
     "comments": 0,
     "total_interactions": 5,
     "views": 32,
-    "at": "2026-12-25T07:14+05:30"
+    "at": "2026-12-26T07:11+05:30"
    }
   }
  },
@@ -1345,14 +1345,14 @@
   },
   "metrics": {
    "feed": {
-    "reach": 21,
+    "reach": 22,
     "saved": 0,
     "shares": 0,
     "likes": 5,
     "comments": 0,
     "total_interactions": 6,
-    "views": 39,
-    "at": "2026-12-25T07:14+05:30"
+    "views": 42,
+    "at": "2026-12-26T07:11+05:30"
    }
   }
  },
@@ -1497,8 +1497,8 @@
     "likes": 5,
     "comments": 0,
     "total_interactions": 6,
-    "views": 44,
-    "at": "2026-12-25T07:14+05:30"
+    "views": 46,
+    "at": "2026-12-26T07:11+05:30"
    },
    "story_newpost": {
     "reach": 12,
@@ -1702,14 +1702,14 @@
     "at": "2026-12-23T18:51+05:30"
    },
    "feed": {
-    "reach": 12,
+    "reach": 13,
     "saved": 0,
     "shares": 0,
     "likes": 4,
     "comments": 0,
     "total_interactions": 5,
-    "views": 37,
-    "at": "2026-12-25T10:06+05:30"
+    "views": 41,
+    "at": "2026-12-26T07:11+05:30"
    },
    "story_newpost": {
     "reach": 12,
@@ -1912,14 +1912,14 @@
     "at": "2026-12-24T18:47+05:30"
    },
    "feed": {
-    "reach": 11,
+    "reach": 12,
     "saved": 0,
     "shares": 0,
     "likes": 2,
     "comments": 0,
     "total_interactions": 2,
-    "views": 46,
-    "at": "2026-12-25T07:14+05:30"
+    "views": 56,
+    "at": "2026-12-26T07:11+05:30"
    },
    "story_newpost": {
     "reach": 13,
@@ -1938,12 +1938,12 @@
     "at": "2026-12-25T17:00+05:30"
    },
    "story_answer": {
-    "reach": 17,
+    "reach": 18,
     "replies": 0,
     "shares": 0,
     "total_interactions": 1,
-    "views": 25,
-    "at": "2026-12-26T03:00+05:30"
+    "views": 26,
+    "at": "2026-12-26T07:11+05:30"
    },
    "reel": {
     "reach": 67,
@@ -1962,7 +1962,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 19,
-    "at": "2026-12-26T03:00+05:30"
+    "at": "2026-12-26T07:11+05:30"
    }
   },
   "posted": {
@@ -2083,6 +2083,11 @@
     "at": "2026-12-25T19:50+05:30",
     "id": "18121052306120791",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4059989013750177519"
+   },
+   "story_answer": {
+    "at": "2026-12-26T07:11+05:30",
+    "id": "18178584850461286",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4060331675677987050"
    }
   },
   "metrics": {
@@ -2095,14 +2100,14 @@
     "at": "2026-12-25T17:00+05:30"
    },
    "feed": {
-    "reach": 5,
+    "reach": 16,
     "saved": 0,
     "shares": 0,
-    "likes": 0,
+    "likes": 3,
     "comments": 0,
-    "total_interactions": 0,
-    "views": 18,
-    "at": "2026-12-25T10:06+05:30"
+    "total_interactions": 4,
+    "views": 61,
+    "at": "2026-12-26T07:11+05:30"
    },
    "story_newpost": {
     "reach": 16,
@@ -2110,7 +2115,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 25,
-    "at": "2026-12-26T03:00+05:30"
+    "at": "2026-12-26T07:11+05:30"
    },
    "story_quiz": {
     "reach": 11,
@@ -2118,7 +2123,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 13,
-    "at": "2026-12-26T03:00+05:30"
+    "at": "2026-12-26T07:11+05:30"
    }
   },
   "posted": {
@@ -2212,6 +2217,21 @@
     "at": "2026-12-25T19:50+05:30",
     "id": "18032782505698391",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4059989137868037108"
+   },
+   "fb_feed": {
+    "at": "2026-12-26T07:11+05:30",
+    "id": "1584804184706365_122111499063577480",
+    "link": "https://www.facebook.com/1584804184706365_122111499063577480"
+   },
+   "story_newpost": {
+    "at": "2026-12-26T07:11+05:30",
+    "id": "18113842031367051",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4060331909812537145"
+   },
+   "fb_story_newpost": {
+    "at": "2026-12-26T07:11+05:30",
+    "id": "3057166331307222",
+    "link": "https://www.facebook.com/1584804184706365"
    }
   },
   "metrics": {
@@ -2221,8 +2241,13 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 13,
-    "at": "2026-12-26T03:00+05:30"
+    "at": "2026-12-26T07:11+05:30"
    }
+  },
+  "posted": {
+   "at": "2026-12-26T07:11+05:30",
+   "id": "17982183486159415",
+   "link": "https://www.instagram.com/p/DhZMgtWkoat/"
   }
  },
  {
