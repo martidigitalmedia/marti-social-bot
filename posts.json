@@ -2362,12 +2362,23 @@
     "at": "2026-12-27T16:38+05:30"
    },
    "story_answer": {
-    "reach": 11,
+    "reach": 12,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 11,
-    "at": "2026-12-27T22:52+05:30"
+    "views": 12,
+    "at": "2026-12-27T23:56+05:30"
+   },
+   "reel": {
+    "reach": 9,
+    "saved": 0,
+    "shares": 0,
+    "likes": 1,
+    "comments": 0,
+    "total_interactions": 1,
+    "views": 13,
+    "ig_reels_avg_watch_time": 1858,
+    "at": "2026-12-27T23:56+05:30"
    }
   },
   "posted": {
@@ -2496,7 +2507,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 9,
-    "at": "2026-12-27T22:52+05:30"
+    "at": "2026-12-27T23:56+05:30"
    }
   },
   "posted": {
