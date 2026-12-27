@@ -1946,15 +1946,15 @@
     "at": "2026-12-26T07:11+05:30"
    },
    "reel": {
-    "reach": 238,
+    "reach": 253,
     "saved": 0,
     "shares": 2,
-    "likes": 21,
+    "likes": 22,
     "comments": 9,
-    "total_interactions": 36,
-    "views": 369,
-    "ig_reels_avg_watch_time": 8480,
-    "at": "2026-12-26T20:45+05:30"
+    "total_interactions": 37,
+    "views": 399,
+    "ig_reels_avg_watch_time": 8727,
+    "at": "2026-12-27T22:28+05:30"
    },
    "story_cta": {
     "reach": 14,
@@ -2159,15 +2159,15 @@
     "at": "2026-12-27T05:02+05:30"
    },
    "reel": {
-    "reach": 10,
+    "reach": 56,
     "saved": 0,
     "shares": 0,
-    "likes": 1,
+    "likes": 6,
     "comments": 0,
-    "total_interactions": 1,
-    "views": 24,
-    "ig_reels_avg_watch_time": 8542,
-    "at": "2026-12-26T22:21+05:30"
+    "total_interactions": 7,
+    "views": 82,
+    "ig_reels_avg_watch_time": 4384,
+    "at": "2026-12-27T22:28+05:30"
    },
    "story_cta": {
     "reach": 13,
@@ -2299,6 +2299,31 @@
     "at": "2026-12-27T08:21+05:30",
     "id": "18660260665050465",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4061091529297550002"
+   },
+   "reel": {
+    "at": "2026-12-27T22:27+05:30",
+    "id": "18029969645950288",
+    "link": "https://www.instagram.com/reel/DhdaJCwtwLN/"
+   },
+   "fb_reel": {
+    "at": "2026-12-27T22:27+05:30",
+    "id": "2389518405148958",
+    "link": "https://www.facebook.com/2389518405148958"
+   },
+   "story_cta": {
+    "at": "2026-12-27T22:27+05:30",
+    "id": "18128307983614948",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4061517761833972348"
+   },
+   "fb_story_cta": {
+    "at": "2026-12-27T22:27+05:30",
+    "id": "1882935772891944",
+    "link": "https://www.facebook.com/1584804184706365"
+   },
+   "li_video": {
+    "at": "2026-12-27T22:28+05:30",
+    "id": "urn:li:ugcPost:7542997275502092288",
+    "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542997275502092288/"
    }
   },
   "metrics": {
@@ -2337,12 +2362,12 @@
     "at": "2026-12-27T16:38+05:30"
    },
    "story_answer": {
-    "reach": 8,
+    "reach": 10,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 8,
-    "at": "2026-12-27T16:38+05:30"
+    "views": 11,
+    "at": "2026-12-27T22:28+05:30"
    }
   },
   "posted": {
@@ -2439,6 +2464,11 @@
     "at": "2026-12-27T12:30+05:30",
     "id": "urn:li:ugcPost:7542846889575010304",
     "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542846889575010304/"
+   },
+   "story_quiz": {
+    "at": "2026-12-27T22:28+05:30",
+    "id": "17883944373567647",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4061517985860061905"
    }
   },
   "metrics": {
@@ -2461,12 +2491,12 @@
     "at": "2026-12-27T12:27+05:30"
    },
    "story_newpost": {
-    "reach": 5,
+    "reach": 6,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 5,
-    "at": "2026-12-27T16:38+05:30"
+    "views": 9,
+    "at": "2026-12-27T22:28+05:30"
    }
   },
   "posted": {
@@ -2540,7 +2570,14 @@
   "theme_color": "gold",
   "ai_voice": true,
   "reel_style": "v4",
-  "reel_script": "reel-scripts/v4/2026-12-28-ig.json"
+  "reel_script": "reel-scripts/v4/2026-12-28-ig.json",
+  "done": {
+   "story_teaser": {
+    "at": "2026-12-27T22:28+05:30",
+    "id": "18457887376130457",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4061518058396992036"
+   }
+  }
  },
  {
   "id": "2026-12-29-ig",
