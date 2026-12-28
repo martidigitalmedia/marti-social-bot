@@ -1525,15 +1525,15 @@
     "at": "2026-12-24T12:10+05:30"
    },
    "reel": {
-    "reach": 115,
+    "reach": 119,
     "saved": 1,
     "shares": 0,
     "likes": 6,
     "comments": 0,
     "total_interactions": 9,
-    "views": 135,
-    "ig_reels_avg_watch_time": 3416,
-    "at": "2026-12-27T08:21+05:30"
+    "views": 139,
+    "ig_reels_avg_watch_time": 3398,
+    "at": "2026-12-28T07:08+05:30"
    },
    "story_cta": {
     "reach": 14,
@@ -2336,14 +2336,14 @@
     "at": "2026-12-26T16:27+05:30"
    },
    "feed": {
-    "reach": 14,
+    "reach": 18,
     "saved": 0,
     "shares": 0,
     "likes": 3,
     "comments": 0,
     "total_interactions": 4,
-    "views": 45,
-    "at": "2026-12-27T08:21+05:30"
+    "views": 52,
+    "at": "2026-12-28T07:08+05:30"
    },
    "story_newpost": {
     "reach": 10,
@@ -2367,7 +2367,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 12,
-    "at": "2026-12-28T02:52+05:30"
+    "at": "2026-12-28T07:08+05:30"
    },
    "reel": {
     "reach": 9,
@@ -2480,6 +2480,11 @@
     "at": "2026-12-27T22:28+05:30",
     "id": "17883944373567647",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4061517985860061905"
+   },
+   "story_answer": {
+    "at": "2026-12-28T07:07+05:30",
+    "id": "17882816979695083",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4061779209730512207"
    }
   },
   "metrics": {
@@ -2507,7 +2512,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 9,
-    "at": "2026-12-28T02:52+05:30"
+    "at": "2026-12-28T07:08+05:30"
    }
   },
   "posted": {
@@ -2587,7 +2592,27 @@
     "at": "2026-12-27T22:28+05:30",
     "id": "18457887376130457",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4061518058396992036"
+   },
+   "fb_feed": {
+    "at": "2026-12-28T07:07+05:30",
+    "id": "1584804184706365_122112491511577480",
+    "link": "https://www.facebook.com/1584804184706365_122112491511577480"
+   },
+   "story_newpost": {
+    "at": "2026-12-28T07:07+05:30",
+    "id": "17918275551576109",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4061779440232659204"
+   },
+   "fb_story_newpost": {
+    "at": "2026-12-28T07:07+05:30",
+    "id": "1174880901613893",
+    "link": "https://www.facebook.com/1584804184706365"
    }
+  },
+  "posted": {
+   "at": "2026-12-28T07:07+05:30",
+   "id": "18126045128059069",
+   "link": "https://www.instagram.com/p/DheVouODR2j/"
   }
  },
  {
