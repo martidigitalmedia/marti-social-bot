@@ -2575,12 +2575,12 @@
     "at": "2026-12-29T02:14+05:30"
    },
    "story_cta": {
-    "reach": 10,
+    "reach": 13,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 12,
-    "at": "2026-12-29T09:06+05:30"
+    "views": 16,
+    "at": "2026-12-29T13:29+05:30"
    }
   },
   "posted": {
@@ -2725,12 +2725,20 @@
     "at": "2026-12-29T04:51+05:30"
    },
    "story_quiz": {
-    "reach": 10,
+    "reach": 11,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 11,
-    "at": "2026-12-29T09:06+05:30"
+    "views": 13,
+    "at": "2026-12-29T13:29+05:30"
+   },
+   "story_answer": {
+    "reach": 6,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "views": 7,
+    "at": "2026-12-29T13:29+05:30"
    }
   }
  },
@@ -2815,16 +2823,21 @@
     "at": "2026-12-29T07:42+05:30",
     "id": "17908892166674296",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4062521570651625288"
+   },
+   "li_carousel": {
+    "at": "2026-12-29T13:29+05:30",
+    "id": "urn:li:ugcPost:7543586384171823105",
+    "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543586384171823105/"
    }
   },
   "metrics": {
    "story_teaser": {
-    "reach": 9,
+    "reach": 10,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 10,
-    "at": "2026-12-29T09:06+05:30"
+    "views": 12,
+    "at": "2026-12-29T13:29+05:30"
    },
    "feed": {
     "reach": 2,
