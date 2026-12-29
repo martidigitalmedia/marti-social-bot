@@ -1744,7 +1744,7 @@
     "total_interactions": 7,
     "views": 102,
     "ig_reels_avg_watch_time": 5903,
-    "at": "2026-12-28T12:59+05:30"
+    "at": "2026-12-29T09:01+05:30"
    },
    "story_cta": {
     "reach": 13,
@@ -2537,7 +2537,7 @@
     "comments": 0,
     "total_interactions": 3,
     "views": 38,
-    "at": "2026-12-28T12:59+05:30"
+    "at": "2026-12-29T09:01+05:30"
    },
    "story_newpost": {
     "reach": 8,
@@ -2580,7 +2580,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 12,
-    "at": "2026-12-29T08:40+05:30"
+    "at": "2026-12-29T09:01+05:30"
    }
   },
   "posted": {
@@ -2705,8 +2705,8 @@
     "likes": 0,
     "comments": 0,
     "total_interactions": 0,
-    "views": 13,
-    "at": "2026-12-28T12:59+05:30"
+    "views": 14,
+    "at": "2026-12-29T09:01+05:30"
    },
    "story_teaser": {
     "reach": 7,
@@ -2730,7 +2730,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 11,
-    "at": "2026-12-29T08:40+05:30"
+    "at": "2026-12-29T09:01+05:30"
    }
   }
  },
@@ -2824,7 +2824,17 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 10,
-    "at": "2026-12-29T08:40+05:30"
+    "at": "2026-12-29T09:01+05:30"
+   },
+   "feed": {
+    "reach": 2,
+    "saved": 0,
+    "shares": 0,
+    "likes": 1,
+    "comments": 0,
+    "total_interactions": 1,
+    "views": 4,
+    "at": "2026-12-29T09:01+05:30"
    }
   },
   "posted": {
@@ -2840,7 +2850,12 @@
   "theme": "Search term report in 10 minutes",
   "image": null,
   "caption": "If you run marketplace ads, the search term report is the most useful 10 minutes of your week.\n\nIt shows the exact words shoppers typed before they clicked your ad. Here's how I read it:\n\n1. Sort by spend. Look at the searches that cost the most.\n\n2. For each one, ask: did it bring orders? If a search keeps costing money and never sells, consider adding it as a negative keyword.\n\n3. Look for searches that sell well. Add them as their own keywords, and check that the words appear naturally in your listing.\n\n4. Watch for surprises. Searches you never expected often show how buyers really think about your product.\n\n5. Repeat every week. Small, regular changes beat one big clean-up every quarter.\n\nEach ad platform names this report a little differently, so look for \"search terms\" in your ads dashboard.\n\nWhen did you last open yours?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
-  "hashtags": "#amazonads #ecommerce #d2c"
+  "hashtags": "#amazonads #ecommerce #d2c",
+  "posted": {
+   "at": "2026-12-29T09:00+05:30",
+   "id": "urn:li:share:7543518901666512896",
+   "link": "https://www.linkedin.com/feed/update/urn:li:share:7543518901666512896/"
+  }
  },
  {
   "id": "2026-12-30-ig",
