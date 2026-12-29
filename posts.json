@@ -2690,6 +2690,31 @@
     "at": "2026-12-29T07:38+05:30",
     "id": "18161363284490230",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4062519725971285110"
+   },
+   "reel": {
+    "at": "2026-12-29T18:46+05:30",
+    "id": "17920384467589928",
+    "link": "https://www.instagram.com/reel/DhiKYcqgtIH/"
+   },
+   "fb_reel": {
+    "at": "2026-12-29T18:46+05:30",
+    "id": "1187660570319540",
+    "link": "https://www.facebook.com/1187660570319540"
+   },
+   "story_cta": {
+    "at": "2026-12-29T18:46+05:30",
+    "id": "17882834214637346",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4062855780739604808"
+   },
+   "fb_story_cta": {
+    "at": "2026-12-29T18:46+05:30",
+    "id": "1889753069002865",
+    "link": "https://www.facebook.com/1584804184706365"
+   },
+   "li_video": {
+    "at": "2026-12-29T18:46+05:30",
+    "id": "urn:li:ugcPost:7543666292185133057",
+    "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543666292185133057/"
    }
   },
   "posted": {
@@ -2730,7 +2755,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 16,
-    "at": "2026-12-29T18:30+05:30"
+    "at": "2026-12-29T18:46+05:30"
    },
    "story_answer": {
     "reach": 11,
@@ -2738,7 +2763,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 12,
-    "at": "2026-12-29T18:30+05:30"
+    "at": "2026-12-29T18:46+05:30"
    }
   }
  },
@@ -2828,6 +2853,11 @@
     "at": "2026-12-29T13:29+05:30",
     "id": "urn:li:ugcPost:7543586384171823105",
     "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543586384171823105/"
+   },
+   "story_quiz": {
+    "at": "2026-12-29T18:46+05:30",
+    "id": "18661223989009988",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4062856019025198701"
    }
   },
   "metrics": {
@@ -2837,7 +2867,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 20,
-    "at": "2026-12-29T18:30+05:30"
+    "at": "2026-12-29T18:46+05:30"
    },
    "feed": {
     "reach": 2,
@@ -2855,7 +2885,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 11,
-    "at": "2026-12-29T18:30+05:30"
+    "at": "2026-12-29T18:46+05:30"
    }
   },
   "posted": {
@@ -2945,7 +2975,14 @@
   "reel_style": "v4",
   "reel_script": "reel-scripts/v4/2026-12-30-ig.json",
   "reel_title": "Don't start 2027 with last year's listing",
-  "reel_text": "Don't start 2027 with last year's listing.\n\nBefore the 1st, check three things: your images match the pack you sell today, January stock is ordered, and old offers have ended.\n\nHappy New Year from all of us at Marti. Send this to a seller who is still working tonight.\n\nFollow for one seller fix every day. Want us to check your listings? Comment AUDIT and we'll send you the free audit link.\n\n#newyear2027 #amazonseller #flipkartseller #d2cbrands"
+  "reel_text": "Don't start 2027 with last year's listing.\n\nBefore the 1st, check three things: your images match the pack you sell today, January stock is ordered, and old offers have ended.\n\nHappy New Year from all of us at Marti. Send this to a seller who is still working tonight.\n\nFollow for one seller fix every day. Want us to check your listings? Comment AUDIT and we'll send you the free audit link.\n\n#newyear2027 #amazonseller #flipkartseller #d2cbrands",
+  "done": {
+   "story_teaser": {
+    "at": "2026-12-29T18:46+05:30",
+    "id": "18115312445301431",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4062856090379243423"
+   }
+  }
  },
  {
   "id": "2026-12-30-li",
