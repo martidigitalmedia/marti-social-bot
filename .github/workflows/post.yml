@@ -63,14 +63,14 @@ jobs:
         if: always()
         run: |
           s=$(python bot/post.py wait) || s=0
-          echo "next posting time in ${s}s (0 = none within 90 minutes)"
+          echo "next posting time in ${s}s (0 = none within 340 minutes)"
           echo "wait=$s" >> "$GITHUB_OUTPUT"
 
   hold:                         # GitHub started this run early: wait for the posting time (one waiting run is enough)
     needs: run
     if: always() && needs.run.outputs.wait != '' && needs.run.outputs.wait != '0'
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 355   # a GitHub job may run 6 hours; post.py waits up to 340 minutes for a slot
     outputs:
       go: ${{ steps.hold.outputs.go }}
     steps:

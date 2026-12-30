@@ -1071,7 +1071,7 @@ def fb_selfcheck(posts, token):
 LI_GAP_MIN = 90  # LinkedIn shows back-to-back posts to fewer people, so keep them apart when runs are late
 
 
-def wait_seconds(posts, now, window_min=90):
+def wait_seconds(posts, now, window_min=340):
     """Seconds until the next posting time that has something to publish, if it starts within window_min; else 0.
     A run that GitHub starts early waits for the slot instead of going home (23 Dec: a 6:44 AM run left, and the
     7 AM post went out at 12:29 PM)."""
