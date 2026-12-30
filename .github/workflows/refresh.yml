@@ -22,7 +22,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-          LINKEDIN_VIA_BUFFER: ${{ vars.LINKEDIN_VIA_BUFFER }}
+          LINKEDIN_VIA_BUFFER: ${{ vars.LINKEDIN_VIA_BUFFER || '1' }}
           BUFFER_CHANNEL_ID: ${{ vars.BUFFER_CHANNEL_ID }}
           GH_PAT: ${{ secrets.GH_PAT }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

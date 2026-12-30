@@ -27,9 +27,9 @@ The bot posts in public with no human check, so these rules are strict. When uns
 
 ## Weekly mix (twice a day on every platform)
 Since 21 Dec 2026 the bot posts every day, morning and evening:
-- **Instagram, every day:** a carousel at 7 AM (with its stories) and the previous day's reel at 6 PM.
+- **Instagram, every day:** a carousel at 7 AM (with its stories) and the previous day's reel at 6:45 PM.
 - **Facebook Page, every day:** the same carousel and reel, plus the "new post" and "DM us AUDIT" stories.
-- **LinkedIn, every day:** the Instagram carousel at 12:30 PM and the reel at 6 PM; on weekdays also a founder post at 9 AM. The bot swaps the "Comment AUDIT" line for the audit link on LinkedIn.
+- **LinkedIn, every day:** the Instagram carousel at 12:30 PM and the reel at 6:45 PM; on weekdays also a founder post at 9 AM. The bot swaps the "Comment AUDIT" line for the audit link on LinkedIn.
 
 So write **one Instagram post for every day** (each with slides, reel and stories via `tools/build.cjs`) and **one LinkedIn post for every weekday**.
 

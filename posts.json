@@ -3047,10 +3047,6 @@
    "reel": "media/2026-12-30-ig/reel.mp4"
   },
   "theme_color": "gold",
-  "ai_voice": true,
-  "reel_style": "day",
-  "reel_title": "One day of work in our office",
-  "reel_text": "This is one day of work in our office.\n\nFive posters. Five carousels. Seven reels. New pages for our own website, with the prices in the open.\n\nNo camera crew. One founder, eight bots and one computer. And nothing goes out until a real person says yes.\n\nWhat should we make tomorrow? Comment one idea. We'll pick one and show you.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #smallbusinessindia #aimarketing #bengaluru",
   "done": {
    "story_teaser": {
     "at": "2026-12-29T18:46+05:30",
@@ -3115,7 +3111,12 @@
     "views": 10,
     "at": "2026-12-31T00:02+05:30"
    }
-  }
+  },
+  "reel_script": "reel-scripts/v4/2026-12-30-ig.json",
+  "ai_voice": true,
+  "reel_style": "v4",
+  "reel_title": "Don't start 2027 with last year's listing",
+  "reel_text": "Don't start 2027 with last year's listing.\n\nBefore the 1st, check three things: your images match the pack you sell today, January stock is ordered, and old offers have ended.\n\nHappy New Year from all of us at Marti. Send this to a seller who is still working tonight.\n\nFollow for one seller fix every day. Want us to check your listings? Comment AUDIT and we'll send you the free audit link.\n\n#newyear2027 #amazonseller #flipkartseller #d2cbrands"
  },
  {
   "id": "2026-12-30-li",
@@ -3194,8 +3195,6 @@
    "reel": "media/2026-12-31-ig/reel.mp4"
   },
   "theme_color": "sunset",
-  "ai_voice": true,
-  "reel_style": "day",
   "done": {
    "story_teaser": {
     "at": "2026-12-30T18:47+05:30",
@@ -3203,8 +3202,9 @@
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4063580979070782038"
    }
   },
-  "reel_title": "Our founder gave our website 3 out of 10",
-  "reel_text": "Our founder gave this website 3 out of 10. So we threw it away.\n\nIt was shiny, and we had seen it before. We started again from what a designer really works with: paper, scissors and colour. It became a pop-up book you can play with.\n\nBe honest: would you have kept the first one? Comment KEEP or BIN.\n\nKnow someone who is planning a website? Send them this reel.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru"
+  "reel_script": "reel-scripts/v4/2026-12-31-ig.json",
+  "ai_voice": true,
+  "reel_style": "v4"
  },
  {
   "id": "2026-12-31-li",
@@ -3261,10 +3261,6 @@
    "answer": "Myth",
    "why": "Improving one listing a week adds up to about 50 better listings in a year."
   },
-  "ai_voice": true,
-  "reel_style": "day",
-  "reel_title": "One designer. Two websites. You pick.",
-  "reel_text": "One designer. Two websites. You pick the winner.\n\nA: a switch turns the designer off, and 357 pieces of work become a galaxy.\nB: a pop-up book. Turn a page and a beach stands up.\n\nComment A or B. Then send this to a designer and see if they agree.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
   "style": "classic",
   "format": "carousel",
   "media": {
@@ -3285,7 +3281,12 @@
     "cta": "media/2027-01-01-ig/story-cta.jpg"
    },
    "reel": "media/2027-01-01-ig/reel.mp4"
-  }
+  },
+  "reel_script": "reel-scripts/v4/2027-01-01-ig.json",
+  "ai_voice": true,
+  "reel_style": "v4",
+  "reel_title": "Out of stock costs you twice",
+  "reel_text": "Running out of stock stops your sales, and it wastes every rupee of ads that brought buyers to an empty listing.\n\nKnow your weekly units, know your restock days, and reorder a little early.\n\nFollow for one seller fix every day. Want us to check your listings? Comment AUDIT and we'll send you the free audit link.\n\n#inventorymanagement #amazonseller #quickcommerce #d2cbrands"
  },
  {
   "id": "2027-01-01-li",
@@ -3805,5 +3806,53 @@
   "image": null,
   "caption": "A test I like to run on any product listing: can you say who it's for in one sentence?\n\n\"Ragi cookies for school kids, with no maida.\" That's clear.\n\"Healthy premium snacks for everyone.\" That's not.\n\nWhen a product is for everyone, the listing tries to say everything, and buyers remember nothing. When it's for someone specific, everything gets easier:\n\n1. The title uses the words that person actually searches for.\n2. The images show the moment they use it.\n3. The bullet points answer their worries, not everyone's.\n4. Ads can reach the people most likely to buy.\n\nSmall brands can't outspend big ones. But they can be much clearer about who they serve, and on a marketplace, clear often beats big.\n\nBeing specific doesn't stop other people from buying. It gives the right buyer a reason to stop scrolling.\n\nCan you describe your best-selling product's buyer in one sentence?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
   "hashtags": "#d2c #branding #ecommerce"
+ },
+ {
+  "id": "2026-12-31-day",
+  "date": "2026-12-31",
+  "platform": "instagram",
+  "reel_only": true,
+  "time": "06:00",
+  "theme": "One day of work in our office",
+  "caption": "This is one day of work in our office.\n\nFive posters. Five carousels. Seven reels. New pages for our own website, with the prices in the open.\n\nNo camera crew. One founder, eight bots and one computer. And nothing goes out until a real person says yes.\n\nWhat should we make tomorrow? Comment one idea. We'll pick one and show you.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #smallbusinessindia #aimarketing #bengaluru",
+  "ai_voice": true,
+  "reel_style": "day",
+  "reel_title": "One day of work in our office",
+  "reel_text": "This is one day of work in our office.\n\nFive posters. Five carousels. Seven reels. New pages for our own website, with the prices in the open.\n\nNo camera crew. One founder, eight bots and one computer. And nothing goes out until a real person says yes.\n\nWhat should we make tomorrow? Comment one idea. We'll pick one and show you.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #smallbusinessindia #aimarketing #bengaluru",
+  "media": {
+   "reel": "media/2026-12-31-day/reel.mp4"
+  }
+ },
+ {
+  "id": "2027-01-01-day",
+  "date": "2027-01-01",
+  "platform": "instagram",
+  "reel_only": true,
+  "time": "06:00",
+  "theme": "Our founder gave our website 3 out of 10",
+  "caption": "Our founder gave this website 3 out of 10. So we threw it away.\n\nIt was shiny, and we had seen it before. We started again from what a designer really works with: paper, scissors and colour. It became a pop-up book you can play with.\n\nBe honest: would you have kept the first one? Comment KEEP or BIN.\n\nKnow someone who is planning a website? Send them this reel.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
+  "ai_voice": true,
+  "reel_style": "day",
+  "reel_title": "Our founder gave our website 3 out of 10",
+  "reel_text": "Our founder gave this website 3 out of 10. So we threw it away.\n\nIt was shiny, and we had seen it before. We started again from what a designer really works with: paper, scissors and colour. It became a pop-up book you can play with.\n\nBe honest: would you have kept the first one? Comment KEEP or BIN.\n\nKnow someone who is planning a website? Send them this reel.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
+  "media": {
+   "reel": "media/2027-01-01-day/reel.mp4"
+  }
+ },
+ {
+  "id": "2027-01-02-day",
+  "date": "2027-01-02",
+  "platform": "instagram",
+  "reel_only": true,
+  "time": "06:00",
+  "theme": "One designer. Two websites. You pick.",
+  "caption": "One designer. Two websites. You pick the winner.\n\nA: a switch turns the designer off, and 357 pieces of work become a galaxy.\nB: a pop-up book. Turn a page and a beach stands up.\n\nComment A or B. Then send this to a designer and see if they agree.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
+  "ai_voice": true,
+  "reel_style": "day",
+  "reel_title": "One designer. Two websites. You pick.",
+  "reel_text": "One designer. Two websites. You pick the winner.\n\nA: a switch turns the designer off, and 357 pieces of work become a galaxy.\nB: a pop-up book. Turn a page and a beach stands up.\n\nComment A or B. Then send this to a designer and see if they agree.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
+  "media": {
+   "reel": "media/2027-01-02-day/reel.mp4"
+  }
  }
 ]

@@ -6,20 +6,20 @@ GitHub secrets; it never sees a password. Standard library only, so nothing to i
   python bot/post.py check                 validate posts.json and images
   python bot/post.py dry [--date 2026-11-16]   show what would be posted that day (no network)
   python bot/post.py preview               open a GitHub issue showing tomorrow's post(s)
-  python bot/post.py post                  publish everything due now (7 AM and 6 PM IST slots; LinkedIn 9 AM)
+  python bot/post.py post                  publish everything due now (7 AM and 6:45 PM IST slots; LinkedIn 9 AM)
   python bot/post.py report                collect Instagram insights and post the style-test report
   python bot/post.py whoami                test the tokens (prints account names only)
 
 Instagram posts that have "media" (built by tools/build.cjs) are published as:
-  evening before 6 PM: teaser story · day 7 AM: carousel + "new post" story · day 6 PM: myth-or-fact story
-  next day 7 AM: quiz answer story · next day 6 PM: reel + free-audit story
+  evening before 6:45 PM: teaser story · day 7 AM: carousel + "new post" story · day 6:45 PM: myth-or-fact story
+  next day 7 AM: quiz answer story · next day 6:45 PM: reel + free-audit story
 So once posts run daily there are two feed posts a day: a new carousel early morning (7 AM, founder's pick:
-people check their phone first thing) and a reel in the evening (6 PM, after work).
+people check their phone first thing) and a reel in the evening (6:45 PM, after work).
 LinkedIn posts go out at 9 AM on weekdays, when professionals read LinkedIn.
 With FB_PAGE_TOKEN set, every Instagram carousel/image and reel also goes to the Facebook Page
-at the same slot, with the "new post" (7 AM) and free-audit (6 PM) stories as Page stories.
+at the same slot, with the "new post" (7 AM) and free-audit (6:45 PM) stories as Page stories.
 With LINKEDIN_TOKEN set, each carousel also goes to LinkedIn as a multi-image post at 12:30 PM (from 22 Dec 2026)
-and each reel as a video at 6 PM (from 21 Dec 2026), at least 90 minutes apart.
+and each reel as a video at 6:45 PM (from 21 Dec 2026), at least 90 minutes apart.
 Page stories and LinkedIn videos are extras: a failure is retried quietly (3 tries) and never turns a run red.
 
 Environment (GitHub secrets): IG_TOKEN, LINKEDIN_TOKEN, FB_PAGE_TOKEN (optional), GITHUB_TOKEN (automatic in Actions).
@@ -40,7 +40,7 @@ BRANCH = os.environ.get("BOT_BRANCH", "main")
 IG_VER = os.environ.get("IG_API_VERSION", "v22.0")
 LI_VER = os.environ.get("LINKEDIN_VERSION", "202608")
 CATCH_UP_DAYS = 2           # a post missed by a late run is still published up to 2 days later
-SLOTS = {"am": (7, 0), "pm": (18, 0), "li": (9, 0), "noon": (12, 30)}  # IST. GitHub sometimes starts scheduled runs early, so
+SLOTS = {"am": (7, 0), "pm": (18, 45), "li": (9, 0), "noon": (12, 30)}  # IST. GitHub sometimes starts scheduled runs early, so
                             # the bot never publishes before the slot; later runs the same day pick it up.
 STORY_WINDOW_H = 14         # a story missed by more than this many hours is dropped (it would be stale)
 SHA = os.environ.get("GITHUB_SHA") or BRANCH
@@ -194,11 +194,14 @@ def problems(p):
         for f in files:
             if not (ROOT / f).exists():
                 out.append(f"media file not found: {f}")
-        if not 2 <= len(m.get("slides", [])) <= 10:
+        if not p.get("reel_only") and not 2 <= len(m.get("slides", [])) <= 10:
             out.append("a carousel needs 2 to 10 slides")
         if m.get("reel") and not m["reel"].endswith(".mp4"):
             out.append("reel must be an .mp4")
-    if p.get("platform") == "instagram":
+    if p.get("reel_only"):
+        if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", p.get("time", "")) or not (m or {}).get("reel") or not p.get("reel_text"):
+            out.append("a day reel needs a time (HH:MM), a video and reel_text")
+    elif p.get("platform") == "instagram":
         if not img:
             out.append("Instagram posts need an image")
         cap = ig_caption(p)
@@ -222,7 +225,7 @@ def cmd_check(posts):
         if errs:
             bad += 1
             print(f"  ✗ {p.get('id')}: " + "; ".join(errs))
-    upcoming = [p for p in posts if p["date"] >= today_ist().isoformat() and not p.get("posted")]
+    upcoming = [p for p in posts if p["date"] >= today_ist().isoformat() and not p.get("posted") and not (p.get("done") or {}).get("reel")]
     last = max((p["date"] for p in posts), default="none")
     print(f"{len(posts)} posts, {bad} with problems. {len(upcoming)} still to publish; queue runs until {last}.")
     return bad == 0
@@ -890,7 +893,7 @@ def alert(title, body):
 
 def cmd_preview(posts):
     tomorrow = (today_ist() + dt.timedelta(days=1)).isoformat()
-    due = [p for p in posts if p["date"] == tomorrow and not p.get("posted")]
+    due = [p for p in posts if p["date"] == tomorrow and not p.get("posted") and not p.get("reel_only")]
     if due:
         try:  # create the 'stop' label once; GitHub answers 422 when it already exists
             gh("POST", "/labels", {"name": STOP_LABEL, "color": "d73a4a", "description": "Cancel this post"})
@@ -903,7 +906,7 @@ def cmd_preview(posts):
         cap = ig_caption(p) if p["platform"] == "instagram" else p["caption"] + "\n\n" + tags(p)
         m = p.get("media") or {}
         extra = (f"Format: **carousel of {len(m['slides'])} slides** ({p.get('style', '')} style)"
-                 + (", plus a **reel** the next evening (6 PM)" if m.get("reel") else "")
+                 + (", plus a **reel** the next evening (6:45 PM)" if m.get("reel") else "")
                  + (f" and {len(m.get('stories', {}))} stories" if m.get("stories") else "") + ".\n\n") if m else ""
         body = (f"**Goes live on {p['platform'].title() + (' and Facebook' if FB_ON and p['platform'] == 'instagram' else '')} tomorrow ({p['date']}) at about {'9 AM' if p['platform'] == 'linkedin' else '7 AM'} IST.**\n\n{extra}"
                 f"Nothing to do if it looks right. To cancel it, add the label **`{STOP_LABEL}`** to this issue.\n\n"
@@ -913,7 +916,7 @@ def cmd_preview(posts):
         print(f"  preview opened for {p['id']}")
     if not due:
         print("  nothing scheduled for tomorrow")
-    upcoming = [p for p in posts if p["date"] > tomorrow]
+    upcoming = [p for p in posts if p["date"] > tomorrow and not p.get("reel_only")]
     if len(upcoming) < 3:
         alert("Content queue is running low",
               "Fewer than 3 posts are scheduled after tomorrow. The weekly AI writer should add more on Sunday; "
@@ -928,6 +931,9 @@ def jobs(p):
     one = dt.timedelta(days=1)
     if p.get("platform") != "instagram":
         return [("feed", d, "li")]
+    if p.get("reel_only"):  # a day reel on its own: all three platforms, on its own date at its own time ("06:00")
+        t = p["time"]
+        return [("reel", d, t)] + ([("fb_reel", d, t)] if FB_ON else []) + ([("li_video", d, t)] if LI_ON else [])
     fb = [("fb_feed", d, "am")] if FB_ON else []
     if not m:
         return [("feed", d, "am")] + fb
@@ -975,7 +981,7 @@ def published_items(p):
 
 
 def slot_time(day, slot):
-    return dt.datetime.combine(day, dt.time(*SLOTS[slot]), IST)
+    return dt.datetime.combine(day, dt.time(*(SLOTS.get(slot) or map(int, slot.split(":")))), IST)
 
 
 def due_jobs(posts, now):
@@ -1070,7 +1076,7 @@ def wait_seconds(posts, now, window_min=90):
     A run that GitHub starts early waits for the slot instead of going home (23 Dec: a 6:44 AM run left, and the
     7 AM post went out at 12:29 PM)."""
     copy = json.loads(json.dumps(posts))   # due_jobs may mark old stories as expired; never do that to the real queue
-    for t in sorted(slot_time(now.date(), s) for s in SLOTS):
+    for t in sorted(slot_time(now.date(), s) for s in {*SLOTS, *(p["time"] for p in posts if p.get("reel_only"))}):
         if 0 < (t - now).total_seconds() <= window_min * 60:
             already = {(p["id"], k) for p, k in due_jobs(copy, now)}
             if {(p["id"], k) for p, k in due_jobs(copy, t)} - already:
