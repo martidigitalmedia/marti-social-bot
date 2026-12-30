@@ -2777,12 +2777,12 @@
     "at": "2026-12-30T01:54+05:30"
    },
    "story_cta": {
-    "reach": 8,
+    "reach": 9,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
     "views": 9,
-    "at": "2026-12-30T12:10+05:30"
+    "at": "2026-12-30T12:30+05:30"
    }
   }
  },
@@ -2917,7 +2917,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 8,
-    "at": "2026-12-30T12:10+05:30"
+    "at": "2026-12-30T12:30+05:30"
    },
    "story_answer": {
     "reach": 6,
@@ -2925,7 +2925,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 7,
-    "at": "2026-12-30T12:10+05:30"
+    "at": "2026-12-30T12:30+05:30"
    }
   },
   "posted": {
@@ -3036,6 +3036,11 @@
     "at": "2026-12-30T07:02+05:30",
     "id": "1414252757311743",
     "link": "https://www.facebook.com/1584804184706365"
+   },
+   "li_carousel": {
+    "at": "2026-12-30T12:30+05:30",
+    "id": "urn:li:ugcPost:7543934049539612672",
+    "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543934049539612672/"
    }
   },
   "posted": {
@@ -3060,7 +3065,15 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 7,
-    "at": "2026-12-30T12:10+05:30"
+    "at": "2026-12-30T12:30+05:30"
+   },
+   "story_newpost": {
+    "reach": 6,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "views": 7,
+    "at": "2026-12-30T12:30+05:30"
    }
   }
  },
