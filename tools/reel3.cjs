@@ -18,7 +18,7 @@ const POOL = Math.max(2, Math.min(8, os.cpus().length - 4));   // frames drawn a
 sharp.concurrency(1);
 try { os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL); } catch {}   // a render never slows the posting backup or other work
 // Posting comes first (founder's rule, 22 Dec 2026): rendering waits from 5 minutes before to 35 minutes after each posting time (IST)
-const SLOTS = [360, 420, 540, 750, 1125];   // 6:00, 7:00, 9:00, 12:30, 18:45
+const SLOTS = [360, 420, 540, 750, 990, 1125];   // 6:00, 7:00, 9:00, 12:30, 18:45
 const posting = (ms) => { const m = Math.floor(ms / 60000 + 330) % 1440; return SLOTS.some((x) => m >= x - 5 && m < x + 35); };
 async function postingFirst() { while (posting(Date.now())) await new Promise((r) => setTimeout(r, 30000)); }
 const W = 1080, H = 1920, FPS = 30, GAP = 0.2;
