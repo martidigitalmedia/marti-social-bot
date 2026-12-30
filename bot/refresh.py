@@ -5,10 +5,11 @@ Instagram: long-lived tokens last 60 days and can be renewed. If a GH_PAT secret
 IG_TOKEN secret automatically, so Instagram never needs reconnecting by hand.
 LinkedIn: tokens last 60 days and can't be renewed by a small app, so the bot checks that it
 still works and opens a 'Reconnect LinkedIn' issue (GitHub emails you) when it stops working.
+With LINKEDIN_VIA_BUFFER=1 the bot posts through Buffer, so the Buffer key and Page are checked instead.
 """
 import base64, os, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
-from post import ApiError, alert, http, li_me  # noqa: E402
+from post import BUFFER_KEY, LI_VIA_BUFFER, ApiError, alert, buffer_status, http, li_me  # noqa: E402
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "martidigitalmedia/marti-social-bot")
 
@@ -47,7 +48,15 @@ def main():
             print("Instagram: refresh failed:", e)
             alert("Reconnect Instagram", f"The weekly token renewal failed:\n```\n{e}\n```\nFollow 'Reconnect a platform' in SETUP.md.")
     li = os.environ.get("LINKEDIN_TOKEN")
-    if li:
+    if LI_VIA_BUFFER:
+        try:
+            print("LinkedIn through Buffer:", buffer_status(BUFFER_KEY))
+        except ApiError as e:
+            ok = False
+            print("LinkedIn through Buffer: problem:", e)
+            alert("Reconnect Buffer (LinkedIn Page)", f"The weekly check failed:\n```\n{str(e)[:500]}\n```\n"
+                  "Follow 'Reconnect a platform' in SETUP.md.")
+    elif li:
         try:
             print("LinkedIn: token works for", li_me(li).get("name", "?"))
         except ApiError as e:

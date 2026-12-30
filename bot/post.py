@@ -25,8 +25,10 @@ Page stories and LinkedIn videos are extras: a failure is retried quietly (3 tri
 Environment (GitHub secrets): IG_TOKEN, LINKEDIN_TOKEN, FB_PAGE_TOKEN (optional), GITHUB_TOKEN (automatic in Actions).
 Modes: check, dry, preview, post, report, whoami, leads (AUDIT comments; AUDIT_REPLIES=live to auto-answer).
 Optional: IG_API_VERSION, LINKEDIN_VERSION, GITHUB_REPOSITORY, BOT_BRANCH.
+LinkedIn company Page through Buffer: BUFFER_API_KEY (secret) + LINKEDIN_VIA_BUFFER=1 (variable), and optionally
+BUFFER_CHANNEL_ID (variable). Without both, LinkedIn posts go out exactly as before. See "LinkedIn company Page" in SETUP.md.
 """
-import argparse, datetime as dt, json, os, re, sys, time
+import argparse, base64, datetime as dt, json, os, re, sys, time
 import urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
@@ -232,7 +234,11 @@ def cmd_check(posts):
 FB_VER = os.environ.get("FB_API_VERSION", IG_VER)
 FB = f"https://graph.facebook.com/{FB_VER}"
 FB_ON = bool(os.environ.get("FB_PAGE_TOKEN"))
-LI_ON = bool(os.environ.get("LINKEDIN_TOKEN"))
+# LinkedIn through Buffer (free plan), which may post as the company Page. Both the key and the switch are needed.
+BUFFER_KEY = os.environ.get("BUFFER_API_KEY", "").strip()
+LI_VIA_BUFFER = bool(BUFFER_KEY) and os.environ.get("LINKEDIN_VIA_BUFFER", "").strip() == "1"
+BUFFER_CHANNEL_ID = os.environ.get("BUFFER_CHANNEL_ID", "").strip()
+LI_ON = LI_VIA_BUFFER or bool(os.environ.get("LINKEDIN_TOKEN"))
 # LinkedIn's home is the company Page. Posting as the Page needs LinkedIn's Community Management API (scope
 # w_organization_social). Until the repo variable LINKEDIN_COMPANY_READY is "1", posts keep going out from the
 # founder's profile so LinkedIn never goes quiet (founder's call, 21 Dec 2026); after that, only the Page.
@@ -530,6 +536,9 @@ def li_me(token):
 
 
 def li_publish(p, token):
+    if LI_VIA_BUFFER:
+        alt = p.get("theme", "Marti Digital Media post")
+        return buffer_publish(token, plain_text(p["caption"], tags(p)), images=[(p["image"], alt)] if p.get("image") else [])
     author = li_author(token)
     body = {
         "author": author,
@@ -556,13 +565,16 @@ LI_LINK = "https://martidigitalmedia.com/audit"
 LI_COMMENT = "Free 2-minute marketplace audit, with the exact fixes to make first: " + LI_LINK
 
 
-def li_social_text(p, link=False):
+def li_social_caption(p, link=False):
     """The Instagram caption with LinkedIn's own call to action (LinkedIn comments are not watched by the AUDIT bot).
     Posts with a link in the text get less reach on LinkedIn, so the link goes in our first comment instead;
     link=True is the fallback text if that comment can't be made."""
     cap = re.sub(r"(Want us to check your listings\?|Not sure which plan fits\?)?\s*(Comment|DM us) AUDIT[^\n]*", "", p["caption"]).rstrip()
-    cap += "\n\n" + LI_CTA + (": " + LI_LINK if link else " (link in the first comment).")
-    return li_text({"caption": cap, "hashtags": p.get("hashtags")})
+    return cap + "\n\n" + LI_CTA + (": " + LI_LINK if link else " (link in the first comment).")
+
+
+def li_social_text(p, link=False):
+    return li_text({"caption": li_social_caption(p, link), "hashtags": p.get("hashtags")})
 
 
 def li_author(token):
@@ -599,6 +611,10 @@ def li_upload_image(token, author, path):
 
 def li_carousel_publish(p, token):
     """The Instagram carousel as a LinkedIn multi-image post (2-20 images), the same day at 12:30 PM."""
+    if LI_VIA_BUFFER:
+        return buffer_publish(token, plain_text(li_social_caption(p, link=True), tags(p)),
+                              images=[(s, f"{p.get('theme', 'Marti Digital Media')}, slide {i + 1}")
+                                      for i, s in enumerate(p["media"]["slides"][:20])])
     author = li_author(token)
     slides = p["media"]["slides"][:20]
     imgs = [{"id": li_upload_image(token, author, s), "altText": f"{p.get('theme', 'Marti Digital Media')}, slide {i + 1}"}
@@ -616,17 +632,26 @@ def li_carousel_publish(p, token):
     return urn, f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
 
 
-def li_video_text(p, link=False):
+def li_video_parts(p, link=False):
+    """(caption, hashtags) of the evening video, before any LinkedIn formatting."""
+    note = "\n\n" + AI_NOTE if p.get("ai_voice") else ""
     if p.get("reel_text"):
-        return li_text({"caption": p["reel_text"] + (f"\n\nFree audit: {LI_LINK}" if link else "")
-                        + ("\n\n" + AI_NOTE if p.get("ai_voice") else "")})
+        return p["reel_text"] + (f"\n\nFree audit: {LI_LINK}" if link else "") + note, None
     first = p["caption"].split("\n\n")[0]
-    return li_text({"caption": first + "\n\n" + LI_CTA + (": " + LI_LINK if link else " (link in the first comment).")
-                    + ("\n\n" + AI_NOTE if p.get("ai_voice") else ""), "hashtags": p.get("hashtags")})
+    return first + "\n\n" + LI_CTA + (": " + LI_LINK if link else " (link in the first comment).") + note, p.get("hashtags")
+
+
+def li_video_text(p, link=False):
+    cap, names = li_video_parts(p, link)
+    return li_text({"caption": cap, "hashtags": names})
 
 
 def li_video_publish(p, token):
     """The Instagram reel as LinkedIn's evening post: upload the mp4 in parts, wait for processing, then post."""
+    if LI_VIA_BUFFER:
+        cap, names = li_video_parts(p, link=True)
+        return buffer_publish(token, plain_text(cap, tags({"hashtags": names})), video=p["media"]["reel"],
+                              title=p.get("reel_title") or p.get("theme", "Marti Digital Media"))
     author = li_author(token)
     data = (ROOT / p["media"]["reel"]).read_bytes()
     base = "https://api.linkedin.com/rest/videos"
@@ -658,6 +683,185 @@ def li_video_publish(p, token):
     if urn:
         li_link_comment(token, author, urn, li_video_text(p, link=True))
     return urn, f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
+
+
+# ---------------------------------------------------------------- LinkedIn company Page through Buffer
+# developers.buffer.com: GraphQL at api.buffer.com, files at uploads.buffer.com. The key acts for one Buffer account.
+# Scopes the key needs: account:read (find the Page), posts:read (what already went out), posts:write (publish),
+# assets:write (upload), assets:read (wait for an upload). A key can't gain scopes later.
+BUFFER_API = "https://api.buffer.com"
+BUFFER_UPLOADS = "https://uploads.buffer.com/uploads"
+BUFFER_PAGE_NAME = "Marti Digital Media"
+BUFFER_LOOK_BACK = dt.timedelta(days=CATCH_UP_DAYS + 2)  # longer than a missed post is still retried
+BUFFER_TEXT_MAX = 3000     # LinkedIn's limit, counted by Buffer in UTF-16 units
+BUFFER_WAIT = (3, 5, 7, 10, 15, 20)           # seconds between checks until the post is live (one minute)
+BUFFER_WAIT_VIDEO = BUFFER_WAIT + (30, 30, 30)
+BUFFER_POST_FIELDS = "id text status externalLink error { message }"
+_BUFFER_PAGE = {}
+
+
+class BufferError(ApiError):
+    """An error from Buffer. The message never holds the key: alerts are public GitHub issues."""
+    def __init__(self, message, status=0):
+        Exception.__init__(self, message)
+        self.status = status
+
+
+def plain_text(caption, hashtags=""):
+    """Post text for Buffer: no LinkedIn escaping, ordinary #tags, and always within LinkedIn's limit."""
+    size = lambda t: len(t.encode("utf-16-le")) // 2
+    full = caption + ("\n\n" + hashtags if hashtags else "")
+    if size(full) <= BUFFER_TEXT_MAX:
+        return full
+    while size(caption) > BUFFER_TEXT_MAX:
+        caption = caption[:-2].rsplit(None, 1)[0].rstrip("…") + "…"
+    return caption
+
+
+def buffer_http(key, method, url, headers=None, **kw):
+    try:
+        return http(method, url, headers={"Authorization": f"Bearer {key}", "User-Agent": "social-bot", **(headers or {})}, **kw)
+    except ApiError as e:
+        raise BufferError(str(e).replace(key, "***"), e.status) from None
+    except ValueError:   # Python quotes a header it can't send, and that header is the key
+        raise BufferError("BUFFER_API_KEY has characters that can't be sent; copy it into the GitHub secret again", 401) from None
+
+
+def buffer_query(key, query, **variables):
+    _, _, r = buffer_http(key, "POST", BUFFER_API, json_body={"query": query, "variables": variables})
+    errs = r.get("errors") if isinstance(r, dict) else None
+    if errs:
+        code = (errs[0].get("extensions") or {}).get("code", "")
+        raise BufferError(f"Buffer: {errs[0].get('message', '')} {code}".strip()[:400].replace(key, "***"),
+                          {"UNAUTHORIZED": 401, "FORBIDDEN": 403}.get(code, 0))
+    if not isinstance(r, dict) or not r.get("data"):
+        raise BufferError("Buffer sent an answer without data")
+    return r["data"]
+
+
+def buffer_channels(key):
+    """Every channel connected to this Buffer account, each with the id of its organization."""
+    orgs = buffer_query(key, "query { account { organizations { id } } }")["account"]["organizations"]
+    out = []
+    for o in orgs:
+        d = buffer_query(key, "query Channels($input: ChannelsInput!) { channels(input: $input) "
+                              "{ id name displayName service type serviceId isDisconnected isLocked } }",
+                         input={"organizationId": o["id"]})
+        out += [dict(c, org=o["id"]) for c in d["channels"]]
+    return out
+
+
+def buffer_is_marti(c):
+    names = {(c.get(k) or "").strip().lower() for k in ("name", "displayName")}
+    return BUFFER_PAGE_NAME.lower() in names or (c.get("serviceId") or "").split(":")[-1] == LI_ORG_ID
+
+
+def buffer_page(key):
+    """The one channel the bot may post to: Marti's LinkedIn *Page*. Anything else, a personal profile above all, is refused."""
+    if key in _BUFFER_PAGE:
+        return _BUFFER_PAGE[key]
+    chans = buffer_channels(key)
+    if BUFFER_CHANNEL_ID:
+        c = next((c for c in chans if c["id"] == BUFFER_CHANNEL_ID), None)
+        if not c:
+            raise BufferError("Buffer has no channel with the id in BUFFER_CHANNEL_ID")
+        if (c["service"], c["type"]) != ("linkedin", "page"):
+            raise BufferError(f"BUFFER_CHANNEL_ID is a {c['service']} {c['type']}, not a LinkedIn Page; nothing was posted")
+    else:
+        found = [c for c in chans if (c["service"], c["type"]) == ("linkedin", "page") and buffer_is_marti(c)]
+        if len(found) != 1:
+            raise BufferError(f"Buffer has {len(found)} LinkedIn Pages named {BUFFER_PAGE_NAME}, the bot needs exactly one; nothing was posted")
+        c = found[0]
+    if c.get("isDisconnected") or c.get("isLocked"):
+        raise BufferError("The LinkedIn Page is " + ("locked" if c.get("isLocked") else "disconnected") + " in Buffer; reconnect it at buffer.com")
+    _BUFFER_PAGE[key] = c
+    return c
+
+
+def buffer_upload(key, org, path):
+    """Sends one local file to Buffer (a single request, files up to 100 MB) and returns its asset id."""
+    data = (ROOT / path).read_bytes()
+    b64 = lambda t: base64.b64encode(t.encode()).decode()
+    _, _, a = buffer_http(key, "POST", BUFFER_UPLOADS, raw=data, headers={
+        "Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream", "Upload-Length": str(len(data)),
+        "Upload-Metadata": f"filename {b64(Path(path).name)},organizationId {b64(org)}"})
+    if not isinstance(a, dict) or not a.get("id"):
+        raise BufferError(f"Buffer did not return an id for {Path(path).name}")
+    status = a.get("status")
+    for pause in (5, 10, 20, 40, 60):
+        if status != "processing":
+            break
+        time.sleep(pause)
+        d = buffer_query(key, "query Assets($input: AssetsInput!) { assets(input: $input) { edges { node { id status } } } }",
+                         input={"organizationId": org, "ids": [a["id"]]})
+        status = next((e["node"]["status"] for e in d["assets"]["edges"] if e["node"]["id"] == a["id"]), "missing")
+    if status != "ready":
+        raise BufferError(f"Buffer could not prepare {Path(path).name} (status: {status})")
+    return a["id"]
+
+
+def buffer_recent(key, page):
+    since = dt.datetime.now(dt.timezone.utc) - BUFFER_LOOK_BACK
+    d = buffer_query(key, "query Recent($input: PostsInput!) { posts(first: 50, input: $input) { edges { node { " + BUFFER_POST_FIELDS + " } } } }",
+                     input={"organizationId": page["org"], "sort": [{"field": "createdAt", "direction": "desc"}],
+                            "filter": {"channelIds": [page["id"]], "startDate": since.strftime("%Y-%m-%dT%H:%M:%S.000Z")}})
+    return [e["node"] for e in d["posts"]["edges"]]
+
+
+def buffer_same(a, b):
+    """The same post text, whatever Buffer did to spaces or links (it can shorten them)."""
+    a, b = (re.sub(r"\s+", " ", re.sub(r"https?://\S+", "", t or "")).strip() for t in (a, b))
+    return a == b
+
+
+def buffer_settle(key, post, waits):
+    """Waits a little until the post is live. Raises only when Buffer says it was not published; while it is still
+    being sent (or Buffer can't be reached) the id counts as published, so a retry never posts it twice."""
+    for pause in (0,) + tuple(waits):
+        if pause:
+            time.sleep(pause)
+            try:
+                post = buffer_query(key, "query Post($input: PostInput!) { post(input: $input) { " + BUFFER_POST_FIELDS + " } }",
+                                    input={"id": post["id"]})["post"]
+            except Exception as e:  # noqa: BLE001  the post exists, only this look at it failed
+                print("  Buffer: could not check the post:", str(e)[:150])
+                continue
+        if post.get("status") == "error":
+            raise BufferError("Buffer could not publish the post: " + ((post.get("error") or {}).get("message") or "no reason given")[:300])
+        if post.get("status") in ("draft", "needs_approval"):
+            raise BufferError(f"The post is waiting in Buffer ({post['status']}); publish or delete it at buffer.com")
+        if post.get("status") == "sent" and (post.get("externalLink") or pause):
+            return post["id"], post.get("externalLink") or ""
+    print(f"  Buffer: post {post['id']} is accepted but not confirmed live yet; look at buffer.com if it doesn't appear")
+    return post["id"], post.get("externalLink") or ""
+
+
+def buffer_publish(key, text, images=(), video=None, title=""):
+    """Publishes on the company Page now and returns (Buffer post id, public link). images: (path, alt text) pairs.
+    createPost has no protection against repeats, so the bot first looks whether this text already went out: an answer
+    lost on the way, or a run that stopped before saving, is then picked up instead of posted again."""
+    page = buffer_page(key)
+    waits = BUFFER_WAIT_VIDEO if video else BUFFER_WAIT
+    before = next((x for x in buffer_recent(key, page) if x.get("status") != "error" and buffer_same(x.get("text"), text)), None)
+    if before:
+        print("  Buffer already has this post, not posting it again")
+        return buffer_settle(key, before, waits)
+    assets = [{"image": {"id": buffer_upload(key, page["org"], f), "metadata": {"altText": alt}}} for f, alt in images]
+    if video:
+        assets.append({"video": {"id": buffer_upload(key, page["org"], video), "metadata": {"title": title}}})
+    r = buffer_query(key, "mutation Create($input: CreatePostInput!) { createPost(input: $input) { "
+                          "... on PostActionSuccess { post { " + BUFFER_POST_FIELDS + " } } ... on MutationError { message } } }",
+                     input={"channelId": page["id"], "text": text, "schedulingType": "automatic", "mode": "shareNow", "assets": assets})
+    done = r.get("createPost") or {}
+    if not (done.get("post") or {}).get("id"):
+        raise BufferError("Buffer refused the post: " + (done.get("message") or "no reason given")[:300])
+    return buffer_settle(key, done["post"], waits)
+
+
+def buffer_status(key):
+    """Read-only check for whoami and the weekly run: finds the Page and reads its recent posts. Never posts."""
+    page = buffer_page(key)
+    return f"{page.get('displayName') or page['name']} (LinkedIn Page, channel {page['id']}), {len(buffer_recent(key, page))} recent post(s)"
 
 
 # ---------------------------------------------------------------- GitHub issues (previews and alerts)
@@ -889,7 +1093,7 @@ def li_recent(posts, now):
 
 
 def cmd_post(posts, now):
-    tokens = {"instagram": os.environ.get("IG_TOKEN"), "linkedin": os.environ.get("LINKEDIN_TOKEN"),
+    tokens = {"instagram": os.environ.get("IG_TOKEN"), "linkedin": BUFFER_KEY if LI_VIA_BUFFER else os.environ.get("LINKEDIN_TOKEN"),
               "facebook": os.environ.get("FB_PAGE_TOKEN")}
     failed = 0
     checked, tried = {}, set()
@@ -963,8 +1167,9 @@ def cmd_post(posts, now):
             p["error"] = f"{key}: {str(e)[:500]}"
             print(f"  {p['id']} {key}: FAILED {e}")
             if isinstance(e, ApiError) and e.status in (401, 403):
-                alert(f"Reconnect {where.title()}",
-                      f"{where.title()} rejected the access token (it may have expired). "
+                via = "Buffer (LinkedIn Page)" if where == "linkedin" and LI_VIA_BUFFER else where.title()
+                alert(f"Reconnect {via}",
+                      f"{via} rejected the access token (it may have expired). "
                       "Follow 'Reconnect a platform' in SETUP.md. The post will go out on the next run after that.")
             else:
                 alert(f"Post {p['id']} ({key}) failed", f"```\n{str(e)[:1500]}\n```\nThe bot will retry on the next run.")
@@ -1254,6 +1459,15 @@ def cmd_whoami():
             print("LinkedIn: token problem:", e)
     else:
         print("LinkedIn: no LINKEDIN_TOKEN set")
+    if BUFFER_KEY:  # only looks, never posts; works before the switch is on, to test a new key
+        try:
+            print("Buffer:", buffer_status(BUFFER_KEY))
+        except Exception as e:  # noqa: BLE001
+            print("Buffer: problem:", str(e)[:300])
+    elif os.environ.get("LINKEDIN_VIA_BUFFER", "").strip() == "1":
+        print("Buffer: LINKEDIN_VIA_BUFFER is 1 but there is no BUFFER_API_KEY")
+    print("LinkedIn posts go to:", "the company Page, through Buffer" if LI_VIA_BUFFER
+          else "the company Page" if LI_COMPANY_READY else "the founder's profile")
 
 
 def main():
@@ -1276,7 +1490,7 @@ def main():
         for p in due:
             print(f"\n=== {p['id']} → {p['platform']} | image: {p.get('image') or 'none'}")
             print("problems: " + ("; ".join(problems(p)) or "none"))
-            print(ig_caption(p) if p["platform"] == "instagram" else li_text(p))
+            print(ig_caption(p) if p["platform"] == "instagram" else plain_text(p["caption"], tags(p)) if LI_VIA_BUFFER else li_text(p))
         return
     if a.mode == "wait":
         print(wait_seconds(posts, dt.datetime.fromisoformat(a.now).replace(tzinfo=IST) if a.now else now_ist()))

@@ -73,6 +73,16 @@ To make a new token (only if it was revoked):
 
 Never paste a token into chat, an issue or a file. Only into the GitHub secrets.
 
+## LinkedIn company Page (through Buffer)
+LinkedIn lets only registered businesses post to a Page with their own app, so the bot can use Buffer's free plan instead.
+1. In Buffer, connect the **Marti Digital Media** LinkedIn **Page** (the bot refuses a personal profile).
+2. Buffer → **Settings → API** → new key with these permissions: `account:read`, `posts:read`, `posts:write`, `assets:read`, `assets:write`. They can't be added to a key later.
+3. Paste the key into a new GitHub **secret** `BUFFER_API_KEY`. Nothing changes yet.
+4. **Run workflow** with mode `whoami`: it only looks, and should print `Buffer: Marti Digital Media (LinkedIn Page, ...)`.
+5. Add the repository **variable** `LINKEDIN_VIA_BUFFER` = `1`. From the next run every new LinkedIn post goes to the Page. Posts that already went out are not posted again. Set it to `0` to go back to the profile.
+
+If Buffer ever holds two Pages with the same name, put the right channel id in the variable `BUFFER_CHANNEL_ID`.
+
 ## Twice a day everywhere (since 21 Dec 2026)
 - Instagram: carousel 7 AM, reel 6:45 PM, plus stories.
 - Facebook Page: the same carousel and reel, plus the "new post" story (7 AM) and the "DM us AUDIT" story (6:45 PM).
@@ -94,10 +104,11 @@ The **Catch AUDIT leads** workflow reads comments on the last 30 days of Instagr
 
 ## Reconnect a platform
 - **LinkedIn (every ~60 days):** repeat Step 3.5, then update the `LINKEDIN_TOKEN` secret (Settings → Secrets → pencil icon). The bot opens a "Reconnect LinkedIn" issue when it's needed.
+- **Buffer (LinkedIn Page):** at buffer.com, reconnect the Page if it says so. If the key was rejected, make a new one (see "LinkedIn company Page") and update the `BUFFER_API_KEY` secret.
 - **Facebook / Instagram:** the Marti Bot token never expires. Only if it is revoked, repeat Step 7.
 - **Instagram:** only if you skipped Step 5, or changed your password. Repeat Step 2.5 and update `IG_TOKEN`.
 
 ## What the bot can't do (platform limits)
 - Change your profile photo, bio or logo. Do that once by hand.
 - Run paid ads.
-- Post to the LinkedIn **company page**. That needs LinkedIn's partner approval; we can apply once Marti is a registered business. Personal-profile posts reach more people anyway.
+- Post to the LinkedIn **company page** directly (through Buffer it can, see above). That needs LinkedIn's partner approval; we can apply once Marti is a registered business. Personal-profile posts reach more people anyway.
