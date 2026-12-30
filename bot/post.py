@@ -6,20 +6,20 @@ GitHub secrets; it never sees a password. Standard library only, so nothing to i
   python bot/post.py check                 validate posts.json and images
   python bot/post.py dry [--date 2026-11-16]   show what would be posted that day (no network)
   python bot/post.py preview               open a GitHub issue showing tomorrow's post(s)
-  python bot/post.py post                  publish everything due now (7 AM and 6:45 PM IST slots; LinkedIn 9 AM)
+  python bot/post.py post                  publish everything due now (7 AM and 6 PM IST slots; LinkedIn 9 AM)
   python bot/post.py report                collect Instagram insights and post the style-test report
   python bot/post.py whoami                test the tokens (prints account names only)
 
 Instagram posts that have "media" (built by tools/build.cjs) are published as:
-  evening before 6:45 PM: teaser story · day 7 AM: carousel + "new post" story · day 6:45 PM: myth-or-fact story
-  next day 7 AM: quiz answer story · next day 6:45 PM: reel + free-audit story
+  evening before 6 PM: teaser story · day 7 AM: carousel + "new post" story · day 6 PM: myth-or-fact story
+  next day 7 AM: quiz answer story · next day 6 PM: reel + free-audit story
 So once posts run daily there are two feed posts a day: a new carousel early morning (7 AM, founder's pick:
-people check their phone first thing) and a reel in the evening (6:45 PM, after work).
+people check their phone first thing) and a reel in the evening (6 PM, after work).
 LinkedIn posts go out at 9 AM on weekdays, when professionals read LinkedIn.
 With FB_PAGE_TOKEN set, every Instagram carousel/image and reel also goes to the Facebook Page
-at the same slot, with the "new post" (7 AM) and free-audit (6:45 PM) stories as Page stories.
+at the same slot, with the "new post" (7 AM) and free-audit (6 PM) stories as Page stories.
 With LINKEDIN_TOKEN set, each carousel also goes to LinkedIn as a multi-image post at 12:30 PM (from 22 Dec 2026)
-and each reel as a video at 6:45 PM (from 21 Dec 2026), at least 90 minutes apart.
+and each reel as a video at 6 PM (from 21 Dec 2026), at least 90 minutes apart.
 Page stories and LinkedIn videos are extras: a failure is retried quietly (3 tries) and never turns a run red.
 
 Environment (GitHub secrets): IG_TOKEN, LINKEDIN_TOKEN, FB_PAGE_TOKEN (optional), GITHUB_TOKEN (automatic in Actions).
@@ -40,7 +40,7 @@ BRANCH = os.environ.get("BOT_BRANCH", "main")
 IG_VER = os.environ.get("IG_API_VERSION", "v22.0")
 LI_VER = os.environ.get("LINKEDIN_VERSION", "202608")
 CATCH_UP_DAYS = 2           # a post missed by a late run is still published up to 2 days later
-SLOTS = {"am": (7, 0), "pm": (18, 45), "li": (9, 0), "noon": (12, 30)}  # IST. GitHub sometimes starts scheduled runs early, so
+SLOTS = {"am": (7, 0), "pm": (18, 0), "li": (9, 0), "noon": (12, 30)}  # IST. GitHub sometimes starts scheduled runs early, so
                             # the bot never publishes before the slot; later runs the same day pick it up.
 STORY_WINDOW_H = 14         # a story missed by more than this many hours is dropped (it would be stale)
 SHA = os.environ.get("GITHUB_SHA") or BRANCH
@@ -903,7 +903,7 @@ def cmd_preview(posts):
         cap = ig_caption(p) if p["platform"] == "instagram" else p["caption"] + "\n\n" + tags(p)
         m = p.get("media") or {}
         extra = (f"Format: **carousel of {len(m['slides'])} slides** ({p.get('style', '')} style)"
-                 + (", plus a **reel** the next evening (6:45 PM)" if m.get("reel") else "")
+                 + (", plus a **reel** the next evening (6 PM)" if m.get("reel") else "")
                  + (f" and {len(m.get('stories', {}))} stories" if m.get("stories") else "") + ".\n\n") if m else ""
         body = (f"**Goes live on {p['platform'].title() + (' and Facebook' if FB_ON and p['platform'] == 'instagram' else '')} tomorrow ({p['date']}) at about {'9 AM' if p['platform'] == 'linkedin' else '7 AM'} IST.**\n\n{extra}"
                 f"Nothing to do if it looks right. To cancel it, add the label **`{STOP_LABEL}`** to this issue.\n\n"
