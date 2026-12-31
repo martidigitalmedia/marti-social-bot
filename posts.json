@@ -3594,9 +3594,9 @@
    "reel": "media/2027-01-03-ig/reel.mp4"
   },
   "ai_voice": true,
-  "reel_style": "v4",
-  "reel_script": "reel-scripts/v4/2027-01-03-ig.json",
-  "look": "i"
+  "reel_style": "mira",
+  "look": "i",
+  "presenter": true
  },
  {
   "id": "2027-01-04-ig",
@@ -4070,22 +4070,6 @@
   }
  },
  {
-  "id": "2027-01-04-day-1630",
-  "date": "2027-01-04",
-  "platform": "instagram",
-  "reel_only": true,
-  "time": "16:30",
-  "theme": "Mira is not real. The websites are.",
-  "caption": "Mira isn't real. But every website behind her is.\n\nA jar you can spin. A plant you can stand in a room before you buy it. Eight bots who live on our own new website.\n\nWhich one would you open first: the jar, the plant or the bots?\n\nFollow to see what we build next.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #3dwebsite #d2cbrands #bengaluru",
-  "ai_voice": true,
-  "reel_style": "day",
-  "reel_title": "Mira is not real. The websites are.",
-  "reel_text": "Mira isn't real. But every website behind her is.\n\nA jar you can spin. A plant you can stand in a room before you buy it. Eight bots who live on our own new website.\n\nWhich one would you open first: the jar, the plant or the bots?\n\nFollow to see what we build next.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #3dwebsite #d2cbrands #bengaluru",
-  "media": {
-   "reel": "media/2027-01-04-day-1630/reel.mp4"
-  }
- },
- {
   "id": "2027-01-04-day",
   "date": "2027-01-04",
   "platform": "instagram",
@@ -4195,6 +4179,22 @@
   "reel_text": "We threw away our own website. Three times.\n\nGood was not good enough. This is number four.\n\nWhat would you change first on your own website?\n\nNumber four is live now: martidigitalmedia.com\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #smallbusinessindia #webdesign #bengaluru",
   "media": {
    "reel": "media/2027-01-03-day-1630/reel.mp4"
+  }
+ },
+ {
+  "id": "2027-01-04-day-1630",
+  "date": "2027-01-04",
+  "platform": "instagram",
+  "reel_only": true,
+  "time": "16:30",
+  "theme": "Mira is not real. The websites are.",
+  "caption": "Mira isn't real. But every website behind her is.\n\nA jar you can spin. A plant you can stand in a room before you buy it. Eight bots who live on our own new website.\n\nWhich one would you open first: the jar, the plant or the bots?\n\nFollow to see what we build next.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #3dwebsite #d2cbrands #bengaluru",
+  "ai_voice": true,
+  "reel_style": "day",
+  "reel_title": "Mira is not real. The websites are.",
+  "reel_text": "Mira isn't real. But every website behind her is.\n\nA jar you can spin. A plant you can stand in a room before you buy it. Eight bots who live on our own new website.\n\nWhich one would you open first: the jar, the plant or the bots?\n\nFollow to see what we build next.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #3dwebsite #d2cbrands #bengaluru",
+  "media": {
+   "reel": "media/2027-01-04-day-1630/reel.mp4"
   }
  }
 ]
