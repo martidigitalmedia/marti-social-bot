@@ -4006,22 +4006,6 @@
   }
  },
  {
-  "id": "2027-01-02-day",
-  "date": "2027-01-02",
-  "platform": "instagram",
-  "reel_only": true,
-  "time": "06:00",
-  "theme": "One designer. Two websites. You pick.",
-  "caption": "One designer. Two websites. You pick the winner.\n\nA: a switch turns the designer off, and 357 pieces of work become a galaxy.\nB: a pop-up book. Turn a page and a beach stands up.\n\nComment A or B. Then send this to a designer and see if they agree.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
-  "ai_voice": true,
-  "reel_style": "day",
-  "reel_title": "One designer. Two websites. You pick.",
-  "reel_text": "One designer. Two websites. You pick the winner.\n\nA: a switch turns the designer off, and 357 pieces of work become a galaxy.\nB: a pop-up book. Turn a page and a beach stands up.\n\nComment A or B. Then send this to a designer and see if they agree.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
-  "media": {
-   "reel": "media/2027-01-02-day/reel.mp4"
-  }
- },
- {
   "id": "2026-12-31-day-1630",
   "date": "2026-12-31",
   "platform": "instagram",
@@ -4177,6 +4161,22 @@
   "reel_text": "Would you buy a plant without seeing it in your room?\n\nSo we built a shop where you see it first. Pick one. Place it. Walk around it.\n\nWould you use this before buying? Comment YES or NO.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #plantshop #d2cbrands #bengaluru",
   "media": {
    "reel": "media/2027-01-02-day-1630/reel.mp4"
+  }
+ },
+ {
+  "id": "2027-01-02-day",
+  "date": "2027-01-02",
+  "platform": "instagram",
+  "reel_only": true,
+  "time": "06:00",
+  "theme": "One designer. Two websites. You pick.",
+  "caption": "One designer. Two websites. You pick the winner.\n\nA: a switch turns the designer off, and 357 pieces of work become a galaxy.\nB: a pop-up book. Turn a page and a beach stands up.\n\nComment A or B. Then send this to a designer and see if they agree.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
+  "ai_voice": true,
+  "reel_style": "day",
+  "reel_title": "One designer. Two websites. You pick.",
+  "reel_text": "One designer. Two websites. You pick the winner.\n\nA: a switch turns the designer off, and 357 pieces of work become a galaxy.\nB: a pop-up book. Turn a page and a beach stands up.\n\nComment A or B. Then send this to a designer and see if they agree.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
+  "media": {
+   "reel": "media/2027-01-02-day/reel.mp4"
   }
  }
 ]
