@@ -3292,9 +3292,8 @@
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4064305775976427511"
    }
   },
-  "reel_script": "reel-scripts/v4/2026-12-31-ig.json",
   "ai_voice": true,
-  "reel_style": "v4",
+  "reel_style": "mira",
   "posted": {
    "at": "2026-12-31T07:44+05:30",
    "id": "18137501992834893",
@@ -3327,7 +3326,9 @@
     "views": 9,
     "at": "2026-12-31T21:13+05:30"
    }
-  }
+  },
+  "presenter": true,
+  "reel_text": "Marti Digital Media is a marketplace growth agency in Bengaluru. Here is what we do for D2C brands:\n\nWe launch and manage your marketplace accounts. We run your ads and launch you on quick commerce. And every week, you see where your money went.\n\nKnow a brand that needs this? Send them this reel.\n\nFollow for one seller fix every day.\n\nFree check of your listings: martidigitalmedia.com/audit\n\n#d2cbrands #amazonseller #quickcommerce #bengaluru #ecommerceagency"
  },
  {
   "id": "2026-12-31-li",
@@ -3997,22 +3998,6 @@
   }
  },
  {
-  "id": "2027-01-01-day",
-  "date": "2027-01-01",
-  "platform": "instagram",
-  "reel_only": true,
-  "time": "06:00",
-  "theme": "Our founder gave our website 3 out of 10",
-  "caption": "Our founder gave this website 3 out of 10. So we threw it away.\n\nIt was shiny, and we had seen it before. We started again from what a designer really works with: paper, scissors and colour. It became a pop-up book you can play with.\n\nBe honest: would you have kept the first one? Comment KEEP or BIN.\n\nKnow someone who is planning a website? Send them this reel.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
-  "ai_voice": true,
-  "reel_style": "day",
-  "reel_title": "Our founder gave our website 3 out of 10",
-  "reel_text": "Our founder gave this website 3 out of 10. So we threw it away.\n\nIt was shiny, and we had seen it before. We started again from what a designer really works with: paper, scissors and colour. It became a pop-up book you can play with.\n\nBe honest: would you have kept the first one? Comment KEEP or BIN.\n\nKnow someone who is planning a website? Send them this reel.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
-  "media": {
-   "reel": "media/2027-01-01-day/reel.mp4"
-  }
- },
- {
   "id": "2027-01-02-day",
   "date": "2027-01-02",
   "platform": "instagram",
@@ -4123,22 +4108,6 @@
   }
  },
  {
-  "id": "2027-01-01-day-1630",
-  "date": "2027-01-01",
-  "platform": "instagram",
-  "reel_only": true,
-  "time": "16:30",
-  "theme": "Everyone in this office is a robot. Almost.",
-  "caption": "Everyone in this office is a robot. Even Mira.\n\nScout reads the news. Studio makes the posts. Publisher puts them out. Replier answers. Auditor finds weak spots. Reporter puts your week on one page.\n\nBut robots can be wrong. So our founder, a real person, reads your numbers.\n\nWhich bot would you hire first?\n\nPresented by Mira, our AI presenter.\n\n#ecommerceindia #amazonseller #flipkartseller #aimarketing",
-  "ai_voice": true,
-  "reel_style": "day",
-  "reel_title": "Everyone in this office is a robot. Almost.",
-  "reel_text": "Everyone in this office is a robot. Even Mira.\n\nScout reads the news. Studio makes the posts. Publisher puts them out. Replier answers. Auditor finds weak spots. Reporter puts your week on one page.\n\nBut robots can be wrong. So our founder, a real person, reads your numbers.\n\nWhich bot would you hire first?\n\nPresented by Mira, our AI presenter.\n\n#ecommerceindia #amazonseller #flipkartseller #aimarketing",
-  "media": {
-   "reel": "media/2027-01-01-day-1630/reel.mp4"
-  }
- },
- {
   "id": "2027-01-03-day",
   "date": "2027-01-03",
   "platform": "instagram",
@@ -4168,6 +4137,38 @@
   "reel_text": "This is your Monday. Listings, replies, posts, reports.\n\nSo we built eight bots for the routine work. A real person checks the numbers.\n\nWhich job would you hand over first? Tell us in one word.\n\nThe jobs you see in this reel are a demo.\n\nPresented by Mira, our AI presenter.\n\n#ecommerceindia #amazonseller #flipkartseller #automation",
   "media": {
    "reel": "media/2027-01-04-day/reel.mp4"
+  }
+ },
+ {
+  "id": "2027-01-01-day",
+  "date": "2027-01-01",
+  "platform": "instagram",
+  "reel_only": true,
+  "time": "06:00",
+  "theme": "Our founder gave our website 3 out of 10",
+  "caption": "Our founder gave this website 3 out of 10. So we threw it away.\n\nIt was shiny, and we had seen it before. We started again from what a designer really works with: paper, scissors and colour. It became a pop-up book you can play with.\n\nBe honest: would you have kept the first one? Comment KEEP or BIN.\n\nKnow someone who is planning a website? Send them this reel.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
+  "ai_voice": true,
+  "reel_style": "day",
+  "reel_title": "Our founder gave our website 3 out of 10",
+  "reel_text": "Our founder gave this website 3 out of 10. So we threw it away.\n\nIt was shiny, and we had seen it before. We started again from what a designer really works with: paper, scissors and colour. It became a pop-up book you can play with.\n\nBe honest: would you have kept the first one? Comment KEEP or BIN.\n\nKnow someone who is planning a website? Send them this reel.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
+  "media": {
+   "reel": "media/2027-01-01-day/reel.mp4"
+  }
+ },
+ {
+  "id": "2027-01-01-day-1630",
+  "date": "2027-01-01",
+  "platform": "instagram",
+  "reel_only": true,
+  "time": "16:30",
+  "theme": "Everyone in this office is a robot. Almost.",
+  "caption": "Everyone in this office is a robot. Even Mira.\n\nScout reads the news. Studio makes the posts. Publisher puts them out. Replier answers. Auditor finds weak spots. Reporter puts your week on one page.\n\nBut robots can be wrong. So our founder, a real person, reads your numbers.\n\nWhich bot would you hire first?\n\nPresented by Mira, our AI presenter.\n\n#ecommerceindia #amazonseller #flipkartseller #aimarketing",
+  "ai_voice": true,
+  "reel_style": "day",
+  "reel_title": "Everyone in this office is a robot. Almost.",
+  "reel_text": "Everyone in this office is a robot. Even Mira.\n\nScout reads the news. Studio makes the posts. Publisher puts them out. Replier answers. Auditor finds weak spots. Reporter puts your week on one page.\n\nBut robots can be wrong. So our founder, a real person, reads your numbers.\n\nWhich bot would you hire first?\n\nPresented by Mira, our AI presenter.\n\n#ecommerceindia #amazonseller #flipkartseller #aimarketing",
+  "media": {
+   "reel": "media/2027-01-01-day-1630/reel.mp4"
   }
  }
 ]
