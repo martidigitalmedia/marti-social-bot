@@ -3163,7 +3163,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 10,
-    "at": "2026-12-31T22:29+05:30"
+    "at": "2026-12-31T23:13+05:30"
    },
    "reel": {
     "reach": 6,
@@ -3177,12 +3177,12 @@
     "at": "2026-12-31T21:11+05:30"
    },
    "story_cta": {
-    "reach": 5,
+    "reach": 6,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 5,
-    "at": "2026-12-31T22:29+05:30"
+    "views": 6,
+    "at": "2026-12-31T23:13+05:30"
    }
   },
   "reel_script": "reel-scripts/v4/2026-12-30-ig.json",
@@ -3330,9 +3330,17 @@
     "reach": 9,
     "replies": 0,
     "shares": 0,
-    "total_interactions": 0,
+    "total_interactions": 1,
     "views": 9,
-    "at": "2026-12-31T22:29+05:30"
+    "at": "2026-12-31T23:13+05:30"
+   },
+   "story_quiz": {
+    "reach": 5,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "views": 6,
+    "at": "2026-12-31T23:13+05:30"
    }
   },
   "presenter": true,
@@ -3431,7 +3439,17 @@
    }
   },
   "look": "k",
-  "presenter": true
+  "presenter": true,
+  "metrics": {
+   "story_teaser": {
+    "reach": 5,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "views": 5,
+    "at": "2026-12-31T23:13+05:30"
+   }
+  }
  },
  {
   "id": "2027-01-01-li",
