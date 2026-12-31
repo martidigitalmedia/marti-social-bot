@@ -3090,6 +3090,31 @@
     "at": "2026-12-31T07:44+05:30",
     "id": "18105338135437639",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4063972170387815929"
+   },
+   "reel": {
+    "at": "2026-12-31T18:46+05:30",
+    "id": "18022177619750454",
+    "link": "https://www.instagram.com/reel/DhnT-lMvmM4/"
+   },
+   "fb_reel": {
+    "at": "2026-12-31T18:46+05:30",
+    "id": "2661901740937795",
+    "link": "https://www.facebook.com/2661901740937795"
+   },
+   "story_cta": {
+    "at": "2026-12-31T18:46+05:30",
+    "id": "17946169248408830",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4064305408579377607"
+   },
+   "fb_story_cta": {
+    "at": "2026-12-31T18:46+05:30",
+    "id": "3130077537332413",
+    "link": "https://www.facebook.com/1584804184706365"
+   },
+   "li_video": {
+    "at": "2026-12-31T18:47+05:30",
+    "id": "6b3655b51ce30ac4b77afd77",
+    "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544391163005534208"
    }
   },
   "posted": {
@@ -3138,7 +3163,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 8,
-    "at": "2026-12-31T18:20+05:30"
+    "at": "2026-12-31T18:47+05:30"
    }
   },
   "reel_script": "reel-scripts/v4/2026-12-30-ig.json",
@@ -3249,6 +3274,11 @@
     "at": "2026-12-31T12:31+05:30",
     "id": "6b35fd9e897ea29066ecb878",
     "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544296574135189504"
+   },
+   "story_quiz": {
+    "at": "2026-12-31T18:47+05:30",
+    "id": "18126797462585676",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4064305775976427511"
    }
   },
   "reel_script": "reel-scripts/v4/2026-12-31-ig.json",
@@ -3283,8 +3313,8 @@
     "replies": 0,
     "shares": 0,
     "total_interactions": 1,
-    "views": 7,
-    "at": "2026-12-31T18:20+05:30"
+    "views": 8,
+    "at": "2026-12-31T18:47+05:30"
    }
   }
  },
@@ -3373,7 +3403,8 @@
   "ai_voice": true,
   "reel_style": "v4",
   "reel_title": "Out of stock costs you twice",
-  "reel_text": "Running out of stock stops your sales, and it wastes every rupee of ads that brought buyers to an empty listing.\n\nKnow your weekly units, know your restock days, and reorder a little early.\n\nFollow for one seller fix every day. Want us to check your listings? Comment AUDIT and we'll send you the free audit link.\n\n#inventorymanagement #amazonseller #quickcommerce #d2cbrands"
+  "reel_text": "Running out of stock stops your sales, and it wastes every rupee of ads that brought buyers to an empty listing.\n\nKnow your weekly units, know your restock days, and reorder a little early.\n\nFollow for one seller fix every day. Want us to check your listings? Comment AUDIT and we'll send you the free audit link.\n\n#inventorymanagement #amazonseller #quickcommerce #d2cbrands",
+  "error": "story_teaser: HTTP 400 from https://graph.facebook.com/v22.0/17841453350675107/media_publish: {\"error\":{\"message\":\"The requested resource does not exist\",\"code\":24,\"type\":\"OAuthException\",\"error_subcode\":2207006,\"is_transient\":false,\"error_user_msg\":\"The media with ID 18,030,435,560,778,356 cannot be found.\",\"error_user_title\":\"Media not found\",\"fbtrace_id\":\"AuizgjpBw9kvSzn5y7QOhw3\"}}"
  },
  {
   "id": "2027-01-01-li",
