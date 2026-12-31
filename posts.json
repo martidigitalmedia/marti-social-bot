@@ -2969,7 +2969,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 11,
-    "at": "2026-12-31T16:51+05:30"
+    "at": "2026-12-31T17:46+05:30"
    }
   },
   "posted": {
@@ -3130,7 +3130,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 9,
-    "at": "2026-12-31T16:51+05:30"
+    "at": "2026-12-31T17:46+05:30"
    },
    "story_answer": {
     "reach": 8,
@@ -3138,7 +3138,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 8,
-    "at": "2026-12-31T16:51+05:30"
+    "at": "2026-12-31T17:46+05:30"
    }
   },
   "reel_script": "reel-scripts/v4/2026-12-30-ig.json",
@@ -3266,7 +3266,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 8,
-    "at": "2026-12-31T16:51+05:30"
+    "at": "2026-12-31T17:46+05:30"
    },
    "feed": {
     "reach": 1,
@@ -3284,7 +3284,7 @@
     "shares": 0,
     "total_interactions": 1,
     "views": 7,
-    "at": "2026-12-31T16:51+05:30"
+    "at": "2026-12-31T17:46+05:30"
    }
   }
  },
@@ -4002,6 +4002,19 @@
     "at": "2026-12-31T16:31+05:30",
     "id": "6b363608897ea29066046dbe",
     "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544357143739711488"
+   }
+  },
+  "metrics": {
+   "reel": {
+    "reach": 14,
+    "saved": 0,
+    "shares": 1,
+    "likes": 4,
+    "comments": 1,
+    "total_interactions": 6,
+    "views": 41,
+    "ig_reels_avg_watch_time": 10609,
+    "at": "2026-12-31T17:46+05:30"
    }
   }
  },
