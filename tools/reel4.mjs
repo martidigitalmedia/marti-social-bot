@@ -45,7 +45,7 @@ const shot = async (s, t) => { await run(s, `seek(${t.toFixed(4)});new Promise(r
 try {
   if (slides) {   // a carousel: one 1080 x 1350 JPEG per slide
     const s = await open(); fs.mkdirSync(out, { recursive: true });
-    for (let i = 0; i < info.slides; i++) { await shot(s, i); const b = await shot(s, i); await sharp(b).extract({ left: 0, top: 0, width: 1080, height: 1350 }).jpeg({ quality: 90, chromaSubsampling: "4:4:4" }).toFile(path.join(out, `slide-${i + 1}.jpg`)); }
+    for (let i = 0; i < info.slides; i++) { await shot(s, i); const b = await shot(s, i); const f = info.files?.[i] || { name: `slide-${i + 1}.jpg`, h: 1350 }; await sharp(b).extract({ left: 0, top: 0, width: 1080, height: f.h }).jpeg({ quality: 90, chromaSubsampling: "4:4:4" }).toFile(path.join(out, f.name)); }
     console.log(`${info.slides} slides in ${out}`);
   } else if (still) {
     const s = await open(), T = still.slice(8).split(",").map(Number), c = Math.min(6, T.length), ims = [];

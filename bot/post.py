@@ -370,16 +370,21 @@ def ig_finish(token, cid, tries=20):
 AI_NOTE = "Voiceover generated with AI."  # Meta asks for realistic AI-made audio to be disclosed
 
 
+def ai_note(p):
+    """What the caption says about AI. Reels where Mira is on screen (presenter: true) say so too."""
+    return ("Presented by Mira, our AI presenter. " if p.get("presenter") else "") + AI_NOTE
+
+
 def reel_caption(p, kit=False):
     """kit: ask for CHECKLIST instead of AUDIT. Instagram only, because Facebook comments can't be read yet."""
     if p.get("reel_text"):   # this reel has its own approved caption (e.g. the founder reel): use it word for word
-        return p["reel_text"] + ("\n\n" + AI_NOTE if p.get("ai_voice") else "")
+        return p["reel_text"] + ("\n\n" + ai_note(p) if p.get("ai_voice") else "")
     first = p["caption"].split("\n\n")[0]
     return (first + "\n\nKnow a seller with this problem? Send them this reel."
             + "\n\nFollow for one seller fix every day."   # sends and follows are what bring new people
             + ("\n\nWant our free 20-point listing checklist? Comment CHECKLIST and we'll send it to you." if kit else
                "\n\nWant us to check your listings? Comment AUDIT and we'll send you the free audit link.")
-            + ("\n\n" + AI_NOTE if p.get("ai_voice") else "")
+            + ("\n\n" + ai_note(p) if p.get("ai_voice") else "")
             + ("\n\n" + tags(p) if tags(p) else ""))
 
 
@@ -637,7 +642,7 @@ def li_carousel_publish(p, token):
 
 def li_video_parts(p, link=False):
     """(caption, hashtags) of the evening video, before any LinkedIn formatting."""
-    note = "\n\n" + AI_NOTE if p.get("ai_voice") else ""
+    note = "\n\n" + ai_note(p) if p.get("ai_voice") else ""
     if p.get("reel_text"):
         return p["reel_text"] + (f"\n\nFree audit: {LI_LINK}" if link else "") + note, None
     first = p["caption"].split("\n\n")[0]

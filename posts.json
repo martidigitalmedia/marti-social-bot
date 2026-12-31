@@ -3410,7 +3410,8 @@
     "id": "18014608538780907",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4064307464577417804"
    }
-  }
+  },
+  "look": "k"
  },
  {
   "id": "2027-01-01-li",
@@ -3489,7 +3490,8 @@
   },
   "ai_voice": true,
   "reel_style": "v4",
-  "reel_script": "reel-scripts/v4/2027-01-02-ig.json"
+  "reel_script": "reel-scripts/v4/2027-01-02-ig.json",
+  "look": "r"
  },
  {
   "id": "2027-01-03-ig",
@@ -3555,7 +3557,8 @@
   },
   "ai_voice": true,
   "reel_style": "v4",
-  "reel_script": "reel-scripts/v4/2027-01-03-ig.json"
+  "reel_script": "reel-scripts/v4/2027-01-03-ig.json",
+  "look": "i"
  },
  {
   "id": "2027-01-04-ig",
@@ -3618,7 +3621,8 @@
   },
   "ai_voice": true,
   "reel_style": "v4",
-  "reel_script": "reel-scripts/v4/2027-01-04-ig.json"
+  "reel_script": "reel-scripts/v4/2027-01-04-ig.json",
+  "look": "s"
  },
  {
   "id": "2027-01-05-ig",
@@ -3684,7 +3688,8 @@
   },
   "ai_voice": true,
   "reel_style": "v4",
-  "reel_script": "reel-scripts/v4/2027-01-05-ig.json"
+  "reel_script": "reel-scripts/v4/2027-01-05-ig.json",
+  "look": "q"
  },
  {
   "id": "2027-01-06-ig",
@@ -3755,7 +3760,8 @@
   },
   "ai_voice": true,
   "reel_style": "v4",
-  "reel_script": "reel-scripts/v4/2027-01-06-ig.json"
+  "reel_script": "reel-scripts/v4/2027-01-06-ig.json",
+  "look": "h"
  },
  {
   "id": "2027-01-07-ig",
@@ -3818,7 +3824,8 @@
   },
   "ai_voice": true,
   "reel_style": "v4",
-  "reel_script": "reel-scripts/v4/2027-01-07-ig.json"
+  "reel_script": "reel-scripts/v4/2027-01-07-ig.json",
+  "look": "r"
  },
  {
   "id": "2027-01-08-ig",
@@ -3884,7 +3891,8 @@
   },
   "ai_voice": true,
   "reel_style": "v4",
-  "reel_script": "reel-scripts/v4/2027-01-08-ig.json"
+  "reel_script": "reel-scripts/v4/2027-01-08-ig.json",
+  "look": "p"
  },
  {
   "id": "2027-01-04-li",
