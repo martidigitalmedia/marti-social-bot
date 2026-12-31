@@ -4070,22 +4070,6 @@
   }
  },
  {
-  "id": "2027-01-04-day",
-  "date": "2027-01-04",
-  "platform": "instagram",
-  "reel_only": true,
-  "time": "06:00",
-  "theme": "This is your Monday",
-  "caption": "This is your Monday. Listings, replies, posts, reports.\n\nSo we built eight bots for the routine work. A real person checks the numbers.\n\nWhich job would you hand over first? Tell us in one word.\n\nThe jobs you see in this reel are a demo.\n\nPresented by Mira, our AI presenter.\n\n#ecommerceindia #amazonseller #flipkartseller #automation",
-  "ai_voice": true,
-  "reel_style": "day",
-  "reel_title": "This is your Monday",
-  "reel_text": "This is your Monday. Listings, replies, posts, reports.\n\nSo we built eight bots for the routine work. A real person checks the numbers.\n\nWhich job would you hand over first? Tell us in one word.\n\nThe jobs you see in this reel are a demo.\n\nPresented by Mira, our AI presenter.\n\n#ecommerceindia #amazonseller #flipkartseller #automation",
-  "media": {
-   "reel": "media/2027-01-04-day/reel.mp4"
-  }
- },
- {
   "id": "2027-01-01-day",
   "date": "2027-01-01",
   "platform": "instagram",
@@ -4195,6 +4179,22 @@
   "reel_text": "Mira isn't real. But every website behind her is.\n\nA jar you can spin. A plant you can stand in a room before you buy it. Eight bots who live on our own new website.\n\nWhich one would you open first: the jar, the plant or the bots?\n\nFollow to see what we build next.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #3dwebsite #d2cbrands #bengaluru",
   "media": {
    "reel": "media/2027-01-04-day-1630/reel.mp4"
+  }
+ },
+ {
+  "id": "2027-01-04-day",
+  "date": "2027-01-04",
+  "platform": "instagram",
+  "reel_only": true,
+  "time": "06:00",
+  "theme": "This is your Monday",
+  "caption": "This is your Monday. Listings, replies, posts, reports.\n\nSo we built eight bots for the routine work. A real person checks the numbers.\n\nWhich job would you hand over first? Tell us in one word.\n\nThe jobs you see in this reel are a demo.\n\nPresented by Mira, our AI presenter.\n\n#ecommerceindia #amazonseller #flipkartseller #automation",
+  "ai_voice": true,
+  "reel_style": "day",
+  "reel_title": "This is your Monday",
+  "reel_text": "This is your Monday. Listings, replies, posts, reports.\n\nSo we built eight bots for the routine work. A real person checks the numbers.\n\nWhich job would you hand over first? Tell us in one word.\n\nThe jobs you see in this reel are a demo.\n\nPresented by Mira, our AI presenter.\n\n#ecommerceindia #amazonseller #flipkartseller #automation",
+  "media": {
+   "reel": "media/2027-01-04-day/reel.mp4"
   }
  }
 ]
