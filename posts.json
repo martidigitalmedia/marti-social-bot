@@ -3163,7 +3163,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 8,
-    "at": "2026-12-31T18:47+05:30"
+    "at": "2026-12-31T18:50+05:30"
    }
   },
   "reel_script": "reel-scripts/v4/2026-12-30-ig.json",
@@ -3314,7 +3314,7 @@
     "shares": 0,
     "total_interactions": 1,
     "views": 8,
-    "at": "2026-12-31T18:47+05:30"
+    "at": "2026-12-31T18:50+05:30"
    }
   }
  },
@@ -3404,7 +3404,13 @@
   "reel_style": "v4",
   "reel_title": "Out of stock costs you twice",
   "reel_text": "Running out of stock stops your sales, and it wastes every rupee of ads that brought buyers to an empty listing.\n\nKnow your weekly units, know your restock days, and reorder a little early.\n\nFollow for one seller fix every day. Want us to check your listings? Comment AUDIT and we'll send you the free audit link.\n\n#inventorymanagement #amazonseller #quickcommerce #d2cbrands",
-  "error": "story_teaser: HTTP 400 from https://graph.facebook.com/v22.0/17841453350675107/media_publish: {\"error\":{\"message\":\"The requested resource does not exist\",\"code\":24,\"type\":\"OAuthException\",\"error_subcode\":2207006,\"is_transient\":false,\"error_user_msg\":\"The media with ID 18,030,435,560,778,356 cannot be found.\",\"error_user_title\":\"Media not found\",\"fbtrace_id\":\"AuizgjpBw9kvSzn5y7QOhw3\"}}"
+  "done": {
+   "story_teaser": {
+    "at": "2026-12-31T18:50+05:30",
+    "id": "18014608538780907",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4064307464577417804"
+   }
+  }
  },
  {
   "id": "2027-01-01-li",
