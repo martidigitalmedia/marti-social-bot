@@ -3509,9 +3509,9 @@
    "reel": "media/2027-01-02-ig/reel.mp4"
   },
   "ai_voice": true,
-  "reel_style": "v4",
-  "reel_script": "reel-scripts/v4/2027-01-02-ig.json",
-  "look": "r"
+  "reel_style": "mira",
+  "look": "r",
+  "presenter": true
  },
  {
   "id": "2027-01-03-ig",
@@ -4052,22 +4052,6 @@
   }
  },
  {
-  "id": "2027-01-03-day-1630",
-  "date": "2027-01-03",
-  "platform": "instagram",
-  "reel_only": true,
-  "time": "16:30",
-  "theme": "We threw away our own website three times",
-  "caption": "We threw away our own website. Three times.\n\nGood was not good enough. This is number four.\n\nWhat would you change first on your own website?\n\nFollow to see number four go live.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #smallbusinessindia #webdesign #bengaluru",
-  "ai_voice": true,
-  "reel_style": "day",
-  "reel_title": "We threw away our own website three times",
-  "reel_text": "We threw away our own website. Three times.\n\nGood was not good enough. This is number four.\n\nWhat would you change first on your own website?\n\nFollow to see number four go live.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #smallbusinessindia #webdesign #bengaluru",
-  "media": {
-   "reel": "media/2027-01-03-day-1630/reel.mp4"
-  }
- },
- {
   "id": "2027-01-04-day-1630",
   "date": "2027-01-04",
   "platform": "instagram",
@@ -4081,22 +4065,6 @@
   "reel_text": "Mira isn't real. But every website behind her is.\n\nA jar you can spin. A plant you can stand in a room before you buy it. Eight bots who live on our own new website.\n\nWhich one would you open first: the jar, the plant or the bots?\n\nFollow to see what we build next.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #3dwebsite #d2cbrands #bengaluru",
   "media": {
    "reel": "media/2027-01-04-day-1630/reel.mp4"
-  }
- },
- {
-  "id": "2027-01-03-day",
-  "date": "2027-01-03",
-  "platform": "instagram",
-  "reel_only": true,
-  "time": "06:00",
-  "theme": "You nearly scrolled past",
-  "caption": "You nearly scrolled past. Your customers do that too.\n\nOne photo, some text, and they're gone. So we build websites that people want to play with.\n\nWhat do you sell? Tell us in the comments.\n\nSend this to someone whose website needs it.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #3dwebsite #d2cbrands #smallbusinessindia",
-  "ai_voice": true,
-  "reel_style": "day",
-  "reel_title": "You nearly scrolled past",
-  "reel_text": "You nearly scrolled past. Your customers do that too.\n\nOne photo, some text, and they're gone. So we build websites that people want to play with.\n\nWhat do you sell? Tell us in the comments.\n\nSend this to someone whose website needs it.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #3dwebsite #d2cbrands #smallbusinessindia",
-  "media": {
-   "reel": "media/2027-01-03-day/reel.mp4"
   }
  },
  {
@@ -4177,6 +4145,38 @@
   "reel_text": "One designer. Two websites. You pick the winner.\n\nA: a switch turns the designer off, and 357 pieces of work become a galaxy.\nB: a pop-up book. Turn a page and a beach stands up.\n\nComment A or B. Then send this to a designer and see if they agree.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
   "media": {
    "reel": "media/2027-01-02-day/reel.mp4"
+  }
+ },
+ {
+  "id": "2027-01-03-day",
+  "date": "2027-01-03",
+  "platform": "instagram",
+  "reel_only": true,
+  "time": "06:00",
+  "theme": "You nearly scrolled past",
+  "caption": "You nearly scrolled past. Your customers do that too.\n\nOne photo, some text, and they're gone. So we build websites that people want to play with.\n\nWhat do you sell? Tell us in the comments.\n\nSend this to someone whose website needs it.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #3dwebsite #d2cbrands #smallbusinessindia",
+  "ai_voice": true,
+  "reel_style": "day",
+  "reel_title": "You nearly scrolled past",
+  "reel_text": "You nearly scrolled past. Your customers do that too.\n\nOne photo, some text, and they're gone. So we build websites that people want to play with.\n\nWhat do you sell? Tell us in the comments.\n\nSend this to someone whose website needs it.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #3dwebsite #d2cbrands #smallbusinessindia",
+  "media": {
+   "reel": "media/2027-01-03-day/reel.mp4"
+  }
+ },
+ {
+  "id": "2027-01-03-day-1630",
+  "date": "2027-01-03",
+  "platform": "instagram",
+  "reel_only": true,
+  "time": "16:30",
+  "theme": "We threw away our own website three times",
+  "caption": "We threw away our own website. Three times.\n\nGood was not good enough. This is number four.\n\nWhat would you change first on your own website?\n\nNumber four is live now: martidigitalmedia.com\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #smallbusinessindia #webdesign #bengaluru",
+  "ai_voice": true,
+  "reel_style": "day",
+  "reel_title": "We threw away our own website three times",
+  "reel_text": "We threw away our own website. Three times.\n\nGood was not good enough. This is number four.\n\nWhat would you change first on your own website?\n\nNumber four is live now: martidigitalmedia.com\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #smallbusinessindia #webdesign #bengaluru",
+  "media": {
+   "reel": "media/2027-01-03-day-1630/reel.mp4"
   }
  }
 ]
