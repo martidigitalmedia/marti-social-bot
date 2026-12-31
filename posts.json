@@ -2950,7 +2950,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 10,
-    "at": "2026-12-31T03:55+05:30"
+    "at": "2026-12-31T06:01+05:30"
    },
    "reel": {
     "reach": 8,
@@ -3086,14 +3086,14 @@
   },
   "metrics": {
    "feed": {
-    "reach": 4,
+    "reach": 8,
     "saved": 0,
     "shares": 0,
-    "likes": 1,
+    "likes": 2,
     "comments": 0,
-    "total_interactions": 1,
-    "views": 22,
-    "at": "2026-12-30T08:40+05:30"
+    "total_interactions": 3,
+    "views": 38,
+    "at": "2026-12-31T06:01+05:30"
    },
    "story_teaser": {
     "reach": 8,
@@ -3109,7 +3109,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 10,
-    "at": "2026-12-31T03:55+05:30"
+    "at": "2026-12-31T06:01+05:30"
    }
   },
   "reel_script": "reel-scripts/v4/2026-12-30-ig.json",
@@ -3821,6 +3821,23 @@
   "reel_text": "This is one day of work in our office.\n\nFive posters. Five carousels. Seven reels. New pages for our own website, with the prices in the open.\n\nNo camera crew. One founder, eight bots and one computer. And nothing goes out until a real person says yes.\n\nWhat should we make tomorrow? Comment one idea. We'll pick one and show you.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #smallbusinessindia #aimarketing #bengaluru",
   "media": {
    "reel": "media/2026-12-31-day/reel.mp4"
+  },
+  "done": {
+   "reel": {
+    "at": "2026-12-31T06:01+05:30",
+    "id": "17953852344368794",
+    "link": "https://www.instagram.com/reel/Dhl8bGHypD9/"
+   },
+   "fb_reel": {
+    "at": "2026-12-31T06:01+05:30",
+    "id": "1499892838205283",
+    "link": "https://www.facebook.com/1499892838205283"
+   },
+   "li_video": {
+    "at": "2026-12-31T06:01+05:30",
+    "id": "6b35a2586fcef7f14c422e5c",
+    "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544198564315291648"
+   }
   }
  },
  {
