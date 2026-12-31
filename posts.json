@@ -3419,9 +3419,8 @@
    },
    "reel": "media/2027-01-01-ig/reel.mp4"
   },
-  "reel_script": "reel-scripts/v4/2027-01-01-ig.json",
   "ai_voice": true,
-  "reel_style": "v4",
+  "reel_style": "mira",
   "reel_title": "Out of stock costs you twice",
   "reel_text": "Running out of stock stops your sales, and it wastes every rupee of ads that brought buyers to an empty listing.\n\nKnow your weekly units, know your restock days, and reorder a little early.\n\nFollow for one seller fix every day. Want us to check your listings? Comment AUDIT and we'll send you the free audit link.\n\n#inventorymanagement #amazonseller #quickcommerce #d2cbrands",
   "done": {
@@ -3431,7 +3430,8 @@
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4064307464577417804"
    }
   },
-  "look": "k"
+  "look": "k",
+  "presenter": true
  },
  {
   "id": "2027-01-01-li",
@@ -4068,22 +4068,6 @@
   }
  },
  {
-  "id": "2027-01-02-day-1630",
-  "date": "2027-01-02",
-  "platform": "instagram",
-  "reel_only": true,
-  "time": "16:30",
-  "theme": "Would you buy a plant without seeing it in your room?",
-  "caption": "Would you buy a plant without seeing it in your room?\n\nSo we built a shop where you see it first. Pick one. Place it. Walk around it.\n\nWould you use this before buying? Comment YES or NO.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #plantshop #d2cbrands #bengaluru",
-  "ai_voice": true,
-  "reel_style": "day",
-  "reel_title": "Would you buy a plant without seeing it in your room?",
-  "reel_text": "Would you buy a plant without seeing it in your room?\n\nSo we built a shop where you see it first. Pick one. Place it. Walk around it.\n\nWould you use this before buying? Comment YES or NO.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #plantshop #d2cbrands #bengaluru",
-  "media": {
-   "reel": "media/2027-01-02-day-1630/reel.mp4"
-  }
- },
- {
   "id": "2027-01-03-day-1630",
   "date": "2027-01-03",
   "platform": "instagram",
@@ -4177,6 +4161,22 @@
   "reel_text": "Everyone in this office is a robot. Even Mira.\n\nScout reads the news. Studio makes the posts. Publisher puts them out. Replier answers. Auditor finds weak spots. Reporter puts your week on one page.\n\nBut robots can be wrong. So our founder, a real person, reads your numbers.\n\nWhich bot would you hire first?\n\nPresented by Mira, our AI presenter.\n\n#ecommerceindia #amazonseller #flipkartseller #aimarketing",
   "media": {
    "reel": "media/2027-01-01-day-1630/reel.mp4"
+  }
+ },
+ {
+  "id": "2027-01-02-day-1630",
+  "date": "2027-01-02",
+  "platform": "instagram",
+  "reel_only": true,
+  "time": "16:30",
+  "theme": "Would you buy a plant without seeing it in your room?",
+  "caption": "Would you buy a plant without seeing it in your room?\n\nSo we built a shop where you see it first. Pick one. Place it. Walk around it.\n\nWould you use this before buying? Comment YES or NO.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #plantshop #d2cbrands #bengaluru",
+  "ai_voice": true,
+  "reel_style": "day",
+  "reel_title": "Would you buy a plant without seeing it in your room?",
+  "reel_text": "Would you buy a plant without seeing it in your room?\n\nSo we built a shop where you see it first. Pick one. Place it. Walk around it.\n\nWould you use this before buying? Comment YES or NO.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #plantshop #d2cbrands #bengaluru",
+  "media": {
+   "reel": "media/2027-01-02-day-1630/reel.mp4"
   }
  }
 ]
