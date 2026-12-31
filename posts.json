@@ -3163,7 +3163,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 10,
-    "at": "2026-12-31T21:13+05:30"
+    "at": "2026-12-31T21:40+05:30"
    },
    "reel": {
     "reach": 6,
@@ -3175,6 +3175,14 @@
     "views": 12,
     "ig_reels_avg_watch_time": 11036,
     "at": "2026-12-31T21:11+05:30"
+   },
+   "story_cta": {
+    "reach": 5,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "views": 5,
+    "at": "2026-12-31T21:40+05:30"
    }
   },
   "reel_script": "reel-scripts/v4/2026-12-30-ig.json",
@@ -3324,7 +3332,7 @@
     "shares": 0,
     "total_interactions": 1,
     "views": 9,
-    "at": "2026-12-31T21:13+05:30"
+    "at": "2026-12-31T21:40+05:30"
    }
   },
   "presenter": true,
