@@ -3163,7 +3163,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 11,
-    "at": "2027-01-01T05:46+05:30"
+    "at": "2027-01-01T06:02+05:30"
    },
    "reel": {
     "reach": 6,
@@ -3182,7 +3182,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 6,
-    "at": "2027-01-01T05:46+05:30"
+    "at": "2027-01-01T06:02+05:30"
    }
   },
   "reel_script": "reel-scripts/v4/2026-12-30-ig.json",
@@ -3332,7 +3332,7 @@
     "shares": 0,
     "total_interactions": 1,
     "views": 9,
-    "at": "2027-01-01T05:46+05:30"
+    "at": "2027-01-01T06:02+05:30"
    },
    "story_quiz": {
     "reach": 6,
@@ -3340,7 +3340,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 7,
-    "at": "2027-01-01T05:46+05:30"
+    "at": "2027-01-01T06:02+05:30"
    }
   },
   "presenter": true,
@@ -3447,7 +3447,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 5,
-    "at": "2027-01-01T05:46+05:30"
+    "at": "2027-01-01T06:02+05:30"
    }
   }
  },
@@ -4083,6 +4083,23 @@
   "reel_text": "Our founder gave this website 3 out of 10. So we threw it away.\n\nIt was shiny, and we had seen it before. We started again from what a designer really works with: paper, scissors and colour. It became a pop-up book you can play with.\n\nBe honest: would you have kept the first one? Comment KEEP or BIN.\n\nKnow someone who is planning a website? Send them this reel.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
   "media": {
    "reel": "media/2027-01-01-day/reel.mp4"
+  },
+  "done": {
+   "reel": {
+    "at": "2027-01-01T06:01+05:30",
+    "id": "17927134569469698",
+    "link": "https://www.instagram.com/reel/DhohRB0vTNC/"
+   },
+   "fb_reel": {
+    "at": "2027-01-01T06:01+05:30",
+    "id": "1720114646478175",
+    "link": "https://www.facebook.com/1720114646478175"
+   },
+   "li_video": {
+    "at": "2027-01-01T06:02+05:30",
+    "id": "6b36f401392b2fb2d36d5c57",
+    "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544561127293161472"
+   }
   }
  },
  {
