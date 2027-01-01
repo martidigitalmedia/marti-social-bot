@@ -3177,12 +3177,12 @@
     "at": "2026-12-31T21:11+05:30"
    },
    "story_cta": {
-    "reach": 9,
+    "reach": 10,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 9,
-    "at": "2027-01-01T16:33+05:30"
+    "views": 10,
+    "at": "2027-01-01T17:02+05:30"
    }
   },
   "reel_script": "reel-scripts/v4/2026-12-30-ig.json",
@@ -3340,12 +3340,20 @@
     "at": "2027-01-01T06:02+05:30"
    },
    "story_quiz": {
-    "reach": 8,
+    "reach": 9,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 9,
-    "at": "2027-01-01T16:33+05:30"
+    "views": 10,
+    "at": "2027-01-01T17:02+05:30"
+   },
+   "story_answer": {
+    "reach": 5,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "views": 6,
+    "at": "2027-01-01T17:02+05:30"
    }
   },
   "presenter": true,
@@ -3467,12 +3475,12 @@
   "presenter": true,
   "metrics": {
    "story_teaser": {
-    "reach": 8,
+    "reach": 9,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 8,
-    "at": "2027-01-01T16:33+05:30"
+    "views": 9,
+    "at": "2027-01-01T17:02+05:30"
    },
    "feed": {
     "reach": 3,
