@@ -3166,15 +3166,15 @@
     "at": "2027-01-01T06:02+05:30"
    },
    "reel": {
-    "reach": 6,
+    "reach": 13,
     "saved": 0,
     "shares": 0,
-    "likes": 3,
+    "likes": 5,
     "comments": 0,
-    "total_interactions": 3,
-    "views": 12,
-    "ig_reels_avg_watch_time": 11036,
-    "at": "2026-12-31T21:11+05:30"
+    "total_interactions": 6,
+    "views": 22,
+    "ig_reels_avg_watch_time": 8251,
+    "at": "2027-01-01T18:16+05:30"
    },
    "story_cta": {
     "reach": 10,
@@ -3182,7 +3182,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 10,
-    "at": "2027-01-01T17:02+05:30"
+    "at": "2027-01-01T18:16+05:30"
    }
   },
   "reel_script": "reel-scripts/v4/2026-12-30-ig.json",
@@ -3345,15 +3345,15 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 10,
-    "at": "2027-01-01T17:02+05:30"
+    "at": "2027-01-01T18:16+05:30"
    },
    "story_answer": {
-    "reach": 5,
+    "reach": 6,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
     "views": 6,
-    "at": "2027-01-01T17:02+05:30"
+    "at": "2027-01-01T18:16+05:30"
    }
   },
   "presenter": true,
@@ -3480,7 +3480,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 9,
-    "at": "2027-01-01T17:02+05:30"
+    "at": "2027-01-01T18:16+05:30"
    },
    "feed": {
     "reach": 3,
@@ -4198,6 +4198,19 @@
     "at": "2027-01-01T16:33+05:30",
     "id": "6b3787d47dc5efb2732bfb8d",
     "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544719853551648769"
+   }
+  },
+  "metrics": {
+   "reel": {
+    "reach": 6,
+    "saved": 0,
+    "shares": 0,
+    "likes": 0,
+    "comments": 0,
+    "total_interactions": 0,
+    "views": 11,
+    "ig_reels_avg_watch_time": 4045,
+    "at": "2027-01-01T18:16+05:30"
    }
   }
  },
