@@ -3347,14 +3347,14 @@
     "at": "2026-12-31T18:20+05:30"
    },
    "feed": {
-    "reach": 11,
+    "reach": 13,
     "saved": 0,
     "shares": 0,
     "likes": 3,
     "comments": 0,
     "total_interactions": 4,
-    "views": 41,
-    "at": "2027-01-01T05:46+05:30"
+    "views": 56,
+    "at": "2027-01-02T02:18+05:30"
    },
    "story_newpost": {
     "reach": 9,
@@ -3373,12 +3373,12 @@
     "at": "2027-01-01T18:16+05:30"
    },
    "story_answer": {
-    "reach": 8,
+    "reach": 9,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 8,
-    "at": "2027-01-01T23:37+05:30"
+    "views": 10,
+    "at": "2027-01-02T02:18+05:30"
    },
    "reel": {
     "reach": 18,
@@ -3392,12 +3392,12 @@
     "at": "2027-01-01T21:32+05:30"
    },
    "story_cta": {
-    "reach": 6,
+    "reach": 7,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 6,
-    "at": "2027-01-01T23:37+05:30"
+    "views": 7,
+    "at": "2027-01-02T02:18+05:30"
    }
   },
   "presenter": true,
@@ -3542,20 +3542,20 @@
     "at": "2027-01-01T13:29+05:30"
    },
    "story_newpost": {
-    "reach": 7,
+    "reach": 8,
+    "replies": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "views": 8,
+    "at": "2027-01-02T02:18+05:30"
+   },
+   "story_quiz": {
+    "reach": 6,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
     "views": 7,
-    "at": "2027-01-01T23:37+05:30"
-   },
-   "story_quiz": {
-    "reach": 5,
-    "replies": 0,
-    "shares": 0,
-    "total_interactions": 0,
-    "views": 6,
-    "at": "2027-01-01T23:37+05:30"
+    "at": "2027-01-02T02:18+05:30"
    }
   },
   "posted": {
@@ -3661,8 +3661,8 @@
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 5,
-    "at": "2027-01-01T23:37+05:30"
+    "views": 6,
+    "at": "2027-01-02T02:18+05:30"
    }
   }
  },
@@ -4146,15 +4146,15 @@
   },
   "metrics": {
    "reel": {
-    "reach": 93,
+    "reach": 100,
     "saved": 0,
     "shares": 0,
-    "likes": 5,
+    "likes": 6,
     "comments": 4,
-    "total_interactions": 10,
-    "views": 156,
-    "ig_reels_avg_watch_time": 11859,
-    "at": "2027-01-01T05:46+05:30"
+    "total_interactions": 11,
+    "views": 165,
+    "ig_reels_avg_watch_time": 11284,
+    "at": "2027-01-02T02:18+05:30"
    }
   }
  },
