@@ -1946,15 +1946,15 @@
     "at": "2026-12-26T07:11+05:30"
    },
    "reel": {
-    "reach": 288,
+    "reach": 312,
     "saved": 0,
     "shares": 2,
     "likes": 24,
     "comments": 9,
     "total_interactions": 40,
-    "views": 461,
-    "ig_reels_avg_watch_time": 8280,
-    "at": "2026-12-31T11:48+05:30"
+    "views": 493,
+    "ig_reels_avg_watch_time": 8015,
+    "at": "2027-01-01T12:24+05:30"
    },
    "story_cta": {
     "reach": 14,
@@ -2159,15 +2159,15 @@
     "at": "2026-12-27T05:02+05:30"
    },
    "reel": {
-    "reach": 56,
+    "reach": 58,
     "saved": 0,
     "shares": 0,
     "likes": 6,
     "comments": 0,
     "total_interactions": 7,
-    "views": 87,
-    "ig_reels_avg_watch_time": 4297,
-    "at": "2026-12-31T11:48+05:30"
+    "views": 89,
+    "ig_reels_avg_watch_time": 4166,
+    "at": "2027-01-01T12:24+05:30"
    },
    "story_cta": {
     "reach": 13,
@@ -3177,12 +3177,12 @@
     "at": "2026-12-31T21:11+05:30"
    },
    "story_cta": {
-    "reach": 6,
+    "reach": 8,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 6,
-    "at": "2027-01-01T06:02+05:30"
+    "views": 8,
+    "at": "2027-01-01T12:24+05:30"
    }
   },
   "reel_script": "reel-scripts/v4/2026-12-30-ig.json",
@@ -3298,6 +3298,11 @@
     "at": "2026-12-31T18:47+05:30",
     "id": "18126797462585676",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4064305775976427511"
+   },
+   "story_answer": {
+    "at": "2027-01-01T12:23+05:30",
+    "id": "18086268722741779",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4064837580914399327"
    }
   },
   "ai_voice": true,
@@ -3335,12 +3340,12 @@
     "at": "2027-01-01T06:02+05:30"
    },
    "story_quiz": {
-    "reach": 6,
+    "reach": 7,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 7,
-    "at": "2027-01-01T06:02+05:30"
+    "views": 8,
+    "at": "2027-01-01T12:24+05:30"
    }
   },
   "presenter": true,
@@ -3436,19 +3441,39 @@
     "at": "2026-12-31T18:50+05:30",
     "id": "18014608538780907",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4064307464577417804"
+   },
+   "fb_feed": {
+    "at": "2027-01-01T12:24+05:30",
+    "id": "1584804184706365_122114244885577480",
+    "link": "https://www.facebook.com/1584804184706365_122114244885577480"
+   },
+   "story_newpost": {
+    "at": "2027-01-01T12:24+05:30",
+    "id": "17918064930298327",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4064837894858754764"
+   },
+   "fb_story_newpost": {
+    "at": "2027-01-01T12:24+05:30",
+    "id": "1696119148635248",
+    "link": "https://www.facebook.com/1584804184706365"
    }
   },
   "look": "k",
   "presenter": true,
   "metrics": {
    "story_teaser": {
-    "reach": 5,
+    "reach": 7,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 5,
-    "at": "2027-01-01T06:02+05:30"
+    "views": 7,
+    "at": "2027-01-01T12:24+05:30"
    }
+  },
+  "posted": {
+   "at": "2027-01-01T12:23+05:30",
+   "id": "17904552990611213",
+   "link": "https://www.instagram.com/p/DhpNBvxD-CR/"
   }
  },
  {
@@ -3457,7 +3482,12 @@
   "platform": "linkedin",
   "theme": "One habit for 2027",
   "caption": "Happy New Year.\n\nOne idea for every seller starting 2027: pick a habit, not a target.\n\n\"Double my sales\" is a target. You can't do it on a Monday morning.\n\n\"Improve one listing every week\" is a habit. Better photos this week, a clearer title next week, three buyer questions answered the week after.\n\nDo it 50 times and your store looks very different by December.\n\nWhat's the one habit you'd pick for your store this year?\n\nWant a free marketplace audit? Comment AUDIT or take it here: martidigitalmedia.com/audit",
-  "hashtags": "#ecommerce #d2c #amazonseller"
+  "hashtags": "#ecommerce #d2c #amazonseller",
+  "posted": {
+   "at": "2027-01-01T12:24+05:30",
+   "id": "6b374d95bb0f54f22d4933f3",
+   "link": "https://www.linkedin.com/feed/update/urn:li:share:7544657219628195840"
+  }
  },
  {
   "id": "2027-01-02-ig",
@@ -4099,6 +4129,19 @@
     "at": "2027-01-01T06:02+05:30",
     "id": "6b36f401392b2fb2d36d5c57",
     "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544561127293161472"
+   }
+  },
+  "metrics": {
+   "reel": {
+    "reach": 26,
+    "saved": 0,
+    "shares": 0,
+    "likes": 4,
+    "comments": 0,
+    "total_interactions": 6,
+    "views": 38,
+    "ig_reels_avg_watch_time": 6323,
+    "at": "2027-01-01T12:24+05:30"
    }
   }
  },
