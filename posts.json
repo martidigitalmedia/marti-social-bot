@@ -3166,15 +3166,15 @@
     "at": "2027-01-01T06:02+05:30"
    },
    "reel": {
-    "reach": 13,
+    "reach": 18,
     "saved": 0,
     "shares": 0,
-    "likes": 5,
+    "likes": 4,
     "comments": 0,
-    "total_interactions": 6,
-    "views": 22,
-    "ig_reels_avg_watch_time": 8251,
-    "at": "2027-01-01T18:16+05:30"
+    "total_interactions": 5,
+    "views": 32,
+    "ig_reels_avg_watch_time": 7503,
+    "at": "2027-01-02T14:37+05:30"
    },
    "story_cta": {
     "reach": 10,
@@ -3392,12 +3392,12 @@
     "at": "2027-01-01T21:32+05:30"
    },
    "story_cta": {
-    "reach": 12,
+    "reach": 13,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
     "views": 15,
-    "at": "2027-01-02T14:07+05:30"
+    "at": "2027-01-02T14:37+05:30"
    }
   },
   "presenter": true,
@@ -3555,20 +3555,20 @@
     "at": "2027-01-02T12:06+05:30"
    },
    "story_quiz": {
-    "reach": 11,
+    "reach": 13,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
     "views": 16,
-    "at": "2027-01-02T14:07+05:30"
+    "at": "2027-01-02T14:37+05:30"
    },
    "story_answer": {
-    "reach": 9,
+    "reach": 11,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
     "views": 11,
-    "at": "2027-01-02T14:07+05:30"
+    "at": "2027-01-02T14:37+05:30"
    }
   },
   "posted": {
@@ -3690,12 +3690,12 @@
   },
   "metrics": {
    "story_teaser": {
-    "reach": 9,
+    "reach": 11,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
     "views": 13,
-    "at": "2027-01-02T14:07+05:30"
+    "at": "2027-01-02T14:37+05:30"
    },
    "feed": {
     "reach": 8,
@@ -3713,7 +3713,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 11,
-    "at": "2027-01-02T14:07+05:30"
+    "at": "2027-01-02T14:37+05:30"
    }
   },
   "posted": {
@@ -4340,15 +4340,15 @@
   },
   "metrics": {
    "reel": {
-    "reach": 6,
-    "saved": 0,
-    "shares": 0,
-    "likes": 0,
-    "comments": 0,
-    "total_interactions": 0,
-    "views": 11,
-    "ig_reels_avg_watch_time": 4045,
-    "at": "2027-01-01T18:16+05:30"
+    "reach": 147,
+    "saved": 1,
+    "shares": 75,
+    "likes": 18,
+    "comments": 3,
+    "total_interactions": 98,
+    "views": 208,
+    "ig_reels_avg_watch_time": 10499,
+    "at": "2027-01-02T14:37+05:30"
    }
   }
  },
