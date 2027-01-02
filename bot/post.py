@@ -1472,6 +1472,7 @@ def cmd_leads():
             follow_up(ig_tok, book)
         except ApiError as e:     # never let this stop the replies above
             print("Follow-ups: could not read conversations:", str(e)[:200])
+            note_health("follow-ups", {"instagram": f"cannot read conversations: {str(e)[:120]}", "mode": FOLLOW})
     return True
 
 
@@ -1513,6 +1514,7 @@ def follow_up(token, book):
             gh("POST", "/issues", {"title": "Someone answered our Instagram message", "labels": ["lead"],
                                    "body": "A person who asked for something replied in our DMs. The bot has said thank you.\n\n"
                                            "Open Instagram messages and take it from here. Once you write, the bot stays quiet."})
+    note_health("follow-ups", {"instagram": "ok", "mode": FOLLOW, "chats": count})
     print("Conversations from a keyword:", ", ".join(f"{k} {v}" for k, v in sorted(count.items())) or "none", f"({FOLLOW})")
 
 
