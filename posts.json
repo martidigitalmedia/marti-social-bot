@@ -3523,6 +3523,31 @@
     "at": "2027-01-02T08:24+05:30",
     "id": "18021842798752053",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4065441878702348518"
+   },
+   "reel": {
+    "at": "2027-01-02T18:46+05:30",
+    "id": "18000122907119921",
+    "link": "https://www.instagram.com/reel/DhsdnSAh4kw/"
+   },
+   "fb_reel": {
+    "at": "2027-01-02T18:46+05:30",
+    "id": "2613575239136896",
+    "link": "https://www.facebook.com/2613575239136896"
+   },
+   "story_cta": {
+    "at": "2027-01-02T18:46+05:30",
+    "id": "18094144583305688",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4065755192774887002"
+   },
+   "fb_story_cta": {
+    "at": "2027-01-02T18:47+05:30",
+    "id": "1545113860816651",
+    "link": "https://www.facebook.com/1584804184706365"
+   },
+   "li_video": {
+    "at": "2027-01-02T18:47+05:30",
+    "id": "6b38f8d37dc5efb273d1578a",
+    "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7545116055623331841"
    }
   },
   "look": "k",
@@ -3568,7 +3593,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 11,
-    "at": "2027-01-02T18:39+05:30"
+    "at": "2027-01-02T18:48+05:30"
    }
   },
   "posted": {
@@ -3686,6 +3711,11 @@
     "at": "2027-01-02T12:31+05:30",
     "id": "6b38a0ba5491fab35092cafd",
     "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7545021464463163393"
+   },
+   "story_quiz": {
+    "at": "2027-01-02T18:47+05:30",
+    "id": "18474519889138144",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4065755579902277236"
    }
   },
   "metrics": {
@@ -3713,7 +3743,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 11,
-    "at": "2027-01-02T18:39+05:30"
+    "at": "2027-01-02T18:48+05:30"
    }
   },
   "posted": {
@@ -3787,7 +3817,14 @@
   "ai_voice": true,
   "reel_style": "mira",
   "look": "i",
-  "presenter": true
+  "presenter": true,
+  "done": {
+   "story_teaser": {
+    "at": "2027-01-02T18:47+05:30",
+    "id": "18186884098434788",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4065755671336831648"
+   }
+  }
  },
  {
   "id": "2027-01-04-ig",
