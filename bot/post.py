@@ -388,6 +388,20 @@ def reel_caption(p, kit=False):
             + ("\n\n" + tags(p) if tags(p) else ""))
 
 
+def ig_create_ai(token, params, ai):
+    """ig_create with Instagram's own AI label when the post shows or uses AI people/voice.
+    Since 2 Dec 2026 realistic AI content without this label is not recommended to new people; the caption note is not enough."""
+    if not ai:
+        return ig_create(token, params)
+    try:
+        return ig_create(token, dict(params, is_ai_generated="true"))
+    except ApiError as e:
+        if "is_ai_generated" not in str(e) and "nvalid parameter" not in str(e):
+            raise
+        print("  WARNING: Instagram did not accept the AI label, publishing with the caption note only")
+        return ig_create(token, params)
+
+
 def ig_publish(p, token, key="feed"):
     m = p.get("media") or {}
     if key == "feed":
@@ -395,25 +409,16 @@ def ig_publish(p, token, key="feed"):
             kids = [ig_create(token, {"image_url": media_url(s), "is_carousel_item": "true"}) for s in m["slides"]]
             for k in kids:
                 ig_wait(token, k)
-            cid = ig_create(token, {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": ig_caption(p)})
+            cid = ig_create_ai(token, {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": ig_caption(p)}, p.get("presenter") or p.get("ai_voice"))
         else:
             cid = ig_create(token, {"image_url": media_url(p["image"]), "caption": ig_caption(p)})
         return ig_finish(token, cid)
     if key == "reel":
         params = {"media_type": "REELS", "video_url": media_url(m["reel"]), "caption": reel_caption(p, KIT_ON), "share_to_feed": "true"}
-        if p.get("ai_voice"):
-            try:  # Instagram's AI label; if this API version doesn't know the field, the caption note still discloses it
-                cid = ig_create(token, dict(params, is_ai_generated="true"))
-            except ApiError as e:
-                if "is_ai_generated" not in str(e) and "nvalid parameter" not in str(e):
-                    raise
-                print("  AI label field not accepted, publishing with the caption note only")
-                cid = ig_create(token, params)
-        else:
-            cid = ig_create(token, params)
+        cid = ig_create_ai(token, params, p.get("ai_voice") or p.get("presenter"))
         return ig_finish(token, cid, tries=60)  # up to 5 minutes
     if key.startswith("story_"):
-        cid = ig_create(token, {"media_type": "STORIES", "image_url": media_url(m["stories"][key[6:]])})
+        cid = ig_create_ai(token, {"media_type": "STORIES", "image_url": media_url(m["stories"][key[6:]])}, p.get("presenter") or p.get("ai_voice"))
         return ig_finish(token, cid)
     raise ValueError(key)
 
