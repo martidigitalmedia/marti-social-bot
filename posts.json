@@ -4119,9 +4119,9 @@
    "reel": "media/2027-01-08-ig/reel.mp4"
   },
   "ai_voice": true,
-  "reel_style": "v4",
-  "reel_script": "reel-scripts/v4/2027-01-08-ig.json",
-  "look": "p"
+  "reel_style": "mira",
+  "look": "p",
+  "presenter": true
  },
  {
   "id": "2027-01-04-li",
