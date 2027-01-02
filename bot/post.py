@@ -28,7 +28,7 @@ Optional: IG_API_VERSION, LINKEDIN_VERSION, GITHUB_REPOSITORY, BOT_BRANCH.
 LinkedIn company Page through Buffer: BUFFER_API_KEY (secret) + LINKEDIN_VIA_BUFFER=1 (variable), and optionally
 BUFFER_CHANNEL_ID (variable). Without both, LinkedIn posts go out exactly as before. See "LinkedIn company Page" in SETUP.md.
 """
-import argparse, base64, datetime as dt, json, os, re, sys, time
+import argparse, base64, datetime as dt, hashlib, json, os, re, sys, time
 import urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
@@ -1310,12 +1310,28 @@ KIT_DM = ("Hi{name}! Here's your free listing checklist: 20 checks for any produ
           "We share one seller fix every day at @marti_digitalmedia, so follow along if it helps.\n\nMaruthi, Marti Digital Media")
 KIT_PUBLIC_DM = "Thank you{name}! We've sent you a DM with the free checklist."
 KIT_PUBLIC_LINK = "Thank you{name}! Here's the free checklist: " + KIT_URL
+# Follow-ups (bot/followup.py): "check" only counts conversations, "live" writes to people. The MYAD offer and the
+# closing questions below go out only when it is "live", after the founder approves the words.
+FOLLOW = os.environ.get("FOLLOW_UPS", "check").lower()
+AD_RE = re.compile(r"\bmy\s?ad\b", re.I)
+AD_WEEK = 5                 # free ads a week: a promise we can keep
+AD_DM = ("Hi{name}! Let's see your product in an ad. It's free for the first five shops each week.\n\n"
+         "Send two things here:\n1. One clear photo of your product\n2. Your shop name\n\n"
+         "We make it with AI, a person checks it, and it comes back to you here.\n\nMaruthi, Marti Digital Media")
+AD_FULL = ("Hi{name}! You asked to see your product in an ad. This week's five free ones are taken, so you're on next week's list.\n\n"
+           "Send one clear photo and your shop name here, and we'll start with you.\n\nMaruthi, Marti Digital Media")
+AD_PUBLIC = "Thank you{name}! We've sent you a DM. Send us one product photo there."
+AD_PUBLIC_LINK = "Thank you{name}! Please send us a DM with one product photo and your shop name."
+ASK = {"audit": "\n\nOne quick question: what do you sell? One word is enough.",
+       "kit": "\n\nOne quick question: where do you sell today? Amazon, your own website, or a shop?"}
 PUBLIC_DM = "Thank you{name}! 🙏 We've sent you a DM with the free audit link."
 PUBLIC_LINK = "Thank you{name}! 🙏 Here's your free audit (2 minutes): martidigitalmedia.com/audit"
 
 
 def wants(text):
     """What a comment asks for: "audit", "kit" (the free checklist) or None. AUDIT wins if both are there."""
+    if FOLLOW == "live" and AD_RE.search(text or ""):
+        return "ad"
     return "audit" if AUDIT_RE.search(text or "") else "kit" if KIT_ON and KIT_RE.search(text or "") else None
 
 
@@ -1410,9 +1426,17 @@ def cmd_leads():
     for net, cid, who, text, link, c in new:
         first = who.split()[0] if who and net == "facebook" else ""
         name = f" {first}" if first else (f" @{who}" if who else "")
-        kit = wants(text) == "kit"
+        kind = wants(text)
+        kit = kind == "kit"
         dm_text, pub_dm, pub_link = (KIT_DM, KIT_PUBLIC_DM, KIT_PUBLIC_LINK) if kit else (DM_TEXT, PUBLIC_DM, PUBLIC_LINK)
-        entry = {"asked": "checklist" if kit else "audit", "network": net, "who": who, "text": text, "post": link,
+        word = {"kit": "CHECKLIST", "ad": "MYAD"}.get(kind, "AUDIT")
+        if kind == "ad":
+            monday = f"{today_ist() - dt.timedelta(days=today_ist().weekday()):%Y-%m-%d}"
+            taken = sum(1 for v in book["seen"].values() if v.get("asked") == "ad" and v.get("at", "") >= monday)
+            dm_text, pub_dm, pub_link = (AD_DM if taken < AD_WEEK else AD_FULL), AD_PUBLIC, AD_PUBLIC_LINK
+        elif FOLLOW == "live":
+            dm_text += ASK[kind]
+        entry = {"asked": {"kit": "checklist"}.get(kind, kind), "network": net, "who": who, "text": text, "post": link,
                  "at": now_ist().strftime("%Y-%m-%dT%H:%M+05:30"), "dm": None, "public": None}
         if live:
             tok = ig_tok if net == "instagram" else fb_tok
@@ -1437,13 +1461,59 @@ def cmd_leads():
                   "**Not answered yet.** Reply within a few hours, a lead that waits goes cold. Suggested public reply:\n\n> "
                   + pub_link.format(name="") + "\n\nSuggested DM:\n\n> " + dm_text.format(name="").replace("\n", "\n> "))
         gh("POST", "/issues", {
-            "title": f"New {'CHECKLIST' if kit else 'AUDIT'} lead on {net.title()}",
-            "body": f"Someone commented {'CHECKLIST' if kit else 'AUDIT'} on {link}\n\nOpen the post, or our DMs, to see who it is and say hello yourself.\n\n{status}",
+            "title": f"New {word} lead on {net.title()}",
+            "body": f"Someone commented {word} on {link}\n\nOpen the post, or our DMs, to see who it is and say hello yourself.\n\n{status}",
             "labels": ["lead"]})
-        print(f"  lead: {net} {'checklist' if kit else 'audit'} → dm={entry['dm']} public={'yes' if entry['public'] and not str(entry['public']).startswith('failed') else entry['public']}")
+        print(f"  lead: {net} {word.lower()} → dm={entry['dm']} public={'yes' if entry['public'] and not str(entry['public']).startswith('failed') else entry['public']}")
     if new:
         save_leads(book)
+    if ig_tok and not ig_tok.startswith("IG"):
+        try:
+            follow_up(ig_tok, book)
+        except ApiError as e:     # never let this stop the replies above
+            print("Follow-ups: could not read conversations:", str(e)[:200])
     return True
+
+
+def follow_up(token, book):
+    """Carry on with people who answered our first DM. Rules and texts: bot/followup.py."""
+    from followup import decide, when, NEXT, REMIND
+    pg = fb_page(token)
+    me = {pg["id"], str(IG_USER_ID)}
+    _, _, r = http("GET", f"{FB}/{pg['id']}/conversations?" + urllib.parse.urlencode({
+        "platform": "instagram", "fields": "id,updated_time,messages.limit(20){id,from,created_time,message}",
+        "limit": 50, "access_token": pg["token"]}))
+    now = dt.datetime.now(dt.timezone.utc)
+    sent = book.setdefault("followed", {})
+    count = {}
+    for c in r.get("data", []):
+        msgs = [{"from": "us" if str((m.get("from") or {}).get("id")) in me else (m.get("from") or {}).get("id"),
+                 "at": when(m["created_time"]), "text": m.get("message")} for m in (c.get("messages") or {}).get("data", [])]
+        act, kind = decide(msgs, "us", now)
+        if kind is None:
+            continue
+        count[act or "finished"] = count.get(act or "finished", 0) + 1
+        if act not in ("next", "remind") or FOLLOW != "live":
+            continue
+        key = hashlib.sha256(f"{c['id']}:{act}:{kind}".encode()).hexdigest()[:16]   # says nothing about who it is
+        last = max(m["at"] for m in msgs if m["from"] != "us")
+        if sent.get(key) and when(sent[key]) >= last:
+            continue            # already sent for this answer, even if Instagram has not shown it yet
+        to = next(m["from"] for m in msgs if m["from"] != "us")
+        sent[key] = now.strftime("%Y-%m-%dT%H:%M:%S")
+        save_leads(book)        # first write it down, then send: a crash can never send twice
+        try:
+            http("POST", f"{FB}/{pg['id']}/messages", data={
+                "recipient": json.dumps({"id": to}), "messaging_type": "RESPONSE",
+                "message": json.dumps({"text": (NEXT if act == "next" else REMIND)[kind]}), "access_token": pg["token"]})
+            print(f"  follow-up sent: {act} ({kind})")
+        except ApiError as e:
+            print(f"  follow-up failed: {act} ({kind}):", str(e)[:150])
+        if act == "next":
+            gh("POST", "/issues", {"title": "Someone answered our Instagram message", "labels": ["lead"],
+                                   "body": "A person who asked for something replied in our DMs. The bot has said thank you.\n\n"
+                                           "Open Instagram messages and take it from here. Once you write, the bot stays quiet."})
+    print("Conversations from a keyword:", ", ".join(f"{k} {v}" for k, v in sorted(count.items())) or "none", f"({FOLLOW})")
 
 
 def cmd_whoami():
