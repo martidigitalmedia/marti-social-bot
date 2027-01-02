@@ -1736,15 +1736,15 @@
     "at": "2026-12-25T02:57+05:30"
    },
    "reel": {
-    "reach": 80,
+    "reach": 81,
     "saved": 0,
     "shares": 0,
     "likes": 2,
     "comments": 4,
     "total_interactions": 7,
-    "views": 116,
-    "ig_reels_avg_watch_time": 6115,
-    "at": "2027-01-01T21:32+05:30"
+    "views": 117,
+    "ig_reels_avg_watch_time": 6280,
+    "at": "2027-01-02T17:39+05:30"
    },
    "story_cta": {
     "reach": 13,
@@ -2530,14 +2530,14 @@
     "at": "2026-12-27T16:38+05:30"
    },
    "feed": {
-    "reach": 13,
+    "reach": 14,
     "saved": 0,
     "shares": 0,
     "likes": 4,
     "comments": 0,
     "total_interactions": 4,
-    "views": 46,
-    "at": "2027-01-01T21:32+05:30"
+    "views": 52,
+    "at": "2027-01-02T17:39+05:30"
    },
    "story_newpost": {
     "reach": 8,
@@ -2724,14 +2724,14 @@
   },
   "metrics": {
    "feed": {
-    "reach": 11,
+    "reach": 13,
     "saved": 0,
     "shares": 0,
     "likes": 2,
     "comments": 0,
     "total_interactions": 3,
-    "views": 30,
-    "at": "2027-01-01T21:32+05:30"
+    "views": 43,
+    "at": "2027-01-02T17:39+05:30"
    },
    "story_teaser": {
     "reach": 7,
@@ -2919,14 +2919,14 @@
     "at": "2026-12-29T18:46+05:30"
    },
    "feed": {
-    "reach": 12,
+    "reach": 13,
     "saved": 0,
     "shares": 0,
     "likes": 5,
     "comments": 0,
     "total_interactions": 6,
-    "views": 40,
-    "at": "2027-01-01T21:32+05:30"
+    "views": 48,
+    "at": "2027-01-02T17:39+05:30"
    },
    "story_newpost": {
     "reach": 13,
@@ -3381,23 +3381,23 @@
     "at": "2027-01-02T12:06+05:30"
    },
    "reel": {
-    "reach": 18,
+    "reach": 47,
     "saved": 0,
     "shares": 0,
     "likes": 3,
     "comments": 0,
-    "total_interactions": 3,
-    "views": 30,
-    "ig_reels_avg_watch_time": 7769,
-    "at": "2027-01-01T21:32+05:30"
+    "total_interactions": 4,
+    "views": 69,
+    "ig_reels_avg_watch_time": 4670,
+    "at": "2027-01-02T17:39+05:30"
    },
    "story_cta": {
-    "reach": 15,
+    "reach": 16,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 17,
-    "at": "2027-01-02T17:09+05:30"
+    "views": 18,
+    "at": "2027-01-02T17:39+05:30"
    }
   },
   "presenter": true,
@@ -3555,12 +3555,12 @@
     "at": "2027-01-02T12:06+05:30"
    },
    "story_quiz": {
-    "reach": 14,
+    "reach": 15,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 17,
-    "at": "2027-01-02T17:09+05:30"
+    "views": 18,
+    "at": "2027-01-02T17:39+05:30"
    },
    "story_answer": {
     "reach": 11,
@@ -3568,7 +3568,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 11,
-    "at": "2027-01-02T17:09+05:30"
+    "at": "2027-01-02T17:39+05:30"
    }
   },
   "posted": {
@@ -3690,12 +3690,12 @@
   },
   "metrics": {
    "story_teaser": {
-    "reach": 12,
+    "reach": 13,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 15,
-    "at": "2027-01-02T17:09+05:30"
+    "views": 16,
+    "at": "2027-01-02T17:39+05:30"
    },
    "feed": {
     "reach": 8,
@@ -3713,7 +3713,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 11,
-    "at": "2027-01-02T17:09+05:30"
+    "at": "2027-01-02T17:39+05:30"
    }
   },
   "posted": {
@@ -4382,6 +4382,19 @@
     "at": "2027-01-02T16:32+05:30",
     "id": "6b38d9466f411e80c7019202",
     "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7545082182692950016"
+   }
+  },
+  "metrics": {
+   "reel": {
+    "reach": 12,
+    "saved": 0,
+    "shares": 0,
+    "likes": 1,
+    "comments": 0,
+    "total_interactions": 1,
+    "views": 22,
+    "ig_reels_avg_watch_time": 9476,
+    "at": "2027-01-02T17:39+05:30"
    }
   }
  },
