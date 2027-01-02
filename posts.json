@@ -3124,14 +3124,14 @@
   },
   "metrics": {
    "feed": {
-    "reach": 14,
+    "reach": 15,
     "saved": 0,
     "shares": 0,
     "likes": 3,
     "comments": 0,
     "total_interactions": 4,
-    "views": 61,
-    "at": "2027-01-01T23:37+05:30"
+    "views": 66,
+    "at": "2027-01-02T19:39+05:30"
    },
    "story_teaser": {
     "reach": 8,
@@ -3593,7 +3593,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 11,
-    "at": "2027-01-02T19:26+05:30"
+    "at": "2027-01-02T19:39+05:30"
    }
   },
   "posted": {
@@ -3743,7 +3743,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 11,
-    "at": "2027-01-02T19:26+05:30"
+    "at": "2027-01-02T19:39+05:30"
    }
   },
   "posted": {
