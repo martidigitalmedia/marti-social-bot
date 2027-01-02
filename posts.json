@@ -3347,14 +3347,14 @@
     "at": "2026-12-31T18:20+05:30"
    },
    "feed": {
-    "reach": 13,
+    "reach": 16,
     "saved": 0,
     "shares": 0,
     "likes": 3,
     "comments": 0,
     "total_interactions": 4,
-    "views": 56,
-    "at": "2027-01-02T02:18+05:30"
+    "views": 70,
+    "at": "2027-01-02T22:23+05:30"
    },
    "story_newpost": {
     "reach": 9,
@@ -3588,12 +3588,12 @@
     "at": "2027-01-02T18:39+05:30"
    },
    "story_answer": {
-    "reach": 12,
+    "reach": 13,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
     "views": 13,
-    "at": "2027-01-02T22:11+05:30"
+    "at": "2027-01-02T22:23+05:30"
    },
    "reel": {
     "reach": 11,
@@ -3754,7 +3754,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 13,
-    "at": "2027-01-02T22:11+05:30"
+    "at": "2027-01-02T22:23+05:30"
    }
   },
   "posted": {
@@ -4250,15 +4250,15 @@
   },
   "metrics": {
    "reel": {
-    "reach": 100,
+    "reach": 102,
     "saved": 0,
     "shares": 0,
     "likes": 6,
     "comments": 4,
     "total_interactions": 11,
-    "views": 165,
-    "ig_reels_avg_watch_time": 11284,
-    "at": "2027-01-02T02:18+05:30"
+    "views": 173,
+    "ig_reels_avg_watch_time": 11084,
+    "at": "2027-01-02T22:23+05:30"
    }
   }
  },
