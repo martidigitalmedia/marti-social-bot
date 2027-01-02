@@ -1328,6 +1328,12 @@ PUBLIC_DM = "Thank you{name}! 🙏 We've sent you a DM with the free audit link.
 PUBLIC_LINK = "Thank you{name}! 🙏 Here's your free audit (2 minutes): martidigitalmedia.com/audit"
 
 
+def with_question(text, kind):
+    """The easy question goes just above the name, so it is the last thing they read."""
+    sign = "Maruthi, Marti Digital Media"
+    return text.replace("Any questions, just reply here.\n", "").replace(sign, "").rstrip() + ASK[kind] + "\n\n" + sign
+
+
 def wants(text):
     """What a comment asks for: "audit", "kit" (the free checklist) or None. AUDIT wins if both are there."""
     if FOLLOW == "live" and AD_RE.search(text or ""):
@@ -1435,7 +1441,7 @@ def cmd_leads():
             taken = sum(1 for v in book["seen"].values() if v.get("asked") == "ad" and v.get("at", "") >= monday)
             dm_text, pub_dm, pub_link = (AD_DM if taken < AD_WEEK else AD_FULL), AD_PUBLIC, AD_PUBLIC_LINK
         elif FOLLOW == "live":
-            dm_text += ASK[kind]
+            dm_text = with_question(dm_text, kind)
         entry = {"asked": {"kit": "checklist"}.get(kind, kind), "network": net, "who": who, "text": text, "post": link,
                  "at": now_ist().strftime("%Y-%m-%dT%H:%M+05:30"), "dm": None, "public": None}
         if live:
