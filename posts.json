@@ -3392,12 +3392,12 @@
     "at": "2027-01-01T21:32+05:30"
    },
    "story_cta": {
-    "reach": 14,
+    "reach": 15,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 16,
-    "at": "2027-01-02T15:08+05:30"
+    "views": 17,
+    "at": "2027-01-02T15:38+05:30"
    }
   },
   "presenter": true,
@@ -3555,12 +3555,12 @@
     "at": "2027-01-02T12:06+05:30"
    },
    "story_quiz": {
-    "reach": 13,
+    "reach": 14,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 16,
-    "at": "2027-01-02T15:08+05:30"
+    "views": 17,
+    "at": "2027-01-02T15:38+05:30"
    },
    "story_answer": {
     "reach": 11,
@@ -3568,7 +3568,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 11,
-    "at": "2027-01-02T15:08+05:30"
+    "at": "2027-01-02T15:38+05:30"
    }
   },
   "posted": {
@@ -3690,12 +3690,12 @@
   },
   "metrics": {
    "story_teaser": {
-    "reach": 11,
+    "reach": 12,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 13,
-    "at": "2027-01-02T15:08+05:30"
+    "views": 15,
+    "at": "2027-01-02T15:38+05:30"
    },
    "feed": {
     "reach": 8,
@@ -3713,7 +3713,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 11,
-    "at": "2027-01-02T15:08+05:30"
+    "at": "2027-01-02T15:38+05:30"
    }
   },
   "posted": {
