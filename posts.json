@@ -3378,7 +3378,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 10,
-    "at": "2027-01-02T03:41+05:30"
+    "at": "2027-01-02T06:02+05:30"
    },
    "reel": {
     "reach": 18,
@@ -3396,8 +3396,8 @@
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 7,
-    "at": "2027-01-02T03:41+05:30"
+    "views": 9,
+    "at": "2027-01-02T06:02+05:30"
    }
   },
   "presenter": true,
@@ -3547,15 +3547,15 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 8,
-    "at": "2027-01-02T03:41+05:30"
+    "at": "2027-01-02T06:02+05:30"
    },
    "story_quiz": {
     "reach": 6,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 7,
-    "at": "2027-01-02T03:41+05:30"
+    "views": 8,
+    "at": "2027-01-02T06:02+05:30"
    }
   },
   "posted": {
@@ -3661,8 +3661,8 @@
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
-    "views": 6,
-    "at": "2027-01-02T03:41+05:30"
+    "views": 8,
+    "at": "2027-01-02T06:02+05:30"
    }
   }
  },
@@ -4326,6 +4326,23 @@
   "reel_text": "One designer. Two websites. You pick the winner.\n\nA: a switch turns the designer off, and 357 pieces of work become a galaxy.\nB: a pop-up book. Turn a page and a beach stands up.\n\nComment A or B. Then send this to a designer and see if they agree.\n\nFollow for something new every day.\n\nPresented by Mira, our AI presenter.\n\n#websitedesign #graphicdesigner #portfoliowebsite #bengaluru",
   "media": {
    "reel": "media/2027-01-02-day/reel.mp4"
+  },
+  "done": {
+   "reel": {
+    "at": "2027-01-02T06:01+05:30",
+    "id": "18395317159235212",
+    "link": "https://www.instagram.com/reel/DhrGG0spNen/"
+   },
+   "fb_reel": {
+    "at": "2027-01-02T06:02+05:30",
+    "id": "1198971789249951",
+    "link": "https://www.facebook.com/1198971789249951"
+   },
+   "li_video": {
+    "at": "2027-01-02T06:02+05:30",
+    "id": "6b3845874ded4d9c913cfd48",
+    "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544923538122637312"
+   }
   }
  },
  {
