@@ -1946,15 +1946,15 @@
     "at": "2026-12-26T07:11+05:30"
    },
    "reel": {
-    "reach": 312,
+    "reach": 316,
     "saved": 0,
     "shares": 2,
-    "likes": 24,
+    "likes": 25,
     "comments": 9,
-    "total_interactions": 40,
-    "views": 493,
-    "ig_reels_avg_watch_time": 8015,
-    "at": "2027-01-01T12:24+05:30"
+    "total_interactions": 41,
+    "views": 504,
+    "ig_reels_avg_watch_time": 8077,
+    "at": "2027-01-02T08:25+05:30"
    },
    "story_cta": {
     "reach": 14,
@@ -2159,15 +2159,15 @@
     "at": "2026-12-27T05:02+05:30"
    },
    "reel": {
-    "reach": 58,
+    "reach": 59,
     "saved": 0,
     "shares": 0,
     "likes": 6,
     "comments": 0,
     "total_interactions": 7,
-    "views": 89,
-    "ig_reels_avg_watch_time": 4166,
-    "at": "2027-01-01T12:24+05:30"
+    "views": 96,
+    "ig_reels_avg_watch_time": 4147,
+    "at": "2027-01-02T08:25+05:30"
    },
    "story_cta": {
     "reach": 13,
@@ -3378,7 +3378,7 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 10,
-    "at": "2027-01-02T06:02+05:30"
+    "at": "2027-01-02T08:25+05:30"
    },
    "reel": {
     "reach": 18,
@@ -3392,12 +3392,12 @@
     "at": "2027-01-01T21:32+05:30"
    },
    "story_cta": {
-    "reach": 7,
+    "reach": 8,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
     "views": 9,
-    "at": "2027-01-02T06:02+05:30"
+    "at": "2027-01-02T08:25+05:30"
    }
   },
   "presenter": true,
@@ -3518,6 +3518,11 @@
     "at": "2027-01-01T18:47+05:30",
     "id": "17962840458310549",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4065030700747666230"
+   },
+   "story_answer": {
+    "at": "2027-01-02T08:24+05:30",
+    "id": "18021842798752053",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4065441878702348518"
    }
   },
   "look": "k",
@@ -3547,15 +3552,15 @@
     "shares": 0,
     "total_interactions": 0,
     "views": 8,
-    "at": "2027-01-02T06:02+05:30"
+    "at": "2027-01-02T08:25+05:30"
    },
    "story_quiz": {
-    "reach": 6,
+    "reach": 7,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
     "views": 8,
-    "at": "2027-01-02T06:02+05:30"
+    "at": "2027-01-02T08:25+05:30"
    }
   },
   "posted": {
@@ -3653,17 +3658,37 @@
     "at": "2027-01-01T18:47+05:30",
     "id": "18110632040564970",
     "link": "https://www.instagram.com/stories/marti_digitalmedia/4065030779230333640"
+   },
+   "fb_feed": {
+    "at": "2027-01-02T08:24+05:30",
+    "id": "1584804184706365_122114583705577480",
+    "link": "https://www.facebook.com/1584804184706365_122114583705577480"
+   },
+   "story_newpost": {
+    "at": "2027-01-02T08:24+05:30",
+    "id": "18447868444145409",
+    "link": "https://www.instagram.com/stories/marti_digitalmedia/4065442123490268336"
+   },
+   "fb_story_newpost": {
+    "at": "2027-01-02T08:25+05:30",
+    "id": "1735033481481604",
+    "link": "https://www.facebook.com/1584804184706365"
    }
   },
   "metrics": {
    "story_teaser": {
-    "reach": 5,
+    "reach": 6,
     "replies": 0,
     "shares": 0,
     "total_interactions": 0,
     "views": 8,
-    "at": "2027-01-02T06:02+05:30"
+    "at": "2027-01-02T08:25+05:30"
    }
+  },
+  "posted": {
+   "at": "2027-01-02T08:24+05:30",
+   "id": "17906467092492278",
+   "link": "https://www.instagram.com/p/DhrWbYqDJHc/"
   }
  },
  {
@@ -4238,15 +4263,15 @@
   },
   "metrics": {
    "reel": {
-    "reach": 26,
+    "reach": 66,
     "saved": 0,
     "shares": 0,
-    "likes": 4,
+    "likes": 7,
     "comments": 0,
-    "total_interactions": 6,
-    "views": 38,
-    "ig_reels_avg_watch_time": 6323,
-    "at": "2027-01-01T12:24+05:30"
+    "total_interactions": 9,
+    "views": 84,
+    "ig_reels_avg_watch_time": 6171,
+    "at": "2027-01-02T08:25+05:30"
    }
   }
  },
@@ -4342,6 +4367,19 @@
     "at": "2027-01-02T06:02+05:30",
     "id": "6b3845874ded4d9c913cfd48",
     "link": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544923538122637312"
+   }
+  },
+  "metrics": {
+   "reel": {
+    "reach": 18,
+    "saved": 0,
+    "shares": 0,
+    "likes": 3,
+    "comments": 1,
+    "total_interactions": 5,
+    "views": 32,
+    "ig_reels_avg_watch_time": 12277,
+    "at": "2027-01-02T08:25+05:30"
    }
   }
  },
