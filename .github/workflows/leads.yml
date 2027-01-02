@@ -30,8 +30,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # "draft" = alert the founder with a suggested reply. Set repo variable AUDIT_REPLIES=live to auto-answer.
           AUDIT_REPLIES: ${{ vars.AUDIT_REPLIES || 'draft' }}
-          # "check" = only count conversations. Set repo variable FOLLOW_UPS=live to answer people who reply.
-          FOLLOW_UPS: ${{ vars.FOLLOW_UPS || 'check' }}
+          # Live since 2 Jan 2027 (founder's yes). Set repo variable FOLLOW_UPS=check to only count conversations.
+          FOLLOW_UPS: ${{ vars.FOLLOW_UPS || 'live' }}
         run: python bot/post.py leads
       - name: Save leads
         if: always()
